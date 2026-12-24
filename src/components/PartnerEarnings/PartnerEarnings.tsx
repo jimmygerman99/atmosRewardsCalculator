@@ -1,226 +1,153 @@
-import type { PartnerSpend, PartnerEarningsResult } from '../../types';
-import { SHOPPING_DEFAULT_MILES_PER_DOLLAR } from '../../data/partners';
+import { DINING_RATES, type CommunityId, type DiningTier, type NonAirResult, type NonAirSpend } from '../../engine';
+import NumberInput from '../shared/NumberInput';
 
 interface Props {
-  spend: PartnerSpend;
-  earnings: PartnerEarningsResult;
-  carRentalMilesPerRental: number;
-  onChange: (spend: PartnerSpend) => void;
+  spend: NonAirSpend;
+  result: NonAirResult;
+  carRentalPointsPerRental: number;
+  community: CommunityId;
+  onChange: (spend: NonAirSpend) => void;
 }
 
-interface CategoryRowProps {
+interface CategoryProps {
+  icon: string;
   label: string;
   description: string;
-  icon: string;
-  children: React.ReactNode;
-  miles: number;
+  points: number;
   statusPoints: number;
+  children: React.ReactNode;
 }
 
-function CategoryRow({ label, description, icon, children, miles, statusPoints }: CategoryRowProps) {
-  const hasEarnings = miles > 0 || statusPoints > 0;
+function Category({ icon, label, description, points, statusPoints, children }: CategoryProps) {
+  const active = points > 0 || statusPoints > 0;
   return (
-    <div className="bg-white border border-gray-100 rounded-xl p-4 shadow-lg">
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-lg">{icon}</span>
+    <div className="subcard">
+      <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex items-start gap-2">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mist text-lg">{icon}</span>
           <div>
-            <p className="text-sm font-semibold text-gray-800">{label}</p>
-            <p className="text-xs text-gray-400">{description}</p>
+            <p className="font-display text-base font-semibold text-midnight">{label}</p>
+            <p className="text-xs text-slate-soft/80">{description}</p>
           </div>
         </div>
-        {hasEarnings && (
-          <div className="text-right text-xs shrink-0 ml-3">
-            <p><span className="font-semibold text-blue-600">{miles.toLocaleString()}</span> <span className="text-gray-400">miles</span></p>
-            <p><span className="font-semibold text-emerald-600">{statusPoints.toLocaleString()}</span> <span className="text-gray-400">status pts</span></p>
-          </div>
+        <div className={`text-right text-xs shrink-0 ${active ? '' : 'invisible'}`}>
+          <p>
+            <span className="font-semibold text-points">{points.toLocaleString()}</span> <span className="text-slate-soft/80">pts</span>
+          </p>
+          <p>
+            <span className="font-semibold text-status">{statusPoints.toLocaleString()}</span> <span className="text-slate-soft/80">SP</span>
+          </p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{children}</div>
+    </div>
+  );
+}
+
+const DINING_LABELS: Record<DiningTier, string> = {
+  basic: 'Opted out of emails — 1 pt per $2',
+  select: 'Opted in to emails — 3 pts per $1',
+  vip: 'VIP (earned in 2026) — 5 pts per $1 through June 2027',
+  custom: 'Custom rate (activity-based, mid-2027)',
+};
+
+export default function PartnerEarnings({ spend, result, carRentalPointsPerRental, community, onChange }: Props) {
+  const c = result.byCategory;
+  const set = <K extends keyof NonAirSpend>(key: K) => (v: NonAirSpend[K]) => onChange({ ...spend, [key]: v });
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Category icon="🏨" label="Hotels" description="1 pt + 1 status pt per $1 when booked through Alaska/Hawaiian Vacations" points={c.hotels.points} statusPoints={c.hotels.statusPoints}>
+        <NumberInput label="Stays booked via Alaska / Hawaiian" prefix="$" value={spend.hotelViaAlaskaDollars} onChange={set('hotelViaAlaskaDollars')} hint="Hotels, VRBO & vacation rentals" />
+        <NumberInput label="Aspen Hotels (booked direct)" prefix="$" value={spend.aspenDollars} onChange={set('aspenDollars')} hint="5 pts/$ + your elite bonus, 1 SP/$" />
+        <NumberInput label="Points from other hotel partners" integer value={spend.otherHotelPoints} onChange={set('otherHotelPoints')} hint="Marriott, Choice, IHG, Rocketmiles… — no status points" />
+      </Category>
+
+      <Category icon="🚢" label="Alaska Hawaiian Cruises" description="1 pt + 1 status pt per $1" points={c.cruises.points} statusPoints={c.cruises.statusPoints}>
+        <NumberInput label="Cruise spend" prefix="$" value={spend.cruiseDollars} onChange={set('cruiseDollars')} />
+      </Category>
+
+      <Category
+        icon="🚗"
+        label="Avis / Budget car rentals"
+        description={`${carRentalPointsPerRental.toLocaleString()} pts per rental at your status. Status points only when booked through Alaska/Hawaiian Car Rentals.`}
+        points={c.carRentals.points}
+        statusPoints={c.carRentals.statusPoints}
+      >
+        <NumberInput label="Rentals booked via Alaska Car Rentals" integer value={spend.carRentalsViaAlaska} onChange={set('carRentalsViaAlaska')} />
+        <NumberInput label="Spend on those rentals" prefix="$" value={spend.carRentalViaAlaskaDollars} onChange={set('carRentalViaAlaskaDollars')} hint="1 status pt per $1" />
+        <NumberInput label="Rentals booked direct with Avis/Budget" integer value={spend.carRentalsDirect} onChange={set('carRentalsDirect')} hint="Points only, no status points" />
+      </Category>
+
+      <Category icon="🚕" label="Lyft" description="2 pts/$ everyday, 3 pts/$ airport & elevated, 1 status pt/$ (base fare only)" points={c.lyft.points} statusPoints={c.lyft.statusPoints}>
+        <NumberInput label="Everyday rides" prefix="$" value={spend.lyftStandardDollars} onChange={set('lyftStandardDollars')} />
+        <NumberInput label="Airport & elevated rides" prefix="$" value={spend.lyftAirportDollars} onChange={set('lyftAirportDollars')} />
+      </Category>
+
+      <Category icon="🍽️" label="Atmos Rewards Dining" description="1 status pt per 3 base points" points={c.dining.points} statusPoints={c.dining.statusPoints}>
+        <NumberInput label="Dining spend (incl. tax & tip)" prefix="$" value={spend.diningDollars} onChange={set('diningDollars')} />
+        <div>
+          <label className="field-label">Your dining level</label>
+          <select
+            value={spend.diningTier}
+            onChange={(e) => set('diningTier')(e.target.value as DiningTier)}
+            className="field"
+          >
+            {(Object.keys(DINING_LABELS) as DiningTier[]).map((t) => (
+              <option key={t} value={t}>
+                {DINING_LABELS[t]}
+              </option>
+            ))}
+          </select>
+        </div>
+        {spend.diningTier === 'custom' && (
+          <NumberInput label="Points per $1" step={0.5} value={spend.diningCustomRate} onChange={set('diningCustomRate')} hint={`Standard rates: ${DINING_RATES.basic} / ${DINING_RATES.select} / ${DINING_RATES.vip}`} />
         )}
-      </div>
-      <div className="flex flex-wrap gap-3">{children}</div>
-    </div>
-  );
-}
+        <label className="flex items-center gap-2 text-xs text-slate-soft cursor-pointer select-none self-end pb-2">
+          <input type="checkbox" checked={spend.diningSignupBonus} onChange={(e) => set('diningSignupBonus')(e.target.checked)} className="w-3.5 h-3.5 accent-lagoon" />
+          New member: +500 bonus after $30 in 30 days
+        </label>
+      </Category>
 
-function blockInvalidKeys(e: React.KeyboardEvent<HTMLInputElement>) {
-  if (['e', 'E', '+', '-'].includes(e.key)) e.preventDefault();
-}
+      <Category icon="🛍️" label="Atmos Rewards Shopping" description="Rate varies by store · 1 status pt per 3 base points" points={c.shopping.points} statusPoints={c.shopping.statusPoints}>
+        <NumberInput label="Portal spend" prefix="$" value={spend.shoppingDollars} onChange={set('shoppingDollars')} />
+        <NumberInput label="Points per $1" step={0.5} value={spend.shoppingPointsPerDollar} onChange={set('shoppingPointsPerDollar')} />
+      </Category>
 
-function DollarInput({ label, value, onChange, placeholder, hint }: {
-  label: string; value: number; onChange: (v: number) => void; placeholder?: string; hint?: string;
-}) {
-  return (
-    <div className="flex-1 min-w-32">
-      <label className="block text-xs text-gray-500 mb-1">{label}</label>
-      <div className="relative">
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
-        <input
-          type="number" min="0" step="1"
-          value={value || ''}
-          placeholder={placeholder ?? '0'}
-          onKeyDown={blockInvalidKeys}
-          onWheel={(e) => e.currentTarget.blur()}
-          onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-          className="w-full pl-7 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+      <Category icon="💐" label="1-800-Flowers & family" description="25 pts/$ with code AKA4 · 1 status pt per 3 base points" points={c.flowers.points} statusPoints={c.flowers.statusPoints}>
+        <NumberInput label="Spend" prefix="$" value={spend.flowersDollars} onChange={set('flowersDollars')} />
+      </Category>
+
+      <Category icon="📡" label="GCI (Alaska)" description="1 pt per $1 on enrolled plans · 1 status pt per 3 pts" points={c.gci.points} statusPoints={c.gci.statusPoints}>
+        <NumberInput label="Annual GCI bills" prefix="$" value={spend.gciDollars} onChange={set('gciDollars')} />
+      </Category>
+
+      <Category icon="🛒" label="Grocery partners" description="Foodland (Hawaiʻi) and Carrs/Safeway (Alaska) redemptions · 1 status pt per 3 base points" points={c.foodland.points + c.carrs.points} statusPoints={c.foodland.statusPoints + c.carrs.statusPoints}>
+        <NumberInput
+          label="Foodland Maikaʻi points redeemed"
+          integer
+          step={250}
+          value={spend.maikaiRedeemed}
+          onChange={set('maikaiRedeemed')}
+          hint={community === 'huakai' ? 'Huakaʻi: 3× (up to 3,000 bonus pts/yr)' : '1,000 → 1,000 pts · 250 → 200 pts'}
         />
-      </div>
-      {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-    </div>
-  );
-}
+        <NumberInput label="Foodland $100+ transactions" integer value={spend.foodlandBigTransactions} onChange={set('foodlandBigTransactions')} hint="+300 bonus pts each" />
+        <NumberInput label="Atmos points from Carrs/Safeway for U™" integer value={spend.carrsPoints} onChange={set('carrsPoints')} />
+      </Category>
 
-function NumberInput({ label, value, onChange, placeholder, suffix, hint }: {
-  label: string; value: number; onChange: (v: number) => void; placeholder?: string; suffix?: string; hint?: string;
-}) {
-  return (
-    <div className="flex-1 min-w-32">
-      <label className="block text-xs text-gray-500 mb-1">{label}</label>
-      <div className="relative">
-        <input
-          type="number" min="0" step="1"
-          value={value || ''}
-          placeholder={placeholder ?? '0'}
-          onKeyDown={blockInvalidKeys}
-          onWheel={(e) => e.currentTarget.blur()}
-          onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-          className={`w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 ${suffix ? 'pr-16' : ''}`}
-        />
-        {suffix && (
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">{suffix}</span>
-        )}
-      </div>
-      {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-    </div>
-  );
-}
+      <Category icon="🌱" label="Sustainable Aviation Fuel" description="1 status pt per $1 contributed · no redeemable points" points={c.saf.points} statusPoints={c.saf.statusPoints}>
+        <NumberInput label="SAF contributions" prefix="$" value={spend.safDollars} onChange={set('safDollars')} />
+      </Category>
 
-export default function PartnerEarnings({ spend, earnings, carRentalMilesPerRental, onChange }: Props) {
-  function update(patch: Partial<PartnerSpend>) {
-    onChange({ ...spend, ...patch });
-  }
-
-  return (
-    <div>
-      <div className="flex flex-col gap-3">
-        {/* Shopping Portal */}
-        <CategoryRow
-          label="Atmos Shopping Portal"
-          description="Rate varies by retailer — 1 SP per 3 miles earned"
-          icon="🛍️"
-          miles={earnings.shopping.miles}
-          statusPoints={earnings.shopping.statusPoints}
-        >
-          <DollarInput
-            label="Amount spent"
-            value={spend.shoppingDollars}
-            onChange={(v) => update({ shoppingDollars: v })}
-          />
-          <NumberInput
-            label="Miles per dollar"
-            value={spend.shoppingMilesPerDollar}
-            onChange={(v) => update({ shoppingMilesPerDollar: Math.max(v, 0) })}
-            placeholder={String(SHOPPING_DEFAULT_MILES_PER_DOLLAR)}
-            suffix="miles/$"
-          />
-        </CategoryRow>
-
-        {/* Hotels */}
-        <CategoryRow
-          label="Hotels"
-          description="Choice Hotels, Marriott, Best Western, IHG — 1 mile/$1 · 1 SP/$1"
-          icon="🏨"
-          miles={earnings.hotels.miles}
-          statusPoints={earnings.hotels.statusPoints}
-        >
-          <DollarInput
-            label="Total hotel spend"
-            value={spend.hotelDollars}
-            onChange={(v) => update({ hotelDollars: v })}
-          />
-        </CategoryRow>
-
-        {/* Car Rentals */}
-        <CategoryRow
-          label="Car Rentals"
-          description={`Avis / Budget — ${carRentalMilesPerRental.toLocaleString()} miles per rental · 1 SP/$1`}
-          icon="🚗"
-          miles={earnings.carRentals.miles}
-          statusPoints={earnings.carRentals.statusPoints}
-        >
-          <NumberInput
-            label="Number of rentals"
-            value={spend.carRentals}
-            onChange={(v) => update({ carRentals: v })}
-            suffix="rentals"
-            hint={`Earns ${carRentalMilesPerRental.toLocaleString()} miles per rental`}
-          />
-          <DollarInput
-            label="Total rental spend"
-            value={spend.carRentalDollars}
-            onChange={(v) => update({ carRentalDollars: v })}
-            hint="Earns 1 status pt per $1"
-          />
-        </CategoryRow>
-
-        {/* Cruises */}
-        <CategoryRow
-          label="Cruises"
-          description="Via Alaska Vacations portal — 1 mile/$1 · 1 SP/$1"
-          icon="🚢"
-          miles={earnings.cruises.miles}
-          statusPoints={earnings.cruises.statusPoints}
-        >
-          <DollarInput
-            label="Cruise spend"
-            value={spend.cruiseDollars}
-            onChange={(v) => update({ cruiseDollars: v })}
-          />
-        </CategoryRow>
-
-        {/* Lyft */}
-        <CategoryRow
-          label="Lyft"
-          description="2 miles/$1 on regular rides · 1 SP/$1"
-          icon="🚘"
-          miles={earnings.lyft.miles}
-          statusPoints={earnings.lyft.statusPoints}
-        >
-          <DollarInput
-            label="Lyft spend"
-            value={spend.lyftDollars}
-            onChange={(v) => update({ lyftDollars: v })}
-          />
-        </CategoryRow>
-
-        {/* SAF */}
-        <CategoryRow
-          label="Sustainable Aviation Fuel"
-          description="Status points only — no Atmos Miles earned · 1 SP/$1"
-          icon="🌱"
-          miles={earnings.saf.miles}
-          statusPoints={earnings.saf.statusPoints}
-        >
-          <DollarInput
-            label="SAF contribution"
-            value={spend.safDollars}
-            onChange={(v) => update({ safDollars: v })}
-          />
-        </CategoryRow>
-
-        {/* GCI */}
-        <CategoryRow
-          label="GCI Internet / Cellular"
-          description="Alaska-based telecom partner · 1 SP/$1"
-          icon="📡"
-          miles={earnings.gci.miles}
-          statusPoints={earnings.gci.statusPoints}
-        >
-          <DollarInput
-            label="GCI spend"
-            value={spend.gciDollars}
-            onChange={(v) => update({ gciDollars: v })}
-          />
-        </CategoryRow>
-      </div>
+      <Category
+        icon="🔁"
+        label="Points transfers"
+        description={community === 'globalLocals' ? 'Global Locals: 1 status pt per 25 points transferred in' : 'Bilt, Marriott and other transfers add points but no status points'}
+        points={c.transfers.points}
+        statusPoints={c.transfers.statusPoints}
+      >
+        <NumberInput label="Points transferred in" integer step={1000} value={spend.transferredPoints} onChange={set('transferredPoints')} hint="Exclude promotional transfer bonuses" />
+      </Category>
     </div>
   );
 }

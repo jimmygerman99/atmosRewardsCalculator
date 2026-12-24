@@ -1,0 +1,177 @@
+# SPG
+# Source: https://www.alaskaair.com/atmosrewards/content/earn-points/status-points-guide
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Headline and Image Hero
+
+Status points and redeemable points work differently. This guide covers the difference, how your 2027 earning choice sets the rate, and how you earn with our partners.
+
+Atmos™ Rewards  status points guide
+
+Status points vs. redeemable points
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|false
+
+Status points vs. redeemable points
+Status points move you toward milestones and higher status levels. Redeemable points can be used to book award travel on Alaska Airlines, Hawaiian Airlines, oneworld alliance partners and other global partners. Status points are earned annually, and your total resets to zero at the beginning of every calendar year.
+Earning status points with airline partners
+When you travel on an eligible fare with Alaska Airlines’ global partners—including oneworld alliance members and select international carriers — you’ll earn both status points and redeemable points. The number of points earned depends on the airline partner, where you booked your flight, and the fare class of your ticket. Some partners only earn status points if they are booked on Alaskaair.com, so be sure to review our earn charts for details prior to booking your flight. In 2027, your earn choice will affect these rates too.
+Earning status points for award travel
+When you book award travel using your Atmos Rewards points, those flights will help you earn toward status and milestones. Currently, you’ll earn one status point for every mile you fly. Starting in 2027, the rate at which you’ll earn status points will depend on how you choose to earn. Learn more about earn choice.
+Earning status points with non-airline partners
+You can earn both status points and redeemable points through a wide variety of non-airline partners, including hotels, car rentals, credit cards, rideshare, and everyday partners. It’s important to note that the rate at which you earn each type of point may differ depending on the partner and activity. The table below details how status points are earned across these partners.
+
+FeatureBanner_1 - if no cta
+
+--ds-basic-color-page-background-default
+
+segment-improved-upgrade-priority_v6
+
+Earn 1 status point per $1 spent
+For eligible
+Stays by Alaska Vacations, Stays by Hawaiian Vacations, Alaska Vacation packages, Hawaiian Vacation packages, Alaska Car Rentals, Hawaiian Car Rentals, and Alaska Hawaiian Cruises.
+
+Hotels, cars, and cruises booked with us
+
+Segment - Hotels, cars, and cruises booked with us
+
+Earn 1 status point per $1 spent
+
+Grid - Atmos rewards summit
+
+segment-by-distance-header_v3
+
+Available now: Earn 1 status point per $2 spent on purchases
+No limit on status points earned.
+Status points will post to the primary cardholder's Atmos™ Rewards program account within 4-6 weeks
+
+Atmos™ Rewards Summit Visa Infinite® card
+
+Atmos™ Rewards Summit Visa Infinite® card 2026 updates
+
+Grid - Atmos rewards ascent, business
+
+Earn 1 status point per $3 spent on purchases, uncapped on January 1, 2026.
+For eligible purchases on
+Atmos™ Rewards Ascent Visa Signature® card,
+Atmos™ Rewards Visa® Business card and
+Hawaiian Airlines® World Elite Mastercard®.
+No limit on status points earned.
+Status points will post to the primary cardholder's Atmos™ Rewards program account within
+4-6 weeks.
+
+Atmos™ Rewards Ascent, Business, and Hawaiian Airlines® credit cards
+
+ascent-business-cards.svg
+
+Segment - Atmos™ Rewards Ascent and Atmos™ Business card purchases
+
+Earn 1 status point per 3 points earned*
+*Bonus points are not eligible
+
+Segment - Everyday partners - header
+
+Earn 1 status point for every $1 contributed
+
+Sustainable Aviation Fuel Contributions
+
+How status points count toward status
+
+How status points count toward status
+Status points contribute to your status tier and milestones based on the date you completed an activity – not when it posts to your account. For instance, if a partner records your transaction in 2026, those status points will apply toward your qualification period for 2026 (January 1 through December 31) – even if it posts in 2027.
+In some cases, the transaction date provided by our non-airline partners may differ from the date you completed an eligible purchase or activity. The table below outlines when an eligible activity must occur to count toward the status points you earn during a program year.
+Partner | Status point earn rate | Activity that qualifies for status points | Activity that does not qualify for status points | Status point count toward 2026 status if |
+Atmos™ Rewards Summit Visa Infinite® Card | 1 status point for every $2 spent | Net Purchases | Fees, including the annual fee
+Bonus spend categories do not earn additional status points | Transaction must post to your card account in 2026 |
+Atmos™ Rewards Ascent Visa Signature® Card
+Atmos™ Rewards Visa®
+Business card | 1 status point for every $3 spent | Net Purchases | Fees, including the annual fee
+Bonus spend categories do not earn additional status points | Transaction must post to your card account in 2026 |
+The Hawaiian Airlines® Bank of Hawaii World Elite Mastercard®
+Hawaiian Airlines® World Elite Mastercard®
+Hawaiian Airlines® World Elite Business Mastercard® | 1 status point for every $3 spent | Net Purchases | Fees, including the annual fee
+Bonus spend categories do not earn additional status points | Transaction must post to your card account in 2026 |
+Lyft | 1 status point for every $1 spent | Base fare charges | Taxes, fees, tolls, and tips | Points from ride must post in 2026 |
+Alaska Vacations and Hawaiian Vacations | 1 status point for every $1 spent | Base rate for stays, packages, and vacation rentals | Taxes and fees | Stays must be completed on or before December 31, 2026 |
+Alaska Hawaiian Cruises | 1 status point for every $1 spent | Base fare | Taxes, fees, tolls, and tips | Cruise must be completed on or before December 31, 2026 |
+Avis and Budget Car Rentals made through Alaska Car Rentals and
+Hawaiian Car Rentals | 1 status point for every $1 spent | Base rental rate | Taxes and fees
+Avis and Budget car rental bookings not made through Alaska Car Rentals or Hawaiian Car Rentals | Car must be picked up on or before December 31, 2026 |
+Atmos™ Rewards Shopping | 1 status point for every 3 base points earned | Points earned for purchases with participating merchants | Bonus points, such as sign up bonuses or limited time promotions | Purchase date in 2026 |
+Atmos™ Rewards Dining | 1 status point for every 3 base points earned | Points earned when dining at participating restaurants | Bonus points, including new member bonuses, additional points for leaving reviews, and other limited time promotions | Dining complete in 2026 |
+CLEAR | 1 status point for every 3 base points earned | Points earned for enrollment or renewal | Bonus points earned through limited-time promotions | Points must be posted to account in 2026 |
+Safeway | 1 status point for every 3 base points earned | Points earned through redeeming U™ points | Bonus points, including new member bonuses and other limited time promotions | U™ points redemption initiated in 2026 |
+Foodland | 1 status point for every 3 base points earned | Points earned through redeeming Maikaʻi points | Bonus points | Maikaʻi points redemption initiated in 2026 |
+e-Rewards | 1 status point for every 3 base points earned | Points earned from redeeming e-Rewards Currency | Bonus points, including sign up bonuses | e-Rewards currency redemption initiated in 2026 |
+GCI | 1 status point for every 3 base points earned | Points earned with an eligible GCI cable TV, Internet, cellular, and local and long-distance plan | Bonus points, including refer-a-friend, anniversary bonuses, sweepstakes, and other limited time promotions | Points must be posted to account in 2026 |
+Greenlight | 1 status point for every 3 base points earned | Points earned after a qualifying sign up | Bonus points, including refer-a-friend, anniversary bonuses, sweepstakes, and other limited time promotions | Sign up terms fully met in 2026 |
+The Opinion Terminal | 1 status point for every 3 base points earned | Points earned for completing surveys | Bonus points, including sign up bonuses or limited time promotions | Survey completed in 2026 |
+1-800-Flowers / Harry & David | 1 status point for every 3 base points earned | Points earned for purchases with 1-800-Flowers and its family of gifting brands, including Harry & David®, Cheryl’s Cookies®, and The Popcorn Factory® |  | Purchase completed in 2026 |
+Teleflora | 1 status point for every 3 base points earned | Points earned for flower purchases | Bonus points earned through limited-time promotions | Purchase of flowers completed in 2026 |
+Laithwaites | 1 status point for every 3 base points earned | Points earned for wine club subscriptions
+Purchase date |  | Points must post in 2026 |
+Sustainable Aviation Fuel Contributions | 1 status point for every $1 contributed | Contributions made through Chooose or while booking flights on alaskaair.com |  | Transaction complete in 2026 |
+Partners that are not eligible to earn status points
+Alamo
+Avis and Budget rentals booked outside of Alaska Car Rentals or Hawaiian Car Rentals
+Best Western
+Bilt Rewards
+Choice Hotels
+Coast Hotels
+Diners Club
+Dollar
+Hertz
+InterContinental Hotels Group
+Marriott Bonvoy
+National
+Rate
+Rocketmiles
+Thrifty
+Westmark Hotels
+
+Updated terms and conditions:
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|left_grouped|true
+
+Updated terms and conditions:
+Non-air
+2025: Members will receive 1,000 status points for every 3,000 Atmos Rewards® points earned across eligible non-airline transactions in the hotel, cruise, car rental, ride share, and everyday categories. Points earned through transfer partners (including Bilt, hotel partner transfers, and other financial partners) are not eligible to earn status points. Purchased, gifted, or transferred points are not eligible to earn status points. Status points are nonredeemable and cannot be used toward award travel.
+2026:
+Members earn 1 status point for every $1 spent with the following partners: Lyft, Stays by Alaska Vacations, Stays by Hawaiian Vacations, Alaska Vacation packages, Hawaiian Vacation packages, Alaska Car Rentals, Hawaiian Car Rentals, and Alaska Hawaiian Cruises.
+Eligible spending does not include taxes, fees, tolls, or tips. Only the actual purchase amount counts toward earning status points.
+For all other eligible non-airline transactions in the everyday category (as specified here), members earn 1 status point for every 3 Atmos Rewards base points earned.
+Points earned through transfer partners—including Bilt, hotel partner transfers, and other financial partners—do not count toward status points.
+Purchased, gifted, or transferred points are not eligible for earning status points.
+Status points cannot be redeemed for award travel or any other reward. They are only used to qualify for status and milestones.
+Status points are added to your account based on the activity date provided by the partner.
+The Hawaiian Airlines Bank of Hawaii World Elite Mastercard, Hawaiian Airlines World Elite Mastercard, and Hawaiian Airlines World Elite Business Mastercard are issued by Barclays Bank Delaware pursuant to a license from Mastercard International Incorporated. Mastercard, World Mastercard, World Elite Mastercard, World Elite Mastercard for Business, and the circles design are registered trademarks of Mastercard International Incorporated.
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Meet your new travel companions
+
+Meet your new travel companions​
+
+Credit Cards - 3840x2160.png
+
+Campaign - Meet your new travel companions​
+
+--ds-basic-color-page-background-utility
+
+earn-points/status-points-guide

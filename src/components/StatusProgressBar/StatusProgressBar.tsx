@@ -1,4 +1,4 @@
-import { TIERS, MILESTONE_DATA, BAR_MAX, getCurrentTier, getNextTier, getNextMilestone } from '../../data/tiers';
+import { TIERS, MILESTONES, BAR_MAX, getCurrentTier, getNextTier, getNextMilestone } from '../../engine';
 
 interface Props {
   statusPoints: number;
@@ -18,13 +18,13 @@ export default function StatusProgressBar({ statusPoints }: Props) {
   // Tiers shown on bar (skip Member at 0 to avoid crowding left edge label)
   const tierMarkers = TIERS.filter(t => t.threshold > 0 && t.threshold <= BAR_MAX);
   // Milestones shown on bar
-  const milestoneMarkers = MILESTONE_DATA.filter(m => m.points <= BAR_MAX);
+  const milestoneMarkers = MILESTONES.filter(m => m.points <= BAR_MAX);
 
   return (
-    <div className="mt-6 bg-white rounded-2xl border border-gray-100 shadow-xl shadow-slate-900/20 p-5">
+    <div className="card p-5 sm:p-6">
       <div className="flex items-center justify-between mb-1">
-        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Status Progress</h2>
-        <span className="text-xs text-gray-400">{statusPoints.toLocaleString()} SP earned</span>
+        <h2 className="font-display text-lg font-semibold text-midnight">Status Progress</h2>
+        <span className="text-xs text-slate-soft">{statusPoints.toLocaleString()} SP projected</span>
       </div>
 
       {/* Current tier + points to next */}
@@ -33,9 +33,9 @@ export default function StatusProgressBar({ statusPoints }: Props) {
           {current.label}
         </span>
         {next ? (
-          <span className="text-sm text-gray-500">
-            <span className="font-bold text-blue-950">{(next.threshold - statusPoints).toLocaleString()}</span>
-            {' '}more pts to{' '}
+          <span className="text-sm text-slate-soft">
+            <span className="font-bold text-midnight">{(next.threshold - statusPoints).toLocaleString()}</span>
+            {' '}more status pts to{' '}
             <span className={`font-semibold ${next.textColor}`}>{next.label}</span>
           </span>
         ) : (
@@ -54,7 +54,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
             return (
               <span
                 key={tier.tier}
-                className={`absolute text-xs font-semibold -translate-x-1/2 ${reached ? tier.textColor : 'text-gray-300'}`}
+                className={`absolute text-xs font-semibold -translate-x-1/2 ${reached ? tier.textColor : 'text-slate-soft/40'}`}
                 style={{ left: `${pos}%` }}
               >
                 {tier.label}
@@ -64,10 +64,10 @@ export default function StatusProgressBar({ statusPoints }: Props) {
         </div>
 
         {/* The bar itself */}
-        <div className="relative h-3 bg-gray-100 rounded-full">
+        <div className="relative h-3 bg-mist rounded-full">
           {/* Fill */}
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-950 to-blue-700 transition-all duration-500"
+            className="h-full rounded-full bg-gradient-to-r from-midnight-2 via-lagoon to-aurora transition-all duration-500"
             style={{ width: `${fillPct}%` }}
           />
 
@@ -78,7 +78,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
             return (
               <div
                 key={tier.tier}
-                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm transition-colors ${reached ? tier.dotColor : 'bg-gray-200'}`}
+                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm transition-colors ${reached ? tier.dotColor : 'bg-mist ring-1 ring-midnight/10'}`}
                 style={{ left: `${pos}%` }}
               />
             );
@@ -94,10 +94,10 @@ export default function StatusProgressBar({ statusPoints }: Props) {
                 key={m.points}
                 className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rotate-45 border transition-colors ${
                   reached
-                    ? 'bg-yellow-400 border-yellow-500'
+                    ? 'bg-plumeria border-sunset'
                     : isNext
-                    ? 'bg-white border-blue-500 ring-1 ring-blue-400'
-                    : 'bg-white border-gray-300'
+                    ? 'bg-field border-lagoon ring-2 ring-lagoon/30'
+                    : 'bg-field border-midnight/20'
                 }`}
                 style={{ left: `${pos}%` }}
               />
@@ -115,7 +115,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
               <span
                 key={m.points}
                 className={`absolute text-[10px] -translate-x-1/2 font-medium ${
-                  isNext ? 'text-blue-600' : reached ? 'text-yellow-600' : 'text-gray-300'
+                  isNext ? 'text-lagoon' : reached ? 'text-sunset' : 'text-slate-soft/40'
                 }`}
                 style={{ left: `${pos}%` }}
               >
@@ -126,34 +126,34 @@ export default function StatusProgressBar({ statusPoints }: Props) {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-4 mt-2 text-[10px] text-gray-400">
+        <div className="flex items-center gap-4 mt-2 text-[10px] text-slate-soft">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-800 inline-block" /> Tier threshold
+            <span className="w-2.5 h-2.5 rounded-full bg-midnight-2 inline-block" /> Tier threshold
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2 h-2 rotate-45 bg-yellow-400 border border-yellow-500 inline-block" /> Milestone reward
+            <span className="w-2 h-2 rotate-45 bg-plumeria border border-sunset inline-block" /> Milestone reward
           </span>
         </div>
       </div>
 
       {/* ── Next milestone callout ── */}
       {nextMilestone && (
-        <div className="mt-5 p-4 bg-blue-950/5 border border-blue-900/15 rounded-xl">
+        <div className="mt-5 rounded-2xl border border-plumeria/40 bg-gradient-to-br from-plumeria/15 via-paper to-glacier/15 p-4">
           <div className="flex items-start justify-between mb-2">
             <div>
-              <p className="text-xs font-semibold text-blue-950 uppercase tracking-wide">
+              <p className="eyebrow text-sunset">
                 Next Milestone — {nextMilestone.points.toLocaleString()} SP
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">
-                <span className="font-semibold text-blue-800">{(nextMilestone.points - statusPoints).toLocaleString()}</span> more pts away · Choose {nextMilestone.choices} reward{nextMilestone.choices > 1 ? 's' : ''}
+              <p className="text-xs text-slate-soft mt-0.5">
+                <span className="font-semibold text-midnight">{(nextMilestone.points - statusPoints).toLocaleString()}</span> more pts away · Choose {nextMilestone.choices} reward{nextMilestone.choices > 1 ? 's' : ''}
               </p>
             </div>
-            <span className="text-xl">🎁</span>
+            
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-2">
             {nextMilestone.rewards.map(r => (
-              <li key={r} className="flex items-center gap-1.5 text-xs text-gray-600">
-                <span className="w-1 h-1 rounded-full bg-blue-400 shrink-0" />
+              <li key={r} className="flex items-center gap-1.5 text-xs text-ink">
+                <span className="w-1 h-1 rounded-full bg-lagoon shrink-0" />
                 {r}
               </li>
             ))}

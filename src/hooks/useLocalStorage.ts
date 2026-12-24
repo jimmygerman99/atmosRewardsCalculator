@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 // Bump this when the shape of persisted state changes to avoid loading stale data.
-const STORAGE_VERSION = 5;
+const STORAGE_VERSION = 6; // 6: 2027 engine (new flight, card, partner and balance shapes)
 const VERSION_KEY = 'atmos_storage_version';
 
 // On first load, if the stored version doesn't match, wipe all atmos_ keys.

@@ -1,56 +1,47 @@
-import type { EarningMethod2026 } from '../../types';
+import type { EarnChoice } from '../../engine';
 
 interface Props {
-  value: EarningMethod2026;
-  onChange: (method: EarningMethod2026) => void;
+  value: EarnChoice;
+  onChange: (method: EarnChoice) => void;
 }
 
-const OPTIONS: { id: EarningMethod2026; label: string; description: string }[] = [
-  {
-    id: 'distance',
-    label: 'Distance',
-    description: '1 pt per mile flown',
-  },
-  {
-    id: 'spend',
-    label: 'Spend',
-    description: '5 pts per $1 of ticket price',
-  },
-  {
-    id: 'segment',
-    label: 'Segment',
-    description: '500 pts per flight segment',
-  },
+const OPTIONS: { id: EarnChoice; label: string; description: string; award: string }[] = [
+  { id: 'distance', label: 'Distance', description: '1 pt per mile flown', award: 'Awards: 1 SP per mile' },
+  { id: 'price', label: 'Price paid', description: '5 pts per $1 (before taxes)', award: 'Awards: 1 SP per 20 pts redeemed' },
+  { id: 'segment', label: 'Segment', description: '500 pts per flight', award: 'Awards: 500 SP per flight' },
 ];
 
 export default function EarningMethodSelector({ value, onChange }: Props) {
   return (
-    <div className="mb-6 p-4 bg-blue-950/5 border border-blue-900/15 rounded-xl">
+    <div className="mb-5 rounded-2xl border border-lagoon/20 bg-gradient-to-br from-glacier/20 via-paper to-plumeria/10 p-4">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-xs font-semibold text-blue-900 uppercase tracking-wide">2026 Earning Method</span>
-        <span className="text-xs bg-blue-900 text-blue-100 px-2 py-0.5 rounded-full font-medium">New in 2026</span>
+        <span className="eyebrow text-lagoon-dark">How you earn on flights</span>
+        <span className="pill bg-sunset text-white">New for 2027</span>
       </div>
-      <p className="text-xs text-blue-800/70 mb-3">
-        Choose how you earn points on flights. You can change your selection once per calendar year.
+      <p className="text-xs text-slate-soft mb-3">
+        Applies to Alaska, Hawaiian and partner flights from Jan 1, 2027. Existing members default to distance; members who join in 2027
+        default to price paid. You can change it once per calendar year.
       </p>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         {OPTIONS.map((opt) => (
           <button
             key={opt.id}
             onClick={() => onChange(opt.id)}
-            className={`text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+            className={`text-left px-3.5 py-3 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
               value === opt.id
-                ? 'bg-blue-950 border-blue-950 text-white'
-                : 'bg-white border-blue-900/20 text-blue-900 hover:border-blue-900/50'
+                ? 'bg-midnight border-midnight text-white shadow-lg shadow-midnight/20'
+                : 'bg-field border-midnight/10 text-midnight hover:border-lagoon/50'
             }`}
           >
-            <p className="font-semibold mb-0.5">{opt.label}</p>
-            <p className={`font-normal leading-tight ${value === opt.id ? 'text-blue-300' : 'text-blue-800/60'}`}>
-              {opt.description}
-            </p>
+            <p className="font-display text-base font-semibold mb-0.5">{opt.label}</p>
+            <p className={`font-normal leading-tight ${value === opt.id ? 'text-glacier' : 'text-points'}`}>{opt.description}</p>
+            <p className={`font-normal leading-tight mt-0.5 ${value === opt.id ? 'text-white/60' : 'text-slate-soft'}`}>{opt.award}</p>
           </button>
         ))}
       </div>
+      <p className="text-[11px] text-slate-soft mt-3">
+        No class-of-service bonus or 500-point minimum anymore. Saver and Basic Economy fares earn nothing under any method.
+      </p>
     </div>
   );
 }

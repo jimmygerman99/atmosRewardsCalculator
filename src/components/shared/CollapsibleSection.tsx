@@ -1,55 +1,53 @@
 import { useState } from 'react';
 
 interface Props {
+  id: string;
+  step: number;
+  icon: React.ReactNode;
   title: string;
   description: string;
   defaultOpen?: boolean;
-  miles: number;
+  points: number;
   statusPoints: number;
   children: React.ReactNode;
 }
 
-export default function CollapsibleSection({ title, description, defaultOpen = true, miles, statusPoints, children }: Props) {
+export default function CollapsibleSection({ id, step, icon, title, description, defaultOpen = true, points, statusPoints, children }: Props) {
   const [open, setOpen] = useState(defaultOpen);
-  const hasEarnings = miles > 0 || statusPoints > 0;
+  const active = points > 0 || statusPoints > 0;
 
   return (
-    <div className={`rounded-2xl border bg-white mb-4 overflow-hidden transition-all shadow-xl ${
-      hasEarnings ? 'border-blue-200 shadow-blue-950/30' : 'border-gray-100 shadow-slate-900/20'
-    }`}>
-      {/* Colored left accent bar when active */}
-      <div className={`h-1 w-full transition-colors ${hasEarnings ? 'bg-gradient-to-r from-blue-900 to-blue-600' : 'bg-transparent'}`} />
-
-      {/* Header — always visible */}
-      <button
-        onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer group"
-      >
-        <div className="flex items-center gap-3">
-          <span className={`w-2 h-2 rounded-full shrink-0 transition-colors ${hasEarnings ? 'bg-blue-900' : 'bg-gray-300'}`} />
-          <div>
-            <p className={`text-base font-semibold transition-colors ${hasEarnings ? 'text-blue-950' : 'text-gray-700'}`}>{title}</p>
-            {!open && !hasEarnings && (
-              <p className="text-xs text-gray-500 mt-0.5">{description}</p>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 shrink-0 ml-4">
-          <div className={`text-right text-xs ${hasEarnings ? '' : 'invisible'}`}>
-            <p><span className="font-semibold text-blue-800">{miles.toLocaleString()}</span> <span className="text-gray-400">miles</span></p>
-            <p><span className="font-semibold text-emerald-600">{statusPoints.toLocaleString()}</span> <span className="text-gray-400">status pts</span></p>
-          </div>
-          <span className={`text-gray-400 text-sm transition-transform duration-200 group-hover:text-gray-600 ${open ? 'rotate-180' : ''}`}>▼</span>
-        </div>
+    <section id={id} className="card overflow-hidden scroll-mt-4">
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group flex w-full items-center gap-4 px-5 sm:px-6 py-5 text-left cursor-pointer">
+        <span
+          className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-lg transition-colors ${
+            active ? 'bg-gradient-to-br from-lagoon to-midnight-2 text-white' : 'bg-mist text-midnight-2'
+          }`}
+        >
+          {icon}
+          <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-field text-[10px] font-bold text-midnight ring-1 ring-midnight/10">
+            {step}
+          </span>
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-lg font-semibold text-midnight">{title}</span>
+          <span className="block text-xs text-slate-soft truncate">{description}</span>
+        </span>
+        <span className={`hidden sm:block text-right text-xs num ${active ? '' : 'opacity-0'}`}>
+          <span className="block">
+            <span className="font-bold text-points">{points.toLocaleString()}</span> <span className="text-slate-soft">pts</span>
+          </span>
+          <span className="block">
+            <span className="font-bold text-status">{statusPoints.toLocaleString()}</span> <span className="text-slate-soft">SP</span>
+          </span>
+        </span>
+        <span className={`grid h-8 w-8 place-items-center rounded-full bg-mist text-slate-soft transition-transform group-hover:text-ink ${open ? 'rotate-180' : ''}`}>
+          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+            <path d="M5.2 7.7a.75.75 0 0 1 1.06.04L10 11.6l3.74-3.86a.75.75 0 1 1 1.08 1.04l-4.28 4.42a.75.75 0 0 1-1.08 0L5.16 8.78a.75.75 0 0 1 .04-1.06Z" />
+          </svg>
+        </span>
       </button>
-
-      {open && (
-        <div className="px-5 pb-5">
-          <p className="text-xs text-gray-500 mb-4">{description}</p>
-          {children}
-        </div>
-      )}
-    </div>
+      {open && <div className="border-t border-midnight/6 px-5 sm:px-6 py-5 bg-gradient-to-b from-mist/40 to-transparent">{children}</div>}
+    </section>
   );
 }

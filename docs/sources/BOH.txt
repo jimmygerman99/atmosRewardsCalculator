@@ -1,0 +1,83 @@
+# BOH
+# Source: https://www.alaskaair.com/atmosrewards/content/credit-cards/benefits/hawaiian/bankoh-visa
+# Captured: 2026-12-23
+
+Bankoh Visa Debit Card - Atmos hero
+
+borealis-atmos-hero-content
+
+segment-atmos-rewards-visa-business-cc-hub_v2
+
+Bankoh Hawaiian Airlines® Visa® Debit Card
+
+bankoh-hawaiian-airlines-visa-debit-card.png
+
+bankoh-hawaiian-airlines-visa-debit-background.jpg
+
+Segment - Hawaiian Airlines Bankoh Visa Debit Card benefits hero
+
+Learn about our benefits - Accordion - JSON
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|left_grouped|true
+
+--ds-basic-color-page-background-default
+
+Earn
+Earn 1 point for every $2 spent on qualifying purchases up to 1,000 points per month.
+View your points balance
+
+Bankoh Hawaiian Airlines Visa Debit Card - Earn
+
+Point sharing
+Share your accumulated points with up to ten additional Atmos™ Rewards members and redeem points with no blackout dates on Hawaiian Airlines, Alaska Airlines, or our network of airline partners.
+Atmos Rewards login
+Points Sharing Terms and Condition
+Points Sharing FAQ
+
+Bankoh Hawaiian Airlines Visa Debit Card - Point sharing
+
+Redeem
+Earned points can be redeemed for award travel to more than 1,100 destinations worldwide on Hawaiian Airlines, Alaska Airlines, or our oneworld® and other global partners. Or redeem for hotel stays, car rentals, or unique experiences and events. Atmos™ Rewards points never expire, so you can redeem them anytime.
+Book travel
+
+Bankoh Hawaiian Airlines Visa Debit Card - Redeem
+
+Learn about our benefits
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|false
+
+The Bankoh Hawaiian Airlines® Visa® Debit Card is issued by Bank of Hawaii. VISA is a registered trademark of Visa International Service Association and used under license.
+
+HA Bankoh Visa Debit Card disclosure
+
+Grid - miniBanner - prefooter
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250725_4-ways-to-fly_v14
+
+First seated, first served, First Class.
+
+First_Class_-_3840x2160.png
+
+First Class - 3840x2160.png
+
+Segment - First seated, first served, First Class.
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Bankoh Hawaiian Airlines® Visa® Debit Card - Benefits
+
+credit-cards/benefits/hawaiian/bankoh-visa

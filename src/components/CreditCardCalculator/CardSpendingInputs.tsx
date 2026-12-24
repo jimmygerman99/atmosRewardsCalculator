@@ -1,132 +1,120 @@
-import type { CardSpend, CreditCard } from '../../types';
+import { BILT_RENT_ANNUAL_CAP, type Card, type CardResult, type CardSpend } from '../../engine';
+import NumberInput from '../shared/NumberInput';
 
 interface Props {
-  card: CreditCard;
+  card: Card;
   spend: CardSpend;
+  result: CardResult;
   onChange: (spend: CardSpend) => void;
 }
 
-export default function CardSpendingInputs({ card, spend, onChange }: Props) {
-  function handleChange(field: keyof Omit<CardSpend, 'cardId' | 'bonusSpend' | 'includeAnniversaryBonus'>, value: string) {
-    const num = parseFloat(value) || 0;
-    onChange({ ...spend, [field]: num });
-  }
+function Toggle({ checked, onChange, title, badge, note }: { checked: boolean; onChange: (v: boolean) => void; title: string; badge?: string; note?: string }) {
+  return (
+    <label className="flex items-start gap-3 cursor-pointer select-none">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 w-4 h-4 rounded accent-lagoon cursor-pointer" />
+      <div>
+        <span className="text-sm text-ink font-medium">{title}</span>
+        {badge && <span className="ml-2 text-xs text-status font-semibold">{badge}</span>}
+        {note && <p className="text-xs text-slate-soft/80">{note}</p>}
+      </div>
+    </label>
+  );
+}
 
-  function handleBonusSpendChange(field: string, value: string) {
-    const num = parseFloat(value) || 0;
-    onChange({ ...spend, bonusSpend: { ...(spend.bonusSpend ?? {}), [field]: num } });
-  }
+export default function CardSpendingInputs({ card, spend, result, onChange }: Props) {
+  const spLabel = card.statusPointDivisor > 0 ? `1 status pt per $${card.statusPointDivisor}` : 'No status points';
+  const hasAnniversary = card.anniversaryStatusPoints > 0 || card.anniversaryPointTiers.length > 0;
 
   return (
-    <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-lg">
-      <div className="flex items-start justify-between mb-4">
+    <div className="subcard sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-semibold text-gray-800">{card.name}</h3>
-          <p className="text-xs text-gray-500">{card.issuer} · ${card.annualFee}/yr annual fee</p>
+          <h3 className="font-display text-lg font-semibold text-midnight">{card.name}</h3>
+          <p className="text-xs text-slate-soft">
+            {card.issuer}
+            {card.annualFee !== null && ` · $${card.annualFee}/yr`} · {spLabel}
+            {card.monthlyPointsCap !== null && ` · max ${card.monthlyPointsCap.toLocaleString()} pts/month`}
+          </p>
+          {card.provisional && (
+            <p className="text-xs text-amber-600 mt-1">Pre-launch estimate — Alaska hasn’t published final earning rates.</p>
+          )}
         </div>
-        <div className="text-right text-xs text-gray-500">
-          <p>3x Alaska/Hawaiian flights</p>
-          {card.bonusCategories.map(cat => (
-            <p key={cat.field}>{cat.multiplier}x {cat.label.split(',')[0].toLowerCase()}, etc.</p>
-          ))}
-          <p>1x everything else</p>
-          <p>1 SP / ${card.statusPointsPerDollar === 0.5 ? '2' : '3'}</p>
+        <div className="text-right text-xs">
+          <p>
+            <span className="font-semibold text-points">{result.points.toLocaleString()}</span> <span className="text-slate-soft/80">pts</span>
+          </p>
+          <p>
+            <span className="font-semibold text-status">{result.statusPoints.toLocaleString()}</span> <span className="text-slate-soft/80">SP</span>
+          </p>
         </div>
       </div>
 
+      <p className="text-xs text-slate-soft/80 mb-3">Enter annual spend. Status points count every dollar the same — bonus categories don’t add extra status points.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">
-            Alaska/Hawaiian Airline Purchases
-          </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
-            <input
-              type="number"
-              min="0"
-              step="1"
-              value={spend.alaskaHawaiianFlights || ''}
-              placeholder="0"
-              onWheel={(e) => e.currentTarget.blur()}
-              onChange={(e) => handleChange('alaskaHawaiianFlights', e.target.value)}
-              className="w-full pl-7 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
-          <p className="text-xs text-gray-400 mt-1">Earns 3x miles</p>
-        </div>
-
-        {card.bonusCategories.map(cat => (
-          <div key={cat.field}>
-            <label className="block text-sm text-gray-600 mb-1">{cat.label}</label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
-              <input
-                type="number" min="0" step="1"
-                value={(spend.bonusSpend ?? {})[cat.field] || ''}
-                placeholder="0"
-                onWheel={(e) => e.currentTarget.blur()}
-                onChange={(e) => handleBonusSpendChange(cat.field, e.target.value)}
-                className="w-full pl-7 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-              />
-            </div>
-            <p className="text-xs text-gray-400 mt-1">Earns {cat.multiplier}x miles</p>
-          </div>
+        {card.categories.map((cat) => (
+          <NumberInput
+            key={cat.id}
+            label={cat.label}
+            prefix="$"
+            value={spend.categorySpend[cat.id] ?? 0}
+            onChange={(n) => onChange({ ...spend, categorySpend: { ...spend.categorySpend, [cat.id]: n } })}
+            hint={`${cat.multiplier}× points`}
+          />
         ))}
-
-        <div>
-          <label className="block text-sm text-gray-600 mb-1">
-            All Other Purchases
-          </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">$</span>
-            <input
-              type="number"
-              min="0"
-              step="1"
-              value={spend.other || ''}
-              placeholder="0"
-              onWheel={(e) => e.currentTarget.blur()}
-              onChange={(e) => handleChange('other', e.target.value)}
-              className="w-full pl-7 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </div>
-          <p className="text-xs text-gray-400 mt-1">Earns 1x miles</p>
-        </div>
+        <NumberInput
+          label="All other purchases"
+          prefix="$"
+          value={spend.otherSpend}
+          onChange={(n) => onChange({ ...spend, otherSpend: n })}
+          hint={`${card.otherRate}× points`}
+        />
+        {card.biltRent && (
+          <NumberInput
+            label="Rent paid through Bilt"
+            prefix="$"
+            value={spend.biltRent}
+            onChange={(n) => onChange({ ...spend, biltRent: n })}
+            hint={`3× points up to $${BILT_RENT_ANNUAL_CAP.toLocaleString()}/yr, plus status points`}
+          />
+        )}
       </div>
 
-      {card.boaAccountBonus && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <label className="flex items-center gap-3 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={spend.includeBoaBonus ?? false}
-              onChange={(e) => onChange({ ...spend, includeBoaBonus: e.target.checked })}
-              className="w-4 h-4 rounded accent-blue-900 cursor-pointer"
+      {(card.boaBonus || hasAnniversary || card.spendThresholdStatusPoints.length > 0) && (
+        <div className="mt-4 pt-4 border-t border-midnight/8 flex flex-col gap-3">
+          {card.boaBonus && (
+            <Toggle
+              checked={spend.boaPreferred}
+              onChange={(v) => onChange({ ...spend, boaPreferred: v })}
+              title="I have an eligible Bank of America account"
+              badge={result.boaBonusPoints > 0 ? `+${result.boaBonusPoints.toLocaleString()} pts` : '+10% points'}
+              note="10% bonus on all points earned from card purchases"
             />
-            <div>
-              <span className="text-sm text-gray-700 font-medium">I have an eligible Bank of America account</span>
-              <span className="ml-2 text-xs text-blue-600 font-semibold">+10% on all purchase miles</span>
-              <p className="text-xs text-gray-400">Applies to miles earned from card purchases only</p>
-            </div>
-          </label>
-        </div>
-      )}
-
-      {card.anniversaryStatusPoints && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <label className="flex items-center gap-3 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={spend.includeAnniversaryBonus ?? false}
-              onChange={(e) => onChange({ ...spend, includeAnniversaryBonus: e.target.checked })}
-              className="w-4 h-4 rounded accent-blue-900 cursor-pointer"
+          )}
+          {hasAnniversary && (
+            <Toggle
+              checked={spend.includeAnniversary}
+              onChange={(v) => onChange({ ...spend, includeAnniversary: v })}
+              title="Include my card anniversary this year"
+              badge={
+                card.anniversaryStatusPoints > 0
+                  ? `+${card.anniversaryStatusPoints.toLocaleString()} SP`
+                  : result.anniversaryBonusPoints > 0
+                    ? `+${result.anniversaryBonusPoints.toLocaleString()} pts`
+                    : undefined
+              }
+              note={
+                card.anniversaryPointTiers.length > 0
+                  ? card.anniversaryPointTiers.map((t) => `${t.points.toLocaleString()} pts at $${t.minSpend.toLocaleString()}+`).join(' · ')
+                  : 'Awarded once per year on your account anniversary'
+              }
             />
-            <div>
-              <span className="text-sm text-gray-700 font-medium">Include anniversary bonus</span>
-              <span className="ml-2 text-xs text-emerald-600 font-semibold">+{card.anniversaryStatusPoints.toLocaleString()} status pts</span>
-              <p className="text-xs text-gray-400">Awarded once per year on your card anniversary date</p>
-            </div>
-          </label>
+          )}
+          {card.spendThresholdStatusPoints.length > 0 && (
+            <p className="text-xs text-slate-soft">
+              +10,000 status points at $100,000 and again at $200,000 in annual spend
+              {result.totalSpend >= 100_000 && <span className="text-status font-semibold"> · reached</span>}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -1,4 +1,4 @@
-import { CARDS } from '../../data/cards';
+import { CARDS } from '../../engine';
 
 interface Props {
   selectedIds: string[];
@@ -7,34 +7,38 @@ interface Props {
 
 export default function CardSelector({ selectedIds, onChange }: Props) {
   function toggle(id: string) {
-    if (selectedIds.includes(id)) {
-      onChange(selectedIds.filter((s) => s !== id));
-    } else {
-      onChange([...selectedIds, id]);
-    }
+    onChange(selectedIds.includes(id) ? selectedIds.filter((s) => s !== id) : [...selectedIds, id]);
   }
 
+  const groups: { title: string; kind: 'credit' | 'debit' }[] = [
+    { title: 'Credit cards', kind: 'credit' },
+    { title: 'Debit cards', kind: 'debit' },
+  ];
+
   return (
-    <div className="mb-8">
-      <h2 className="text-lg font-semibold text-gray-700 mb-3">Select Your Card(s)</h2>
-      <div className="flex flex-wrap gap-3">
-        {CARDS.map((card) => {
-          const selected = selectedIds.includes(card.id);
-          return (
-            <button
-              key={card.id}
-              onClick={() => toggle(card.id)}
-              className={`px-4 py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
-                selected
-                  ? 'bg-blue-950 border-blue-950 text-white'
-                  : 'bg-white border-gray-300 text-gray-700 hover:border-blue-900/40'
-              }`}
-            >
-              {card.name}
-            </button>
-          );
-        })}
-      </div>
+    <div className="mb-6 flex flex-col gap-4">
+      {groups.map((g) => (
+        <div key={g.kind}>
+          <h2 className="text-sm font-semibold text-ink mb-2">{g.title}</h2>
+          <div className="flex flex-wrap gap-2">
+            {CARDS.filter((c) => c.kind === g.kind).map((card) => {
+              const selected = selectedIds.includes(card.id);
+              return (
+                <button
+                  key={card.id}
+                  onClick={() => toggle(card.id)}
+                  className={`px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
+                    selected ? 'bg-midnight border-midnight text-white' : 'bg-field border-midnight/15 text-ink hover:border-lagoon/60'
+                  }`}
+                >
+                  {card.name}
+                  {card.provisional && <span className={`ml-1.5 text-[10px] ${selected ? 'text-amber-300' : 'text-amber-600'}`}>estimate</span>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

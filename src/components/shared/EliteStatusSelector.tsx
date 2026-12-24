@@ -1,54 +1,52 @@
-import type { EliteTier } from '../../types';
-import { ELITE_LABELS } from '../../data/flights';
+import type { EliteTier } from '../../engine';
 
 interface Props {
   value: EliteTier;
   onChange: (tier: EliteTier) => void;
-  onHighlightFlightChips: () => void;
 }
 
-const TIERS: EliteTier[] = ['none', 'silver', 'gold', 'platinum', 'titanium'];
+const TIERS: { tier: EliteTier; label: string; bonus: string }[] = [
+  { tier: 'none', label: 'No status', bonus: '' },
+  { tier: 'silver', label: 'Silver', bonus: '+25%' },
+  { tier: 'gold', label: 'Gold', bonus: '+50%' },
+  { tier: 'platinum', label: 'Platinum', bonus: '+100%' },
+  { tier: 'titanium', label: 'Titanium', bonus: '+150%' },
+];
 
 const TIER_COLORS: Record<EliteTier, string> = {
-  none: 'bg-gray-100 border-gray-300 text-gray-600',
-  silver: 'bg-gray-200 border-gray-400 text-gray-700',
-  gold: 'bg-yellow-100 border-yellow-400 text-yellow-800',
-  platinum: 'bg-sky-100 border-sky-400 text-sky-800',
-  titanium: 'bg-purple-100 border-purple-400 text-purple-800',
+  none: 'bg-field border-midnight/15 text-slate-soft',
+  silver: 'bg-gradient-to-b from-field to-slate-100 border-slate-300 text-slate-700',
+  gold: 'bg-gradient-to-b from-field to-amber-50 border-amber-300 text-amber-800',
+  platinum: 'bg-gradient-to-b from-field to-sky-50 border-sky-300 text-sky-800',
+  titanium: 'bg-gradient-to-b from-field to-violet-50 border-violet-300 text-violet-800',
 };
 
 const TIER_SELECTED: Record<EliteTier, string> = {
-  none: 'bg-gray-600 border-gray-600 text-white',
-  silver: 'bg-gray-500 border-gray-500 text-white',
-  gold: 'bg-yellow-500 border-yellow-500 text-white',
-  platinum: 'bg-sky-600 border-sky-600 text-white',
-  titanium: 'bg-purple-600 border-purple-600 text-white',
+  none: 'bg-midnight border-midnight text-white',
+  silver: 'bg-gradient-to-b from-slate-400 to-slate-600 border-slate-600 text-white',
+  gold: 'bg-gradient-to-b from-amber-400 to-amber-600 border-amber-600 text-white',
+  platinum: 'bg-gradient-to-b from-sky-500 to-sky-700 border-sky-700 text-white',
+  titanium: 'bg-gradient-to-b from-violet-500 to-violet-700 border-violet-700 text-white',
 };
 
-export default function EliteStatusSelector({ value, onChange, onHighlightFlightChips }: Props) {
+export default function EliteStatusSelector({ value, onChange }: Props) {
   return (
     <div>
-      <h2 className="text-lg font-semibold text-gray-700 mb-1">Elite Status</h2>
-      <p className="text-xs text-gray-500 mb-3">
-        Applies a bonus multiplier to your Atmos Miles on flights. You can also{' '}
-        <button
-          onClick={onHighlightFlightChips}
-          className="underline decoration-dotted text-blue-800 hover:text-blue-950 cursor-pointer transition-colors"
-        >
-          override it per flight leg
-        </button>
-        {' '}if needed.
+      <h3 className="font-display text-lg font-semibold text-midnight">Elite status</h3>
+      <p className="text-xs text-slate-soft mb-3">
+        Bonus on base flight points under every earning method. Redeemable points only — it doesn’t add status points.
       </p>
-      <div className="grid grid-cols-5 gap-2">
-        {TIERS.map((tier) => (
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+        {TIERS.map(({ tier, label, bonus }) => (
           <button
             key={tier}
             onClick={() => onChange(tier)}
-            className={`py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer text-center ${
-              value === tier ? TIER_SELECTED[tier] : TIER_COLORS[tier] + ' hover:opacity-80'
+            className={`py-2 px-1 rounded-xl leading-tight border text-sm font-semibold transition-all cursor-pointer text-center ${
+              value === tier ? TIER_SELECTED[tier] + ' shadow-md' : TIER_COLORS[tier] + ' hover:-translate-y-px hover:shadow-sm'
             }`}
           >
-            {ELITE_LABELS[tier]}
+            {label}
+            <span className="block text-[11px] font-medium opacity-75">{bonus || 'base'}</span>
           </button>
         ))}
       </div>

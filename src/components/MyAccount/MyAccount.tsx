@@ -1,0 +1,43 @@
+import { PLAN_YEAR, type Balances, type EliteTier } from '../../engine';
+import type { ImportedFlight } from '../../import/atmosHistory';
+import NumberInput from '../shared/NumberInput';
+import ImportHistory from './ImportHistory';
+
+interface Props {
+  balances: Balances;
+  onChange: (b: Balances) => void;
+  selectedCardIds: string[];
+  onAddFlights: (flights: ImportedFlight[]) => void;
+  onSelectCards: (cardIds: string[]) => void;
+  onApplyElite: (tier: EliteTier) => void;
+}
+
+export default function MyAccount({ balances, onChange, selectedCardIds, onAddFlights, onSelectCards, onApplyElite }: Props) {
+  return (
+    <div>
+      <h3 className="font-display text-lg font-semibold text-midnight">My Account <span className="pill ml-1 bg-field text-slate-soft ring-1 ring-midnight/10 align-middle">optional</span></h3>
+      <p className="text-xs text-slate-soft mb-3">
+        Copy these from your Atmos Rewards account so the totals show where you’ll end up. Saved only in this browser.
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <NumberInput label="Current points balance" integer step={1000} value={balances.currentPoints} onChange={(n) => onChange({ ...balances, currentPoints: n })} />
+        <NumberInput label={`Status points earned so far in ${PLAN_YEAR}`} integer step={1000} value={balances.ytdStatusPoints} onChange={(n) => onChange({ ...balances, ytdStatusPoints: n })} />
+        <NumberInput
+          label="Rollover status points"
+          integer
+          step={1000}
+          value={balances.rolloverStatusPoints}
+          onChange={(n) => onChange({ ...balances, rolloverStatusPoints: n })}
+          hint="From a milestone choice last year"
+        />
+      </div>
+      <ImportHistory
+        selectedCardIds={selectedCardIds}
+        onApplyStatusPoints={(sp) => onChange({ ...balances, ytdStatusPoints: sp })}
+        onAddFlights={onAddFlights}
+        onApplyElite={onApplyElite}
+        onSelectCards={onSelectCards}
+      />
+    </div>
+  );
+}

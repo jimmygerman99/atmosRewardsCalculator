@@ -1,0 +1,243 @@
+# CHOOSE
+# Source: https://www.alaskaair.com/atmosrewards/content/earn-points/choose-how-you-earn
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+A first for a global airline — Atmos™ Rewards lets you choose how you earn points and status points on flights, based on distance traveled, price paid, or segments flown.
+
+NEW FOR 2027
+Earn points on flights your way
+Every Atmos Rewards member travels differently, and the way you earn should reflect that. Now you have the option to choose how you earn points and status points on flights in 2027, and change your choice once per calendar year if your travel evolves.
+If you choose a new way to earn, it’ll go into effect on January 1, 2027.  If you don’t make a choice, you’ll continue earning by distance traveled.
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-surface-accent1
+
+Benefits-margin-bottomLR-colorC7D6E5-fillergap
+
+How it works
+
+Benefits-margin-t3-b0-colorC7D6E5-fillergap
+
+Sign in to your account to see which earning option is best for you based on your travel habits, or use our points calculator.
+
+There's nothing you need to do if your current option is working for you. Ready for a change? Pick whichever option fits your travel style.
+
+Make a choice if you’d like
+
+If your travel habits change, you can update how you earn once per calendar year.
+
+Change if your travel evolves
+
+CBA - Change if your travel evolves
+
+BorealisJsonGtr - fixed|false
+
+Benefits-margin-bottomLR-colorC7D6E5-80px
+
+Your choice goes into effect January 1, 2027. Until then, current members will keep earning by distance traveled.
+View current earn rates
+
+--ds-basic-color-page-background-default
+
+margin-top-80px-bottom-40px
+
+Your earning options
+You have three choices to explore. Your choice will apply to all Alaska, Hawaiian, and partner flights.
+
+earn - by distance traveled
+
+FeatureBanner_1 - if no cta
+
+1 mile flown = 1 point earned
+Best if you like the classic way of earning: by miles flown.
+Earn points and status points based on how far you fly.
+You’ll earn status points on award travel by distance, too.
+This is how you earned points in 2026.*
+
+1 mile flown = 1 point earned
+
+CBA - By distance traveled
+
+$1 spent = 5 points
+Best for travelers who fly a mix of trip distances and cabin types.
+Earn points and status points based on fare paid, including paid cabin upgrades or seat fees on Alaska or Hawaiian, like Premium and Exit Row.†
+Earn 1 status point for every 20 points you redeem on award travel.
+Booking directly on partner sites other than American Airlines won’t earn 5 points per $1 spent, and will earn according to our partner earn rates chart instead.
+
+500 points per each segment flown
+Great for short-hop travelers.
+Earn 500 points and status points for each segment you fly.
+For award travel, earn 500 status points for each segment flown.
+Best if you often fly short distances, ex: Neighbor Island travel or flights within California.
+
+*Excluding taxes and fees.
+
+500 points per each segment flown
+
+Sign in
+
+--ds-basic-color-page-background-utility
+
+Status point bonuses apply across all earn choices. Award flights earn status points only. Saver and Basic Economy fares don't earn points or status points.
+*Starting January 1, 2027, earning by distance traveled will no longer include class of service bonus multipliers or 500-point minimums on flights under 500 miles.
+†Earning by price paid does not include taxes and fees, but includes carrier-imposed surcharges, and eligible paid seats on Alaska and Hawaiian.
+View terms and conditions.
+
+Status point bonuses apply across all earn choices-copy
+
+--ds-basic-color-surface-default
+
+margin-top-bottom-80px white
+
+Help me choose
+
+borealis-large-promo-card
+
+2026-margin-bottomLR-colorffffff-40px
+
+Sign in and select “Help me choose” to explore your earning options with our points calculator, plus see a recommendation based on your travel this year.
+
+img-points-calculator.jpg
+
+FAQs
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true
+
+How do I currently earn points and status points on flights?
+Today, you earn points and status points on eligible flights based on distance flown. Starting January 1, 2027, you'll have the freedom to keep earning that way — or switch to earning based on price paid or segments flown, whichever fits the way you travel. Your Atmos Rewards account is your home base for tracking points and status points earned from eligible flights and activities. Your points activity page will show the way you’ve chosen to earn.
+
+How does my choice affect how I earn points on partner flights?
+Your choice will apply to all partner flights booked via the Alaska or Hawaiian websites or mobile app, and all American Airlines flights regardless of where you booked. Members earning on distance traveled will earn points and status points based on actual distance flown. Members earning on segments flown will earn 500 points and status points per segment.
+However, if you’ve chosen to earn by price paid, eligible flights booked directly with American Airlines using your Atmos Rewards number earn 5 points per $1 spent, while flights booked directly with other partner airlines continue to earn based on a percentage of flown miles. View partner earn rates.
+
+Can you tell me what option makes the most sense for me?
+Only you know your travel plans, and the best option really does depend on how you fly. That said, here's a general guide:
+Distance traveled works best for members who want to keep earning the traditional way: based on miles flown.
+Price paid is often the right fit for members who take a mix of short and long trips, or who frequently book premium seats.
+Segments flown is generally ideal for travelers who almost exclusively take short flights — like island-hopping in Hawaiʻi.
+If you flew and earned Atmos points through October 31, 2026, Sign in to your account and click ”Help me choose” to see how many points you would have earned via each earn option. Saver fares do not earn points or status points, regardless of your earn choice.
+
+What happens if I don’t choose how I earn?
+No action needed if distance traveled works for you. If you joined Atmos Rewards on or before December 31, 2026, you’ll continue earning by distance traveled in 2027. Just keep in mind that the 2027 distance earn option is based on actual miles flown (except on Saver fares) and won't include class of service bonuses (e.g. additional bonus points for flying First Class) or the 500-point minimum for flights under 500 miles. If you've been earning class of service bonuses, it may be worth exploring the price paid option.
+
+When does my choice take effect?
+You can make your choice now, and it will apply to flights starting January 1, 2027. Starting in 2027, if you choose a new way to earn, it will take effect immediately.
+
+How often can I change how I earn?
+Once per calendar year. When you make a change, it will only apply to future trips. Your change can’t be applied to travel you’ve already completed. Your account page will show when you're eligible to make a change.
+
+Does my earn choice impact how I earn points with my Atmos Rewards credit card?
+Not at all. Choose how you earn only applies to the way you earn on flights. Points earned with Atmos Rewards credit cards, Hawaiian Airlines credit cards, and non-flight partners stay exactly the same.
+
+What counts as a segment?
+A segment is travel on the same flight number, from your starting point to your final stop — even if that flight makes stops along the way. For example, Spokane to Portland on Flight 251, connecting to Seattle to Anchorage on Flight 315, counts as two segments. But if that whole trip — Seattle to Portland to Anchorage — ran on Flight 251 the entire way, it's just one segment.
+
+Do I still earn status points on award travel?
+Yes. Starting January 1, 2027, how many status points you earn on award travel will depend on your chosen earn option:
+Distance traveled: status points are based on actual miles flown.
+Segments flown: 500 status points per segment.
+Price paid: 1 status point for every 20 points redeemed.
+
+How do I earn points if I booked my flight through a travel agency?
+If you book through a travel agency, you’ll still earn based on your choice option. If you’re earning by price paid and book an eligible partner flight with a travel agency, you’ll earn 5 points per $1 spent, excluding taxes and fees as long as your ticket number begins with 027, or 001. If your ticket begins with any other three digit number, you’ll earn based on our partner earn chart. For details on tickets eligible to earn points and status points, visit our terms and conditions.
+
+How do I earn points on flights in vacation packages booked through a travel agency, like Costco Travel?
+It depends on how you earn: If you earn by distance traveled or segments flown, that stays the same — actual miles flown, or 500 points per eligible segment.
+If you earn by price paid, vacation packages that don't disclose the actual fares will earn based on distance traveled instead.
+
+If I chose price paid, but my company pays for my ticket, do I still earn points?
+Yes. As the traveler, you would earn points for your flights based on the amount that was paid for your ticket, regardless of who paid for it.
+
+Do I still earn a minimum 500 points for flights less than 500 miles?
+Beginning January 1, 2027, flights shorter than 500 miles will no longer earn a minimum of 500 points.  If you mostly fly on short segments less than 500 miles in length, you may want to consider choosing to earn on Segments Flown.
+
+cta and disclaimer for faq
+
+2026-margin-bottomLR-colorffffff-80px
+
+You must be an Atmos Rewards member to earn points on flights. To learn more about earning points and flight eligibility, visit our terms and conditions.
+Join Atmos Rewards
+
+choose how to earn - faq - cta - disclaimer
+
+other ways to earn header
+
+Other ways to earn points
+Turn your routines into rewards by earning points with hundreds of dining, shopping and travel partners — from getaways and rideshare trips to everyday essentials and grocery partners.
+
+20250813_earn-points-credit-cards-ucm_v7
+
+Elevate your travels with cardmember benefits that make every journey easier and more trips always within reach.
+
+The best way to unlock a world of more
+
+multicards-concisecard-howtoearn.jpg
+
+Earn Points Credit Cards UCM
+
+20250730_earn-points-hotel-cruise-ucm_v3
+
+Now every point in your adventure takes you further. As an Atmos™ Rewards member, you’ll earn points on qualifying hotel stays and cruises.
+
+Hotel and cruise partners
+
+Earn Points Hotel Cruise UCM
+
+earn-points-rental-cars-ucm_v2
+
+Earn from runway to highway with our car rentals and rideshare partners.
+
+Rental cars and ride share partners
+
+earnpoints-rentalcars-ridesharepartners.png
+
+Earn Points rental cars UCM
+
+earn-points-shopping-dining-ucm_v1
+
+Earn points for the things you already do—like paying rent, dining out, grocery runs and more.
+
+Shopping, dining and everyday partners
+
+earnpoints-shopping-dining-everyday-partners.jpg
+
+earnpoints-shopping-dining-everyday-partners.png
+
+Earn Points shopping dining UCM
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Meet your new travel companions
+
+Meet your new travel companions​
+
+Credit Cards - 3840x2160.png
+
+Campaign - Meet your new travel companions​
+
+Choose how you earn Atmos Rewards points in 2027: by distance traveled, price paid, or segments flown. Compare options and pick the earning method that fits your travel.
+
+Choose how you earn - Atmos Rewards
+
+Choose how you earn - Atmos™ Rewards
+
+Choose how you earn Atmos™ Rewards points on flights — by price paid, distance traveled, or segments flown.
+
+earn-points/choose-how-you-earn

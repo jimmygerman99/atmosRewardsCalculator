@@ -1,0 +1,42 @@
+# P2027
+# Source: https://www.alaskaair.com/atmosrewards/content/earn-points/flights/2027
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Headline and Image Hero
+
+With our growing network of airline partners, earning points as you fly is easy.  Learn more about how your earn choice works when flying our partners, and see how every trip brings you closer to your next big adventure.
+
+See the world in all its colors
+
+2027 -Updated Earn Points on Partners
+
+ucm/Updated-Earn-Points-on-Partners
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|false
+
+--ds-basic-color-page-background-utility
+
+Earning points and status points on partner airlines
+| Distance traveled | Price paid | Segments flown |
+Alaska, Hawaiian, or partner flights booked directly through us
+Ticket numbers beginning with 027 | 1 mile = 1 point | 5 points per $1* | 500 points per segment |
+Eligible American Airlines-marketed flights booked through American
+Ticket numbers beginning with 001 | 1 mile = 1 point | 5 points per $1* | 500 points per segment |
+Eligible partner flights booked elsewhere
+Ticket numbers beginning with anything other than 027 or 001
+*Excludes taxes and fees | 1 mile = 1 point | See chart below | 500 points per segment |
+Other partner earn chart
+Eligible flights will earn points and status points based on a percentage of the actual distance traveled, if price paid earn is selected.
+| Base points | Bonus points | Total points | Status points |
+International Business/First | 100% | 150% | 250% | 250% |
+Domestic Business/First | 100% | 50% | 150% | 150% |
+Premium Economy | 100% | 0% | 100% | 100% |
+Economy | 50% | 0% | 50% | 50% |
+Discount Economy | 25% | 0% | 25% | 25% |
+At this time, STARLUX Airlines and Philippine Airlines flights booked via partner sites are not eligible to earn Atmos Rewards status points. To learn more details about partner flights booked on partner sites, visit our terms and conditions here.
+
+Choice Based Accruals - Content Page

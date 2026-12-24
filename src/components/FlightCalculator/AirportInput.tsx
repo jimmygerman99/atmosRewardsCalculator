@@ -116,7 +116,7 @@ export default function AirportInput({ label, value, onChange }: Props) {
 
   return (
     <div className="flex-1 min-w-28 relative" ref={containerRef}>
-      <label className="block text-xs text-gray-500 mb-1">{label}</label>
+      <label className="field-label">{label}</label>
       <input
         ref={inputRef}
         type="text"
@@ -127,18 +127,18 @@ export default function AirportInput({ label, value, onChange }: Props) {
         placeholder="SEA"
         autoComplete="off"
         spellCheck={false}
-        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+        className="field"
       />
       {open && results.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-72 bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+        <ul className="absolute z-50 mt-1 w-72 bg-field border border-midnight/10 rounded-xl shadow-xl shadow-midnight/15 overflow-hidden">
           {results.map((airport, i) => (
             <li
               key={airport.iata}
               onPointerDown={e => { e.preventDefault(); selectAirport(airport); }}
-              className={`px-3 py-2 cursor-pointer text-sm flex gap-2 items-baseline ${i === activeIdx ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
+              className={`px-3 py-2 cursor-pointer text-sm flex gap-2 items-baseline ${i === activeIdx ? 'bg-mist' : 'hover:bg-mist'}`}
             >
-              <span className="font-mono font-semibold text-blue-700 shrink-0">{airport.iata}</span>
-              <span className="text-gray-600 truncate">{airport.city ? `${airport.city} — ` : ''}{airport.name}</span>
+              <span className="font-mono font-semibold text-points shrink-0">{airport.iata}</span>
+              <span className="text-ink truncate">{airport.city ? `${airport.city} — ` : ''}{airport.name}</span>
             </li>
           ))}
         </ul>

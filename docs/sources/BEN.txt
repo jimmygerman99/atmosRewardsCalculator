@@ -1,0 +1,358 @@
+# BEN
+# Source: https://www.alaskaair.com/atmosrewards/content/benefits
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Headline and Image Hero
+
+Discover industry-leading benefits
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-page-background-default
+
+margin-top-80px-bottom-40px
+
+Your passport to possibility
+
+Join Atmos Rewards
+To learn how your Mileage Plan™ benefits have expanded with Atmos Rewards, visit our FAQ page.
+
+margin-bottom-40px-adjustment
+
+Atmos™ Rewards members enjoy industry-leading benefits with even more ways to earn and redeem points across hundreds of partners. It’s more than a loyalty program, it’s your passport to possibility.
+
+Join Atmos Rewards
+Learn more about how your Mileage Plan™ benefits are expanding with Atmos Rewards.
+
+borealis-milestone-lock-up
+
+20251016_demo-milestone-lock-up-data_v17
+
+FLOP FLOP FLOP
+
+Milestones and status tiers
+
+Your Atmos Rewards Journey
+
+[DEMO] Milestone lock up data
+
+Reach milestones earlier and more often, then pick travel perks before the next status level, with options like complimentary meals, flight discounts, bonus points or Alaska Lounge passes.
+If you already have status with another airline and want to explore what Atmos Rewards has to offer, apply for a status match.
+
+Benefits for all status holders
+
+BorealisJsonGtr - fixed|false
+
+Complimentary First Class upgrades
+On Alaska Airlines, Hawaiian Airlines, and eligible American Airlines flights within North America (includes Hawai’i), when available. Learn more
+
+Benefits for all status holders image
+
+Complimentary Premium Class upgrades
+On Alaska Airlines, Hawaiian Airlines (formerly Extra Comfort), and American Airlines (Main Cabin Extra), when available
+
+Benefits for all status - pc upgrades
+
+Complimentary preferred seating
+On Alaska Airlines, Hawaiian Airlines, American Airlines, and oneworld® carriers, when available
+
+Benefits for all status - Preferred seating
+
+oneworld-status-benefits_v3
+
+Including priority service
+
+oneworld® status benefits
+
+For check-in, security, boarding, and call routing
+
+PLUS
+
+On all flights, including with our 30+ partners
+
+On Alaska Airlines, Hawaiian Airlines, and American Airlines
+
+--ds-basic-color-page-background-utility
+
+See all status benefits
+
+See all status benefits Hyperlink
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true
+
+10K milestone - 10,000 status points
+Pick one perk:
+750 bonus points
+Free pre-order food item
+Try Atmos Silver for a trip
+One complimentary Wi-Fi pass
+Double points with non-air partners
+Upgrade your next Avis/Budget rental
+$10 SAF contribution
+
+Atmos Silver - 20,000 status points
+Your journey is just beginning.
+Earn 25% bonus points on every flight, including with our 30+ global partners
+Enjoy complimentary upgrades to First and Premium Class, when available
+Enjoy complimentary preferred seating on Alaska, Hawaiian, and American Airlines. (Excludes Saver / Basic Economy)
+View all benefits
+
+30K milestone - 30,000 status points
+Pick one perk
+2,500 bonus points
+$25 flight discount
+Four Wi-Fi passes
+Try Atmos Gold for a trip
+$100 off an Alaska Lounge or Lounge+ membership
+$25 Sustainable Aviation Fuel contribution
+
+Atmos Gold - 40,000 status points
+Get ready for a next-level travel experience. Enjoy all of the benefits of Atmos Silver status, plus:
+Earn 50% bonus points on flights, including with our 30+ global partners
+Enjoy complimentary same-day flight changes when flying Main Cabin or First Class on Alaska and Hawaiian flights
+Toast your status with a complimentary premium beverage onboard Alaska and Hawaiian flights
+View all benefits
+
+55K milestone - 55,000 status points
+Pick two perks:
+5,000 bonus points
+10,000 points off an Atmos Rewards Unlocked experience
+Gift Atmos Silver for a trip
+One complimentary Alaska Lounge day pass
+Two upgrade certificates
+$50 Sustainable Aviation Fuel contribution
+
+Atmos Platinum - 80,000 status points
+When it comes to rewards, the sky’s the limit. Enjoy all the benefits of Atmos Gold status, plus:
+Earn 100% bonus points on every flight, including with our 30+ global partners
+Get upgraded to Premium Class at the time of booking across all global routes (excluding Saver fares)
+View all benefits
+
+95K milestone - 95,000 status points
+Pick two perks:
+15,000 bonus points
+25,000 points off an Atmos Rewards Unlocked experience
+Two complimentary Alaska Lounge day passes
+Two upgrade certificates
+Gift Atmos Gold status for a trip
+Atmos Silver status nomination
+10,000 status point head start in 2027 (if earned based on 2026 activity)
+10,000 status point head start in 2028 (if earned based on 2027 activity)
+$150 Sustainable Aviation Fuel contribution
+
+125K milestone - 125,000 status points
+Pick one perk:
+50,000 bonus points
+75,000 points off an Atmos Rewards Unlocked experience
+One year Alaska Lounge+ membership
+Unlimited Wi-Fi sessions for one year
+Four upgrade certificates
+Nominate someone for Atmos Gold status
+
+Atmos Titanium - 135,000 status points
+Discover our most elevated status experience. Enjoy all the benefits of Platinum, plus:
+Earn 150% bonus points on every flight, including with our 30+ partners.
+Enjoy complimentary onboard meals on Alaska and Hawaiian flights
+Receive the highest priority for complimentary upgrades
+Global Business Class upgrades, when available
+View all benefits
+
+150K milestone - 150,000 status points
+Pick two perks:
+15,000 bonus points
+25,000 points off an Atmos Rewards Unlocked experience
+Two complimentary Alaska Lounge passes
+Two upgrade certificates
+10,000 status point head start in 2026 (if earned based on 2025 activity)
+10,000 status point head start in 2027 (if earned based on 2026 activity)
+$150 Sustainable Aviation Fuel contribution
+
+200K milestone - 200,000 status points
+Pick two one-time perks:
+15,000 bonus points
+25,000 points off an Atmos Rewards Unlocked experience redemption
+Two complimentary Alaska Lounge passes
+Two upgrade certificates
+10,000 status point head start in 2027 (if earned based on 2026 activity)
+10,000 status point head start in 2028 (if earned based on 2027 activity)
+$150 Sustainable Aviation Fuel contribution
+
+250K milestone - 250,000 status points
+Pick two one-time perks:
+15,000 bonus points
+25,000 points off an Atmos Rewards Unlocked experience
+Two complimentary Alaska Lounge passes
+Two upgrade certificates
+10,000 status point head start in 2027 (if earned based on 2026 activity)
+10,000 status point head start in 2028 (if earned based on 2027 activity)
+$150 Sustainable Aviation Fuel contribution
+
+Your benefits and perks
+
+To learn more details about perks and rewards, visit our terms and conditions.
+
+Ways to elevate your status
+More ways to earn status points
+Status points help you reach milestones and unlock benefits throughout your Atmos Rewards journey. Earn them every day with our partners. For a comprehensive list of ways to earn, view our non-air partner earn policies.
+
+Starting on January 1, 2026
+
+FeatureBanner_1 - if no cta
+
+segment-improved-upgrade-priority_v6
+
+Earn 1 status point per $1 spent
+For eligible
+Stays by Alaska Vacations, Stays by Hawaiian Vacations, Alaska Vacation packages, Hawaiian Vacation packages, Alaska Car Rentals, Hawaiian Car Rentals, and Alaska Hawaiian Cruises.
+
+Hotels, cars, and cruises booked with us
+
+Segment - Hotels, cars, and cruises booked with us
+
+Earn 1 status point per $1 spent
+
+Grid - Atmos rewards summit
+
+segment-by-distance-header_v3
+
+Available now: Earn 1 status point per $2 spent on purchases
+No limit on status points earned.
+Status points will post to the primary cardholder's Atmos™ Rewards program account within 4-6 weeks
+
+Atmos™ Rewards Summit Visa Infinite® card
+
+Atmos™ Rewards Summit Visa Infinite® card 2026 updates
+
+Grid - Atmos rewards ascent, business
+
+Earn 1 status point per $3 spent on purchases, uncapped on January 1, 2026.
+For eligible purchases on
+Atmos™ Rewards Ascent Visa Signature® card,
+Atmos™ Rewards Visa® Business card and
+Hawaiian Airlines® World Elite Mastercard®.
+No limit on status points earned.
+Status points will post to the primary cardholder's Atmos™ Rewards program account within
+4-6 weeks.
+
+Atmos™ Rewards Ascent, Business, and Hawaiian Airlines® credit cards
+
+ascent-business-cards.svg
+
+Segment - Atmos™ Rewards Ascent and Atmos™ Business card purchases
+
+Earn 1 status point per 3 points earned*
+*Bonus points are not eligible
+
+Segment - Everyday partners - header
+
+Earn 1 status point for every $1 contributed
+
+Sustainable Aviation Fuel Contributions
+
+Experience a world of more
+
+segment-oneworld-alliance-global-partners_v4
+
+With 30+ airline partners, your travel possibilities stretch across six continents.
+
+oneworld® Alliance + global partners
+
+oneworld_GP_-_3840x2160.jpg
+
+oneworld + GP - 3840x2160.png
+
+Segment - oneworld® Alliance  global partners
+
+segment-follow-your-atmos_v7
+
+Check your progress, view and choose your rewards on your path to status.
+
+Follow your Atmos Rewards journey
+
+Atmos_Rewards_Journey_-_3840x2160.jpg
+
+Atmos Rewards Journey - 3840x2160.png
+
+Segment - Follow your Atmos
+
+20250820_segment-2026-program-updates_v10
+
+Choose how you earn on flights, join an Atmos Community for offers and perks built around your interests, plus see what's coming soon for members in 2027.
+
+Segment - 2026 program updates
+
+borealis-verbose-promo-banner
+
+VerbosePromoBanner - showInnerImg|true_badge|corner
+
+20250605_super-squirrel-tester_v4
+
+Get to status faster. Earn status points on purchases with any Atmos™ Rewards Visa® credit card.
+
+*After qualifying purchases.
+
+Meet your new travel companions​
+
+multi_card_background_benefits.jpg
+
+campaign - cc - Meet your new travel companion
+
+var(--ds-basic-color-border-subtle)
+
+Grid of TeaserCard - textAndLogo - bkg--ds-basic-color-border-subtle
+
+2026-margin-bottom-var(--ds-basic-color-page-background-utility)-80px
+
+segment-earn-on-partner-airlines-teaser_v4
+
+Airline Partners - 3840x2160.png
+
+Segment - Earn on partner airlines - teaser
+
+segment-apply-for-a-status-match-teaser_v4
+
+Your_Atmos_Rewards_Journey.jpg
+
+youratmosrewardsjourney.png
+
+Segment - Apply for a status match  - teaser
+
+See how far a million miles takes you
+
+segment-see-how-far-a-million-teaser_v4
+
+Segment - See how far a million - teaser
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Meet your new travel companions
+
+Credit Cards - 3840x2160.png
+
+Campaign - Meet your new travel companions​
+
+Atmos™ Rewards members enjoy industry-leading benefits with ways to earn and redeem points across hundreds of partners. Explore the milestones and status levels.
+
+Explore benefits and perks - Atmos  Rewards
+
+Explore benefits and perks - Atmos™ Rewards
+
+translation-priority-take-2
+
+[STANDARD PAGE] /content/benefits

@@ -1,0 +1,272 @@
+# ASC
+# Source: https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-ascent
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+Earn 70,000 bonus points and a $99 Companion Fare (plus taxes and fees from $23) after qualifying purchases. Plus, save up to $90 per person roundtrip with a free checked bag and preferred boarding for you and up to six guests on the same reservation when you pay for your flight with your card.
+See if you pre-qualify. It takes 30 seconds and your credit score is not impacted.
+
+*After spending $2,500 or more on purchases within the first 90 days after account opening. This online only offer may not be available elsewhere if you leave this page. You can take advantage of this offer when you apply now.
+
+70,000 bonus points + Get a free checked bag
+
+Card-Overlay-Ascent-BPO-Badge.png
+
+CC-AR-ASCENT Ascent - Earn 80,000 bonus points  and a $99 Companion Fare*
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-page-background-default
+
+Earn more on every trip with the Atmos™ Ascent Visa Signature® card
+The Atmos™ Rewards Ascent Visa Signature® card unlocks more rewards, more benefits, and more ways to earn and redeem points across our combined network of 1,100+ global destinations.
+Low annual fee of $95†
+Pre-Qualify Now
+See if you pre-qualify. It takes 30 seconds and your credit score is not impacted.
+This online only offer may not be available elsewhere if you leave this page. You can take advantage of this offer when you apply now.
+
+CC-AR-ASCENT Your ascent starts here
+
+AtmosHeroContent - Image Only
+
+Companion_Fare_-_3840x2160.jpg
+
+Full bleed image Annual companion fare
+
+Annual $99 Companion Fare
+
+Annual $99 Companion Fare
+Travel is better when shared. Celebrate your account anniversary and receive a $99 Companion Fare (plus taxes and fees from $23) on Alaska Airlines or Hawaiian Airlines-operated flights within North America, including Hawaii, after you spend at least $6,000 on purchases with your card each year.
+
+Earn points on every card purchase
+
+Turn purchases into possibility - header
+
+Earn points on every card purchase
+Your Ascent card fits into the way you live, no matter how you use it. Transform the way you spend with more opportunities to earn points as you go.
+
+Grid - Card - Earn points on every card - row 1
+
+Large Image Card - SRT created - text CTA -transparent
+
+segment-3-points-per-1-spent_v3
+
+Earn 3 points per $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases. Including airfare and in-flight purchases.
+
+on eligible Alaska Airlines and Hawaiian Airlines purchases
+
+Segment - 3 points per $1 spent
+
+Segment - Earn for everyday life
+
+on eligible everyday purchases
+
+Earn 2 points per $1 spent on eligible gas, EV charging station, local transit, cable and select streaming services purchases.
+
+segment-earn-for-everyday-life_v2
+
+Apply now
+
+Grid - Card - Earn points on every card - row 2
+
+Segment - Effortless 1:1 earning
+
+Everyday Partners - 3840x2160.png
+
+Earn 1 point per $1 spent on all other purchases made with your Atmos Ascent card.
+
+segment-effortless-11-earning_v2
+
+Segment - Earn status points with every purchase
+
+SanFransisco-Destination-label.jpg
+
+SanFransisco-Destination-label.png
+
+Earn status points with every purchase
+
+Earn 1 status point for every $3 spent on purchases with your card.
+
+segment-a-faster-path-to-status_v3
+
+BorealisJsonGtr - fixed|false
+
+Pre-Qualify Now
+See if you pre-qualify. It takes 30 seconds and your credit score is not impacted.
+
+CC-AR-ASCENT visa ascent apply now - Turn purchases into possiblility
+
+More ways to elevate every journey
+
+Travel benefits and perks with the Atmos Ascent Card  - header
+
+Travel benefits and perks with the Atmos Ascent Card
+
+Grid - Card - More ways to elevate every journey
+
+Segment - $100 off Lounge+ membership
+
+Your_Atmos_Rewards_Journey.jpg
+
+youratmosrewardsjourney.png
+
+$100 off Lounge+ membership
+
+Pay for your annual Alaska Lounge+ membership with your card and get $100 off.
+
+segment-100-off-lounge-membership_v4
+
+segment-20-back-onboard_v4
+
+When you use your card to pay for Wi-Fi, drinks and other extras on Alaska Airlines and Hawaiian Airlines, you’ll get 20% back.
+
+Get 20% back on in-flight purchases
+
+Segment - 20% back onboard
+
+Segment - 10% rewards bonus
+
+10% rewards bonus benefit with Bank of America
+
+With an eligible Bank of America account, you’ll enjoy a 10% rewards bonus on all points earned from card purchases, from everyday spending to bucket list trips.
+
+segment-10-rewards-bonus_v3
+
+Benefits that begin before you board
+
+Benefits that begin before you board - header
+
+Card benefits that begin before you board
+
+Grid - pictograph - Benefits that begin before you board
+
+segment-preferred-boarding_v5
+
+For you and up to six guests on the same reservation when you pay with your card.
+
+Business - Preferred boarding icon
+
+Segment - Preferred boarding
+
+20250820_segment-free-checked-bags_v12
+
+For you and up to six guests on the same reservation when airfare is purchased with your card.
+
+Business - Free checked bags icon
+
+Segment - Free checked bags
+
+Your ascent starts here - Header
+
+credit-card-margin-bottom-80px-adj-3
+
+Your ascent starts here
+Earn 70,000 bonus points and a $99 Companion Fare (plus taxes and fees from $23) after qualifying purchases. Plus get a free checked bag and preferred boarding for you and up to six guests on the same reservation when you pay with your card. New heights are always within reach with the Atmos™ Rewards Ascent Visa Signature® card.
+
+Your ascent starts here - headline - ascent
+
+Your ascent starts here - card
+
+Your ascent starts here - fine print - cta
+
+Pre-Qualify Now
+See if you pre-qualify. It takes 30 seconds and your credit score is not impacted.
+†For information about the rates, fees, other costs and benefits associated with the use of the credit card, click on Apply now and refer to the disclosures accompanying the online credit card application. This credit card program is issued and administered by Bank of America, N.A.
+
+CC-AR-ASCENT Ascent button - fine print
+
+Explore other Atmos Rewards credit cards
+
+More to explore - headline - ascent
+
+Grid Card Concise - Atmos Summit and Business
+
+Campaign - Atmos Rewards™ Summit
+
+Atmos Rewards™ Summit Visa Infinite® card
+
+Meet your new global travel companion
+
+campaign-atmos-rewards-summit_v6
+
+20250820_segment-atmos-rewards-business_v7
+
+Meet your new travel essential
+
+Atmos Rewards™ Visa® Business card
+
+business_asset_concisecard.jpg
+
+Segment - Atmos Rewards™ Business
+
+Ascent Visa Card FAQs - Header
+
+Ascent Visa Card FAQs - header
+
+Ascent Visa® Card FAQs
+Find answers to common questions about the Atmos Rewards Ascent credit card below.
+
+Accordion - Ascent Visa Card FAQs
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true|expanded|true
+
+FAQ - What is the Ascent card
+
+What is the Atmos™ Rewards Ascent Visa Signature® card?
+The Atmos™ Rewards Ascent Visa Signature® card is a travel rewards credit card from Atmos Rewards, the loyalty program of Alaska Airlines and Hawaiian Airlines. It’s designed for everyday travelers who want to earn points on Alaska Airlines and Hawaiian Airlines purchases, travel with our 30+ airline partners, everyday spending, and all other purchases, while enjoying benefits like a free checked bag and annual Companion Fare after qualifying purchases.
+
+FAQ - What benefits come with the Ascent card
+
+What benefits come with the Atmos™ Rewards Ascent Visa Signature® card?
+The Atmos™ Rewards Ascent Visa Signature® card includes:
+An annual $99 Companion Fare after qualifying purchases
+A free first checked bag for you and up to six guests on the same reservation when you pay for your flight with your card
+Preferred boarding when you pay for your flight with your card
+20% back on eligible in-flight purchases on Alaska Airlines and Hawaiian Airlines, and
+A $100 discount on an Alaska Lounge+ membership purchased with your card.
+Cardholders also earn bonus points on Alaska Airlines and Hawaiian Airlines purchases, select everyday categories, and 1 point for every $1 spent on all other purchases.
+
+FAQ - How does the Ascent card help earn status
+
+How does the Atmos Rewards Ascent card help me earn Atmos status?
+The Atmos Rewards Ascent Visa Signature card is a great way to earn status points. Cardholders earn one status point for every $3 spent on purchases, with no cap on earning.
+
+FAQ - Does the Ascent card include a Companion Fare
+
+Does the Atmos Rewards Ascent card include a Companion Fare?
+Yes. Each year on your account anniversary, you’ll receive a $99 Companion Fare (plus taxes and fees from $23) after spending at least $6,000 on purchases with your card during that year. It can be used on eligible Alaska Airlines or Hawaiian Airlines-operated flights within North America, including Hawaii.
+
+FAQ - Does the Ascent card offer free checked bags
+
+Does the Atmos Rewards Ascent credit card offer free checked bags?
+Yes. When you purchase airfare with your Ascent card, your first checked bag is free — for you and up to six guests traveling on the same reservation on Alaska Airlines or Hawaiian Airlines. This benefit can save up to $90 per person roundtrip, making it one of the easiest ways to offset the $95 annual fee†.
+
+How do I apply for the Atmos Rewards Ascent credit card?
+You can complete your Ascent card application online by following this link to the Bank of America application page. The application is quick and straightforward. You should receive a response shortly after submitting.
+
+FAQ - How do I apply for the Ascent card
+
+FAQ - Is the Ascent card worth it for frequent flyers
+
+Is the Atmos Rewards Ascent card worth it for frequent flyers?
+Yes, the card is especially beneficial for travelers who fly Alaska Airlines or Hawaiian Airlines a few times a year. The annual Companion Fare alone can offset the $95 annual fee†, and the free checked bag, preferred boarding, and status point earning add meaningful ongoing value. The Atmos Rewards Ascent card is a practical choice for frequent flyers looking to maximize benefits without a premium annual fee.
+
+FAQ - Is the Ascent card good value for infrequent travelers
+
+I don’t travel often. Is the Ascent Card still a good value for me?
+Yes. The Ascent Card can provide value even for those who travel only occasionally. In many cases, the free checked bag benefit can more than offset the annual fee with just one roundtrip flight, with even greater savings when traveling with additional passengers or taking advantage of the annual $99 Companion Fare. The card can also elevate the travel experience through benefits such as priority boarding and inflight discounts. Additionally, the welcome bonus offer can give cardmembers a significant jump start toward award travel, especially given the relatively low number of Atmos points often needed to redeem for many roundtrip flights. Combined with points earned on everyday purchases, the card delivers value both between trips and when you’re ready to travel.
+
+The Atmos™ Rewards Ascent Visa Signature card unlocks more rewards, more benefits and more ways to earn and redeem points. View current offers and apply.
+
+The Atmos  Rewards Ascent Visa Signature Card - Apply Today
+
+The Atmos™ Rewards Ascent Visa Signature Card - Apply Today
+
+--ds-basic-color-page-background-utility
+
+[STANDARD PAGE] /content/credit-cards/visa-ascent

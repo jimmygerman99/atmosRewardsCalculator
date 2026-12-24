@@ -1,6 +1,32 @@
 @import "tailwindcss";
 
-/* Remove number input spin buttons and prevent scroll-to-increment */
+/* ── Design tokens: "North to the Islands" ─────────────────────────────────
+   Alaska midnight, glacier & aurora  →  Hawaiian lagoon, plumeria & sunset   */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-midnight: #0b1f3a;
+  --color-midnight-2: #13305a;
+  --color-ink: #142235;
+  --color-slate-soft: #5b6b80;
+  --color-glacier: #8fd8e3;
+  --color-aurora: #3ccfb4;
+  --color-lagoon: #0e8fa8;
+  --color-lagoon-dark: #0a6f84;
+  --color-hibiscus: #e5484d;
+  --color-sunset: #f97f51;
+  --color-plumeria: #f7b267;
+  --color-sand: #f1ebe0;
+  --color-paper: #faf7f1;
+  --color-paper-2: #f3eee5;
+  --color-field: #fdfbf7;
+  --color-mist: #e8eff1;
+  --color-points: #13305a;
+  --color-status: #0f9d84;
+}
+
+/* Remove number input spin buttons */
 input[type='number'] {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -12,16 +38,77 @@ input[type='number']::-webkit-inner-spin-button {
 }
 
 html {
-  background-color: #0a1628; /* matches darkest gradient stop — fills overscroll areas */
+  background-color: var(--color-sand);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(59, 130, 246, 0.18) 0%, transparent 70%),
-    linear-gradient(160deg, #0a1628 0%, #0f2347 45%, #091022 100%);
+    radial-gradient(60rem 30rem at 0% 0%, rgb(143 216 227 / 0.28), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 15%, rgb(247 178 103 / 0.16), transparent 60%),
+    linear-gradient(180deg, var(--color-mist) 0%, var(--color-sand) 50%, var(--color-sand) 100%);
   background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply bg-paper rounded-2xl border border-midnight/10;
+    box-shadow:
+      0 1px 2px rgb(11 31 58 / 0.04),
+      0 12px 32px -18px rgb(11 31 58 / 0.35);
+  }
+  .subcard {
+    @apply rounded-2xl border border-midnight/10 bg-field p-4;
+    box-shadow: 0 1px 2px rgb(11 31 58 / 0.04);
+  }
+  .card-inset {
+    @apply rounded-xl border border-midnight/8 bg-paper-2 p-4;
+  }
+  .field-label {
+    @apply block text-[11px] font-semibold uppercase tracking-wider text-slate-soft mb-1.5;
+  }
+  .field {
+    @apply w-full rounded-xl border border-midnight/15 bg-field px-3 py-2.5 text-sm text-ink
+      placeholder:text-slate-soft/50 transition-shadow
+      focus:outline-none focus:border-lagoon focus:ring-4 focus:ring-lagoon/15
+      disabled:bg-mist disabled:text-slate-soft;
+  }
+  .hint {
+    @apply text-xs text-slate-soft/80 mt-1.5 leading-snug;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.18em];
+  }
+  .seg {
+    @apply inline-flex rounded-full bg-mist p-0.5 text-xs font-semibold;
+  }
+  .seg > button {
+    @apply px-3 py-1 rounded-full text-slate-soft transition-colors cursor-pointer hover:text-ink;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Gentle aurora shimmer in the hero sky */
+@keyframes aurora-drift {
+  0%, 100% { transform: translateX(0) scaleY(1); opacity: 0.75; }
+  50% { transform: translateX(-3%) scaleY(1.08); opacity: 1; }
+}
+.aurora-drift {
+  animation: aurora-drift 14s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-drift { animation: none; }
+  html { scroll-behavior: auto; }
 }

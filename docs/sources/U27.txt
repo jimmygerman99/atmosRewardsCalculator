@@ -1,0 +1,179 @@
+# U27
+# Source: https://www.alaskaair.com/atmosrewards/content/benefits/2027-updates
+# Captured: 2026-12-23
+
+Get ready for even more - Atmos Content Hero
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Headline and Image Hero
+
+We're committed to continually building the industry's most generous loyalty program. In 2027, your Atmos™ Rewards journey will become even more rewarding.
+
+2027 - Get ready for even more
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-page-background-default
+
+Available now
+We're introducing two new features that let you customize how you travel: Atmos Communities and choose how you earn.
+
+Atmos Communities
+Join a community for offers and perks built around your interests, from day-of-travel benefits to partner discounts and deals picked for you.
+Each community comes with a curated destinations challenge. For each place you visit, you'll earn bonus points and status points — up to 10,000 points total for completing our list.
+Discover Atmos Communities
+
+2027-huaka-i-by-hawaiian-2027
+
+For Hawai'i residents looking for the best flight deals, perks like free bags when flying between Neighbor Islands, and exclusive partner offers.
+
+GettyImages-2287186213-HUAKAI.jpg
+
+2027 - Huaka'i by Hawaiian
+
+Alaska residents enjoy exclusive perks like free bags when traveling to, from, or within the great state of Alaska.
+
+See the world and earn 10% more status points on international flights, enjoy exclusive partner offers, and more.
+
+GettyImages-1153738792-GLOCAL.jpg
+
+2027-culinary-journeys-2027
+
+Earn bonus points and status points traveling to iconic dining destinations, and enjoy 20% off select Atmos Rewards Unlocked experiences.
+
+gettyimages-2223590359-170667-CULINARY.jpg
+
+Earn bonus points and status points on trips to the great outdoors, plus enjoy exclusive partner deals like 30% off an AllTrails membership.
+
+GettyImages-553789371-ACTIVE.jpg
+
+2027-families-on-the-go-2027
+
+Make the most of your time together with 20% points back on kids' award flights and 20% off curated Atmos Rewards Unlocked experiences.
+
+Families-on-the-Go_Cropped.jpg
+
+2027 - Families On the Go
+
+Choose how you earn on flights
+
+borealis-large-promo-card
+
+choose-how-you-earn-on-flights_v3
+
+Three ways to earn. One that suits you. Choose how you earn points and status points on flights: by distance traveled, price paid, or segments flown. Unless you choose something else, you'll keep earning by distance traveled. New selections take effect January 1, 2027.
+
+Choose how you earn on flights - 2027
+
+Keeping you connected
+
+2027 - Keeping you connected
+
+Stay connected with free Starlink Wi-Fi
+
+borealis-configurable-merch-banner
+
+2027-the-fastest-wi-fi-in-the-sky-2027
+
+Stream, work or stay in touch from your seat. Thanks to T-Mobile, Atmos Rewards members enjoy free Starlink Wi-Fi. Half the Alaska and Hawaiian fleet will be equipped by the end of 2026, and a majority of the fleet follows by the end of 2027.
+
+The fastest Wi-Fi in the sky, thanks to T-Mobile
+
+2027 - The fastest Wi-Fi in the sky
+
+Coming soon
+
+Updates to Premium Class benefits
+
+2027-updates-to-premium-class-benefits-2027
+
+Atmos Platinum and Titanium members can already bring one adult companion into Premium Class at no cost. Starting in November, you can bring the whole family along, as companions under 18 travel free too. Companions must be on the same flight, same reservation, and under 18 at the time of travel. Excludes Saver Fare.
+Beginning February 2027, complimentary upgrades to Premium Class will no longer be available to Atmos Silver members at time of booking. Silver members will continue to be eligible for an upgrade within 48 hours of departure, as they are today.
+
+2027_premmium_updates_asset.jpg
+
+STARTING NOVEMBER 2, 2026
+
+2027 - Updates to Premium Class benefits
+
+View all benefits and perks
+
+2027-milestone-perk-updates-2027
+
+At a few milestone levels, we're refreshing select perks:
+10K: The bonus points option changes from 750 points to 500 points.
+30K: The bonus points option changes from 2,500 points to 2,000 points; the discount code option increases from $25 to $50.
+55K: The upgrade certificates option changes from up to 4 certificates to up to 2 certificates. These certificates can be used for global travel and include our Suites experience.
+125K: Benefits currently offered at 150K move here.
+150K: Benefits currently offered at 125K move here.
+Wi-Fi passes and subscriptions
+Complimentary Starlink Wi-Fi is rolling out to Atmos Rewards members. With Wi-Fi included on board, we're retiring Wi-Fi passes and subscriptions as a milestone perk option.
+
+2027 - Milestone perk updates
+
+Updates to onboard food and drink benefits
+
+2027-updates-to-onboard-food-and-drink-benefits-2027
+
+Beginning February 1, 2027, we’re updating how we recognize members onboard with food and beverage benefits by status level.
+Atmos Gold: Choose a complimentary premium beverage, including spirits, wine, beer, Straightaway Cocktails, and non-alcoholic options such as Stumptown Cold Brew and HOP WTR on Alaska, and Ko Hana Rum cocktails and Tide & Vine Wines on Hawaiian.
+Atmos Platinum, Titanium and Million Milers: Receive a complimentary chocolate in any cabin on both Alaska and Hawaiian, in addition to a premium drink.
+Atmos Titanium and Million Milers: Enjoy a complimentary meal on both airlines, as always.
+
+STARTING FEBRUARY 1, 2027
+
+2027 - Updates to onboard food and drink benefits
+
+2027-atmos-rewards-debit-card-2027
+
+A new debit card arrives in 2027 — earn on spending and saving, pick your card design, get flight discounts, and more. Pre-register now to be the first to know about launch information, plus get a code for 20% off your next flight.
+
+Eligibility, earning rules, exclusions, caps, expiration, and flight-offer restrictions apply. Pre-registration does not open an account or guarantee eligibility.
+
+2027 - Atmos Rewards debit card
+
+See the math behind your points
+
+2027-see-the-math-behind-your-points-2027
+
+We're updating the Points Activity page to show how base points and bonus points add up on each transaction — building on the status points and redeemable points breakout we added earlier in 2026.
+
+2027 - See the math behind your points
+
+Upgrade certificate enhancements
+
+2027-upgrade-certificate-enhancements-2027
+
+We'll be introducing automated waitlisting for upgrade certificates across every Alaska and Hawaiian route later in 2027. Requests will clear ahead of complimentary upgrades and keep processing right up to departure. With this change, certificates will be priced per flight segment.
+We'll share the full details at least a month before launch.
+
+2027 - Upgrade certificate enhancements
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Meet your new travel companions
+
+Meet your new travel companions​
+
+Credit Cards - 3840x2160.png
+
+Campaign - Meet your new travel companions​
+
+See what's new for Atmos Rewards in 2027, including Atmos Communities, choose-how-you-earn flight options, Premium Class updates, and a new debit card.
+
+Atmos™ Rewards 2027 Updates: New Perks and Features
+
+--ds-basic-color-page-background-utility

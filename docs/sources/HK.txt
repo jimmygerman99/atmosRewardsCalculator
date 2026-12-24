@@ -1,0 +1,527 @@
+# HK
+# Source: https://www.hawaiianairlines.com/content/huakai
+# Captured: 2026-12-23
+
+Huaka‘i by Hawaiian - Atmos Hero
+
+borealis-atmos-hero-content
+
+Huaka‘i by Hawaiian-Atmos Hero
+
+Benefits made just for kamaaina
+
+JSON GTR Attribute Collection
+
+--ds-basic-color-page-background-default
+
+2026-margin-bottomLR-colorffffff-40px
+
+Benefits made just for kamaaina
+You're invited to join Huakaʻi by Hawaiian, our free travel benefits program for Hawaiʻi residents.
+Huakaʻi means a journey with purpose — and this is our mahalo for making us Hawaiʻi's hometown carrier for 95 years and counting.
+All you need is to live in Hawaiʻi and be an Atmos Rewards member. (And it’s free to join Atmos Rewards, too.*)
+Join Huaka‘i
+
+borealis-configurable-merch-banner
+
+Configurable Merch Banner
+
+--ds-basic-color-surface-default
+
+2026-margin-bottomLR-colorwhite-80px
+
+free-checked-bag-feature-banner_v3
+
+Pack your bags for some familiar favorites. Earn up to 10,000 bonus points and status points when you fly to 10 destinations in and beyond our island home, with rewards that grow each time you visit somewhere new.
+
+Bonus Points Challenge:  Holoholo Gateways
+
+Huaka’i benefits
+
+BorealisJsonGtr - fixed|true
+
+2026-margin-bottom-top-40px
+
+Be the first member in your Community to complete the destination list and earn 100,000 bonus points.
+Competition valid October 1, 2026 to December 31, 2027
+
+2026 and 2027 destinations:
+
+2026 and 2027 destinations:
+Honolulu, HI (HNL)
+Tokyo, Japan (HND)
+Lanai City, HI (LNY)
+Lihue, HI (LIH)
+Molokai, HI (MKK) | Hilo, HI (ITO)
+Kahului, HI (OGG)
+Sydney, Australia (SYD)
+Las Vegas, NV (LAS)
+Kona, HI (KOA) |
+On January 1, 2028, a new list of destinations will be available.
+Every destination counts and every destination is worth more than the last. There’s no required order. Just choose where to go next.
+Number
+visited | Bonus
+points | Status
+points |
+1 | 100 | 100 |
+2 | 200 | 200 |
+3 | 300 | 300 |
+4 | 400 | 400 |
+5 | 500 | 500 |
+6 | 750 | 750 |
+7 | 1,000 | 1,000 |
+8 | 1,250 | 1,250 |
+9 | 2,500 | 2,500 |
+10 | 3,000 | 3,000 |
+
+Huakaʻi 2026 and 2027 destinations
+
+20% off Atmos Rewards Unlocked experiences
+
+--ds-basic-color-brand-secondary-muted
+
+2026-secondarymuted-margin-bottomLR--40px
+
+Save 20% when you redeem points for member-exclusive experiences.
+
+Huakaʻi 20% off Atmos Rewards Unlocked experiences
+
+Earn 50% more points between the Islands
+
+No matter how you choose to earn, Huakai members earn 50% more points and status points on flights between the Hawaiian Islands starting January 1, 2027.
+
+Fly between the Islands with two free checked bags — which include sports equipment like surfboards or golf bags — and more space for omiyage.
+
+Two free checked bags on Neighbor Island flights
+
+Free checked bag - Feature Banner
+
+20251022_monthly-network-deals-feature-banner_v1
+
+Special travel deals, handpicked for you each month.
+
+Monthly network deals - Feature Banner
+
+quarterly-fare-discounts_v3
+
+Every three months, members get a code for 10% off one Neighbor Island booking. Hawaiian Airlines® World Elite Mastercard® cardmembers and Atmos™ Rewards Visa® cardholders receive 20% off.
+
+Huaka‘i upgrade waitlist request
+
+Use your current upgrade certificates to join the waitlist on Hawaiian Airlines flights between Hawaiʻi and the U.S. Continent, Asia, and Oceania (AS 800–1299 only). Request online between 30 days and 1 day before departure. Requests can clear as early as 3 days out.
+
+Redeem Foodland Maikaʻi Points for 3x Atmos Rewards points and browse more exclusive partner offers.
+
+Introducing ATMOS Rewards - Content Banner
+
+2026-margin-bottom-top-colorwhite-80px
+
+From our Island home to the world beyond. Huakaʻi is part of Atmos™ Rewards, the combined loyalty program of Hawaiian Airlines and Alaska Airlines.
+
+Introducing Atmos Rewards - Content Banner
+
+Frequently asked questions
+
+BorealisJsonGtr - fixed|false
+
+2026-margin-bottom-colorwhite-40px
+
+Global Locals Frequently asked questions
+
+Community eligibility and selection Accordion
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true
+
+Do I need to be an Atmos Rewards member to join Huaka‘i by Hawaiian?
+Yes. You'll need an Atmos Rewards membership with a mailing address in Hawaiʻi. Joining Atmos Rewards is free.  Sign up
+Children under 16 who aren't Atmos Rewards members can't be enrolled online. To enroll a child, call our Atmos Rewards Service Center at 1-877-HA-MILES (1-877-426-4537), Monday–Friday, 7am–4:30pm (HST).
+
+Do I need to be an Atmos Rewards member to join Huaka‘i by Hawaiian?
+
+How long do I need to be a resident of Hawai‘i?
+There's no minimum length of time. Your Atmos Rewards account just needs a verified Hawaiʻi address.
+
+How long do I need to be a resident of Hawai‘i?
+
+How many Communities can I join?
+One at a time.
+
+How many Communities can I join?
+
+Can I change my Community?
+Yes, once per calendar year. If you haven't made a Community selection this year, you can switch anytime. If you have, you'll be able to change Communities in the new calendar year.
+For example: join a Community in 2026 and you can switch beginning January 1, 2027. Joined in 2025? You're free to change anytime in 2026.
+
+Can I change my Community?
+
+How do I change my Community?
+Sign in to your Atmos Rewards account and go to Membership benefits. Next to your current Community, select "Change" and follow the prompts.
+If you don't see the "Change" button, you've already made a selection this calendar year. You'll be able to switch in the new year.
+
+How do I change my Community?
+
+Community eligibility and selection
+
+Bonus Points Challenge Accordion
+
+How do I earn the bonus points and status points?
+Three things: your Atmos Rewards number on the reservation, the flight earning to Atmos Rewards rather than another airline's loyalty program, and Huaka‘i by Hawaiian membership on your day of travel. You’ll earn the points after you’ve completed your trip.
+Partner flights and flights booked through a partner are eligible, so long as you meet the three criteria above.
+
+Huakaʻi-How do I earn the bonus points and status points?
+
+Do I need to visit the destinations in order?
+No, you can visit in any order. Points are awarded based on how many destinations you've visited.
+
+Do I need to visit the destinations in order?
+
+Can I visit the same destination multiple times to earn points?
+Each unique destination counts once, the first time you visit. To earn the full 10,000 bonus points and status points, visit all 10 destinations.
+
+Can I visit the same destination multiple times to earn points?
+
+How long do I have to complete the challenge?
+Until the end of the calendar year (December 31, 2027) to visit all 10. A new destination list arrives January 1 of the next year.
+
+How long do I have to complete the challenge?
+
+What if I booked before joining?
+You must be a Huaka’i member at time of travel to earn points. When you booked doesn't matter, travel date is what counts.
+
+Huakaʻi -What if I booked before joining?
+
+If I switch Communities, what happens to my progress?
+You'll keep any points you've already earned, but your visited-destination count resets and you can't earn on the remaining destinations.
+
+If I switch Communities, what happens to my progress?
+
+Will I earn the bonus points and status points on Saver fares?
+Yes. While Saver fares do not normally earn points or status points, they are eligible to earn the bonus points and status points offered through the Bonus Points Challenge only.
+
+Will I earn the bonus points and status points on Saver fares?
+
+How can I track my progress?
+Sign in to your account and go to Membership benefits, then select your Community to view your destinations.
+
+How can I track my progress?
+
+Will I earn points on award travel?
+Yes, award travel to any Bonus Points Challenge destination counts.
+
+Will I earn points on award travel?
+
+What if my trip includes two of the curated destinations? Will both count in a single trip?
+Yes, if you travel to multiple destinations on our list, then your single trip will count for each eligible destination.
+
+What if my trip includes two of the curated destinations? Will both count in a single trip?
+
+Will I earn points If my travel includes a layover at a Bonus Points Challenge destination?
+Yes, you will — for example, if Tokyo, Japan (NRT) was a Bonus Points Challenge destination, and you traveled from Seattle, WA (SEA) to Sapporo, Japan (CTS) via NRT, you’d still earn points for visiting NRT.
+
+Will I earn points If my travel includes a layover at a Bonus Points Challenge destination?
+
+Bonus Points Challenge
+
+20% Atmos Rewards Unlocked discount Accordion
+
+How do I get 20% off Unlocked experiences?
+Sign in with your Atmos account at unlocked.atmosrewards.com. Your 20% discount applies to eligible experiences automatically.
+
+How do I get 20% off Unlocked experiences?
+
+Does my 20% off Atmos Unlocked discount work on everything?
+It applies to Huakaʻi by Hawaiian experiences only — not auctions, events and/or travel.
+
+Huakaʻi -Does my 20% off Atmos Unlocked discount work on everything?
+
+Is there a limit to how often I can use it?
+No, use it as often as you like.
+
+Is there a limit to how often I can use it?
+
+20% Atmos Rewards Unlocked discount
+
+Where do I find my Community’s partner offers?
+Once you join a Community, you’ll find your partner offers in ‘Membership benefits’.
+Sign into your Atmos Rewards account
+Go ‘Account Overview’
+Below ‘Points activity’, click on ‘Membership benefits’
+Open your Community Benefits section and click on the partner offers link
+
+Where do I find my Community’s partner offers?
+
+Partner offers
+
+Free checked bag Accordion
+
+Is the free checked bag added to my other free checked bags?
+Huaka‘i by Hawaiian free checked bag benefit is not combinable with other free bag entitlements. Hawaiian Airlines® World Elite Mastercard® cardmembers, Atmos Rewards status holders, and First Class guests receive their allotted free checked bags and do not gain an additional two free checked bags as members of Huaka‘i by Hawaiian.
+
+Free checked bag
+
+3x points at Foodland Accordion
+
+How do I redeem my Foodland Maika‘i points for Atmos Rewards points?
+You must link your Atmos Rewards and Foodland Maika‘i accounts on Foodland’s website. If you’ve already linked your accounts, no additional action is needed.
+Once you’ve earned at least 250 Maika‘i points, you can redeem for Atmos points. To do so, visit any Foodland store and ask the cashier at checkout to redeem your Maika‘i points for Atmos Rewards points.
+
+3x points at Foodland- FAQ - Question1
+
+How do I earn 3x Atmos Rewards points when redeeming Maika‘i points?
+You must be a Huaka‘i member and have linked your Foodland Maika‘i and Atmos Rewards accounts at the time you redeem your Maika‘i points for Atmos Rewards points.
+
+3x points at Foodland- FAQ - Question2
+
+Is there a cap on the 3x Atmos Rewards points?
+Yes, each Huaka‘i member may earn up to 3,000 Foodland Huaka‘i bonus points per calendar year via the 3x promotion. For example, when you redeem 1,000 Maika‘i points, you will earn 3,000 Atmos Rewards points (1,000 points + 2,000 Foodland Huaka‘i bonus points).
+
+3x points at Foodland- FAQ - Question3
+
+Once I reach the 3x cap, can I still redeem Maika‘i points for Atmos Rewards points?
+Yes, once you reach the 3,000 Foodland Huaka‘i bonus points cap, you may continue to redeem your Maika‘i points and you will receive the normal amount of Atmos Rewards points.
+
+3x points at Foodland- FAQ - Question4
+
+3x points at Foodland
+
+Quarterly fare discounts Accordion
+
+How do I receive my quarterly discount code?
+Members receive four unique one-time discount codes per year, issued on the first of the month prior to the start of a new quarter (Mar. 1, Jun. 1, Sep. 1 and Dec. 1). Codes are deposited into your Atmos Rewards wallet.
+
+Can I use my quarterly discount code on a roundtrip flight?
+Yes, Huaka‘i by Hawaiian fare discount codes can be applied to one-way or roundtrip flights between the Hawaiian Islands operated by Hawaiian Airlines. Each code is for single use and valid for one guest. Discount codes do not stack on top of any other promotional codes or discounts, e.g., corporate discounts.
+
+Can I use my quarterly discount on a First Class ticket?
+Yes, Huaka‘i by Hawaiian fare discount codes can be applied to Main Cabin or First Class seats between the Hawaiian Islands operated by Hawaiian Airlines. Each code is for single use and valid for one guest. Discount codes do not stack on top of any other promotional codes or discounts, e.g., corporate discounts.
+
+How many guests can utilize the quarterly discount code?
+Each discount code applies to the Huaka‘i by Hawaiian member to whom it is issued, and up to six guests on the same reservation.
+
+Quarterly fare discounts
+
+Upgrade certificates Accordion
+
+Who is eligible for the Huaka‘i upgrade certificate policy?
+Only Huaka‘i members are eligible to submit an upgrade certificate request and receive a more generous clearing window when using upgrade certificates on eligible Hawaiian Airlines branded flights. The Huaka‘i member must be the one to submit their request. Requests from non-Huaka‘i members are ineligible.
+
+How is this different from the standard upgrade certificate policy?
+All main cabin fares (excluding Saver fares), including award flights, are eligible to use an upgrade certificate.
+Upgrade policy only applies to Hawaiian Airlines branded flights (AS800-1299)
+Huaka‘i member’s upgrade requests are put on a waitlist and will begin to clear 3 days to departure, if space available.
+
+Huakai - FAQ - Question10
+
+Do I earn First Class bonus points if upgraded?
+No. You will earn points based on the original purchased fare, not the upgraded cabin.
+
+Huakai - FAQ - Question11
+
+Does the Huaka‘i member need to fly/be on the reservation for the more generous upgrade policy?
+Yes, the Huaka‘i member must make the request and must be a guest on the reservation.
+
+Huakai - FAQ - Question12
+
+Do all guests on the reservation need to be a Huaka‘i member?
+No. Only the requestor is required to be a Huaka‘i member. Non-Huaka‘i members may be upgraded with the requestor.
+
+Huakai - FAQ - Question13
+
+Upgrade certificates
+
+Complimentary pre-order items Accordion
+
+Who is eligible to receive the two complimentary pre-order items?
+Huaka‘i members as of June 24, 2026 will enjoy a special, one-time offer of two complimentary pre-order items.
+
+Huakai - FAQ - preorder Q1
+
+When will this benefit be available to me?
+The offer will roll out to eligible Huaka‘i members beginning June 25 and be completed by July 1, 2026. Your Atmos Rewards Hub will display the status of each pre-order food item: valid, redeemed and expired. To navigate to the Rewards Hub:
+Login to your Atmos account
+From your account, click on “Rewards”
+
+Huakai - FAQ - preorder Q2
+
+What flights can I use the complimentary pre-order items for?
+Pre-order is available for guests in Main Cabin on most Alaska Airlines branded flights traveling 670 flight miles.
+Pre-order is available for guests in Main Cabin on most Hawaiian Airlines branded flights between Hawaii and the Continental U.S. HNL-JFK will not have pre-order in main cabin, we will continue to offer a complimentary meal.
+
+Huakai - FAQ - preorder Q3
+
+How long do I have to use the complimentary pre-order item?
+The one-time offer will expire June 30, 2027 at 11:59pm HT. Please place your pre-order by then.
+
+Huakai - FAQ - preorder Q4
+
+How do I use or get the complimentary pre-order items?
+Ensure your Atmos Rewards number is on your reservation
+The pre-order window is open from 14 days and up to 20 hours to departure
+From the Alaska Hawaiian app or website, find your trip and click on “Trip details” (on the web) or open the flight card on the app,  and then “Pre-order food”
+Your free food item and other benefits will be displayed.
+Make your pre-order selection and your most expensive item will be complimentary on the order summary page.
+
+Huakai - FAQ - preorder Q5
+
+I was a Huaka‘i member as of June 24. Where can I view this offer?
+Please check The Rewards Hub – it will display the status of each pre-order food item: valid, redeemed and expired. To navigate to the Rewards Hub:
+Login to your Atmos account
+From your account, click on "Rewards"
+
+I was not a Huaka‘i member as of June 24, but I recently joined. Can I still receive the complimentary pre-order food item?
+Unfortunately, this was a limited time offer for those that were Huaka’i members as of June 24, 2026. However, Huaka‘i has many other travel perks exclusive for Hawaii residents, such as quarterly Neighbor Island discount codes, monthly network fare deals and a free checked bag on Neighbor Island flights.
+
+Huakai - FAQ - preorder Q7
+
+Do both complimentary pre-order items have to be used on the same flight or order, or can I split them across trips?
+Your complimentary pre-order item benefit will automatically be applied to your order. If you select multiple items, then the two most expensive items will be complimentary. If you select one item, then only that one item will be complimentary and you’ll still have one more for another trip or order.
+If you select three items, the two most expensive items will be complimentary and you’ll need to pay for the third item.
+Learn more about pre-order items here
+
+Huakai - FAQ - preorder Q8
+
+Why can’t I pre-order a fresh food item?
+Due to space within each aircraft type, we have to cap the number of fresh food items available for purchase on a per flight basis. If the meal cap is met, any guest, including a Huaka’i member, will not be able to pre-order a fresh food meal.
+
+Huakai - FAQ - preorder Q9
+
+Complimentary pre-order items
+
+Terms and Conditions
+Member eligibility
+Huaka‘i by Hawaiian is an Atmos Community designed exclusively for residents of Hawaii. To be eligible for the Huaka‘i by Hawaiian program, participants must be a member of Atmos Rewards and have a mailing address in the state of Hawaiʻi on Atmos Rewards account. If member mailing address is changed to a state other than Hawaii, member will no longer be eligible for Huaka’i by Hawaiian program benefits.
+Members selecting to join Huaka‘i by Hawaiian may not join any other Atmos Community.  Members may make one Community selection per calendar year. Once a member joins a Community, they will remain in that Community until they choose to join a different Community in a future calendar year, or until they are no longer eligible for their current Community.
+By enrolling in Huaka’i by Hawaiian, members are opting in to receive Alaska Airlines and Hawaiian Airlines marketing communications. Members may opt out of communications at any time, however opting out of email marketing communications may result in losing access to some benefits of Huaka’i by Hawaiian. The benefits associated with the Huaka’i by Hawaiian program will be administered and fulfilled by Alaska Airlines and Hawaiian Airlines.
+Neighbor Island Discounts
+Members receive four unique one-time use discount codes per year, each providing 10% off neighbor island flights marketed and operated by Alaska Airlines (including flights operated by Alaska Airlines as Hawaiian Airlines). These codes can be used for one-way or round-trip travel for one passenger.
+Hawaiian Airlines® World Elite Mastercard® cardmembers, Hawaiian Airlines® World Elite Business Mastercard® cardmembers, ATMOS™ REWARDS ASCENT VISA SIGNATURE® CARD cardholders, ATMOS™ REWARDS SUMMIT VISA INFINITE® CARD cardholders, and ATMOS™ REWARDS VISA BUSINESS CARD cardholders receive a 20% discount instead of the 10% discount. Cardmember account must be in open status on the first day of the month of each new quarter to remain eligible for the 20% discount.
+Each code will be valid for travel during each quarter of the year.
+Travel effective Jan 1 – Mar 31
+Travel effective Apr 1 – June 30
+Travel effective July 1 – Sept 30
+Travel effective Oct 1 – Dec 31
+Discount codes will be issued on the first of the month prior to the start of a new quarter (Mar 1, Jun 1, Sep 1, Dec 1).
+Each discount code applies to the Huaka‘i by Hawaiian member to whom it is issued and up to six guests on the same reservation.
+Only one discount code may be applied to a reservation. Discount code is not combinable with other promotional codes or discounts.
+Discount code does not apply to taxes and fees.
+Discount codes will be made available within the guest's Atmos Rewards account.
+Purchases must be made on hawaiianairlines.com or alaskaair.com.
+Neighbor Island Checked Bags Benefit
+Members receive two free checked bags on Neighbor Island flights marketed and operated by Alaska Airlines (including flights operated by Alaska Airlines as Hawaiian Airlines).
+Member’s Atmos Rewards number must be on the reservation before bags are checked to be eligible for the free bag benefit.
+Benefit is not available when checking in with a codeshare or airline partner.
+Member’s number may not be changed from Atmos Rewards to another program for any part of the reservation when the free-checked-baggage benefit has been used.
+The Huaka‘i by Hawaiian two free checked bags benefit is not combinable with any other free checked bag benefit. Where a member is eligible for multiple free checked bag benefits (including through Atmos Rewards status or eligible Hawaiian Airlines World Elite Mastercard cardmembers or Atmos™ Rewards Visa® credit card cardholders), the member will receive only the single free checked bag benefit that provides the greatest allowance for that itinerary.
+Flight Deals
+Huaka‘i members may be eligible to receive exclusive monthly flight offers throughout the year.
+Eligibility, destinations, travel periods, booking windows, discount amounts, blackout dates, and other offer details will vary by promotion.
+Members must be enrolled in Huaka‘i and subscribed to marketing communications at the time the offer is distributed to receive notifications.
+Flight offers are subject to availability and may be modified or discontinued at any time.
+Upgrade certificates for Huaka‘i
+Only Huaka‘i members are eligible to submit an upgrade certificate request and receive a more generous clearing window.
+Upgrade certificates can be used if “I” or "U" class of service is available. “I” or "U" class may not be available on all flights.
+Redeem two (2) upgrade certificates for one (1) one-way complimentary upgrade for one guest to First/Business class on a Hawaiian Airlines branded flight between Hawai‘i and the U.S. Continent, Asia, and Oceania that is greater than 3,500 miles (Auckland, New Zealand, Sydney, Australia, New York City, New York, Osaka, Japan and Tokyo-Haneda, Japan)
+Redeem one (1) upgrade certificate for one (1) one-way complimentary upgrade for one guest to First/Business class on a Hawaiian Airlines branded flight between Hawai‘i and the U.S. Continent, Asia, and Oceania that is equal to or less than 3,500 miles.
+Requests to redeem certificates can be made online or by calling Hawaiian Airlines Reservations no earlier than 30 days prior to travel date.
+Requests can be submitted no later than 24 hours online or 4 hours (through Hawaiian Airlines Reservations) before the scheduled departure time. Certificates cannot be redeemed at the airport with an airport agent.
+Upgrades are awarded based on availability no earlier than 72 hours prior to the scheduled departure time
+Upgrade certificates may be redeemed to upgrade guests traveling on a Hawaiian Airlines branded flight (flight numbers AS 800 – AS 1299).
+Upgrade certificates may be redeemed to upgrade economy class revenue flights or flight award tickets redeemed with points, but may not be used in conjunction with Saver fares, military or government fares, a non-revenue, industry trade or Hawaiian Airlines employee fare tickets.  A non-revenue ticket includes, but is not limited to, travel industry pass travel tickets.
+Upgrade certificates may not be used as a placeholder for a complimentary upgrade by an status holder. Once an upgrade has been processed, you may not remove it to be placed on the upgrade waitlist, or receive a complimentary upgrade based on status level.
+Upgrade certificates are transferable but may not be bartered, bought, or sold.
+If a flight upgraded with an upgrade certificate is changed or canceled, the certificate is forfeited. A replacement upgrade certificate code can be requested through customer care only by the Atmos Rewards member to whom it was originally issued
+Other restrictions may apply.
+Bonus Points Challenge
+Eligible Huaka‘i members can earn bonus points and status points by traveling to the Bonus Points Challenge destinations associated with their selected Community.
+Members must:
+Be enrolled in Huaka‘i at the time of travel;
+Include their Atmos Rewards number on their reservation; and
+Credit eligible travel to Atmos Rewards.
+A member may earn Bonus Points Challenge rewards once per eligible destination during the challenge period. Destinations may be visited in any order.
+Bonus points and status points are awarded according to the published earning schedule and may total up to 10,000 bonus points and 10,000 status points for completing all eligible destinations.
+Travel must be completed during the applicable Bonus Points Challenge period. Bonus Points Challenge destinations are valid only for the published challenge year, and bonus points and status points will not be awarded for travel completed outside of the applicable challenge period.
+Saver fares, award travel, Alaska Airlines flights, Hawaiian Airlines flights, and eligible partner airline flights credited to Atmos Rewards qualify.
+If a member changes Communities, previously earned bonus points and status points will remain in the member's account; however, progress toward unvisited destinations will not transfer between Communities.
+Atmos Rewards reserves the right to modify Bonus Points Challenge destination lists, earning schedules, challenge periods, or eligibility requirements at any time.
+20% off Atmos Unlocked Experiences
+Eligible Huaka‘i members receive 20% off qualifying Atmos Rewards Unlocked experiences associated with their selected Community.
+Members must:
+Be enrolled in Huaka‘i;
+Remain enrolled at the time of redemption; and
+Be logged into their Atmos Rewards account when completing the transaction.
+The discount applies only to qualifying Experiences and does not apply to Auctions, Events & Travel offerings, taxes, fees, or other excluded purchases.
+The benefit may be used multiple times unless otherwise stated in a specific offer.
+Atmos Rewards reserves the right to modify eligible experiences, discount amounts, or program participation at any time.
+Program Changes and Termination
+Alaska Airlines reserves the right to modify or terminate the program at any time with or without notice. All Atmos Rewards terms and conditions apply.
+Bonus Points Challenge Contest
+NO PURCHASE NECESSARY TO ENTER OR WIN.
+The Atmos Communities Bonus Points Challenge Contest ("Contest") is sponsored by Alaska Airlines, Inc. ("Alaska"). The Contest is conducted in connection with the Atmos Communities Bonus Points Challenge. Members may earn escalating bonus points and status points for visiting ten (10) curated destinations associated with their selected Community, and the first member in each Community to fly to all ten (10) destinations will receive a Contest prize.
+1. Eligibility
+The Contest is open to individuals who:
+Are enrolled in Atmos Rewards;
+Are enrolled in an eligible Atmos Community (Active Escapes, Club 49, Culinary Journeys, Families on the Go, Global Locals and Huaka‘i by Hawaiian);
+Have a valid Atmos Rewards account in good standing; and
+Are a U.S. resident and at least eighteen (18) years of age.
+Void where prohibited by law.
+2. Contest Period
+The Contest begins at 12:00 a.m. Pacific Time on October 1, 2026 and ends at 11:59 p.m. Pacific Time on December 31, 2027 ("Contest Period"). Eligible travel must be completed during the Contest Period.
+3. How to Participate
+No separate registration is required.
+To participate, an eligible member must enroll in an Atmos Community and complete the Bonus Points Challenge for their selected Atmos Community by earning credit for all ten (10) curated destinations associated with that Atmos Community during the Contest Period. Each Atmos Community has its own curated destination list.
+4. Determination of Winners
+Six (6) prizes will be awarded, consisting of one (1) winner from each eligible Atmos Community (Active Escapes, Club 49, Culinary Journeys, Families on the Go, Global Locals and Huaka‘i by Hawaiian).
+The winner for each Atmos Community will be the first eligible member, as determined by Alaska's records, to successfully earn credit for all ten (10) curated destinations associated with that Atmos Community during the Contest Period.
+For purposes of determining the first member to complete the Challenge, the completion date and time will be based on the completion of the member's final qualifying flight segment associated with the tenth (10th) eligible destination, as recorded by Alaska. Alaska's records and determinations are final and binding.
+In the event two or more members complete the requirements at substantially the same time, Alaska's official flight activity records will determine the order of completion.
+5. Prize
+Each verified winner will receive 100,000 Atmos Rewards bonus points. ARV: $1,000.
+Bonus points:
+Have no cash value;
+Are non-transferable;
+Will be deposited into the winner's Atmos Rewards account within a reasonable time following verification; and
+Are subject to the Atmos Rewards Terms and Conditions.
+Prize Limitation
+A member may receive a maximum of one (1) Contest prize.
+Members who receive a 100,000 bonus point Contest prize in one Atmos Community are not eligible to receive an additional Contest prize in any Atmos Community, even if they subsequently change to a different Atmos Community and become the first member to complete the Bonus Points Challenge in that Atmos Community.
+If a prior winner would otherwise qualify for a second Contest prize, the prize will instead be awarded to the next eligible member who first completed all Contest requirements for that Atmos Community.
+6. Eligible Travel
+For purposes of this Contest, destination completion will follow the same rules as the Bonus Points Challenge:
+Members may complete destinations in any order.
+Credit is awarded only once per curated destination.
+Revenue tickets, Saver fares, and award tickets are eligible.
+Travel on Alaska Airlines, Hawaiian Airlines, American Airlines, and eligible partner airlines may qualify.
+7. Community Changes and Progress Reset
+A member must be enrolled in an Atmos Community at the time the member completes each qualifying destination in order to be eligible for that Atmos Community's Contest prize.
+If a member changes Communities during the Contest Period, all progress toward the Bonus Points Challenge Contest in the member's previous Atmos Community will be forfeited and reset.
+Progress earned in one Atmos Community does not transfer, carry over, or apply toward completion of another Atmos Community's Bonus Points Challenge Contest.
+Following a change, the member must start over and complete all ten (10) curated destinations associated with the newly selected Atmos Community to become eligible for that Atmos Community's Contest prize.
+8. Winner Notification and Verification
+Potential winners may be notified using the contact information associated with their Atmos Rewards account.
+A potential winner may be required to verify eligibility before a prize is awarded.
+If a potential winner:
+Cannot be contacted;
+Fails to respond within the timeframe specified by Alaska;
+Fails to provide requested verification; or
+Is otherwise determined to be ineligible,
+Alaska reserves the right to award the prize to the next eligible member who completed all Contest requirements.
+9. General Conditions
+By entering the Contest, Entrants, or, if minors, their parents or legal guardians, agree to the use by Sponsor and its designees of their names, cities and states of residence and photographs/likenesses, including but not limited to the posting of Winner’s name on the Sponsor’s or Alaska’s website(s), in a Winners List or other online announcements for advertising and promotional purposes for this and similar promotions, worldwide, and in perpetuity, in any and all forms of media, now known or hereafter devised (including and without limitation, the Internet) without additional compensation, notification, or permission, except where prohibited by law. Entrants release and hold harmless Releasees, and their respective employees, officers, directors and shareholders from any claims, actions, injury, loss or damage of any kind resulting from participating in this Contest or from the acceptance or use of any prize awarded. U.S. law governs this Contest.
+Alaska reserves the right to:
+Audit member accounts and travel activity;
+Verify compliance with these Terms and Conditions;
+Disqualify any member who violates the Atmos Rewards program rules or these Terms and Conditions; and
+Modify, suspend, or terminate the Contest if fraud, technical failures, or circumstances beyond Alaska's reasonable control impair the integrity or proper operation of the Contest.
+All decisions made by Alaska regarding eligibility, qualifying travel, destination completion, winner determination, and prize awards are final and binding.
+10. Limitation of Liability
+By participating in the Contest, members agree to release and hold harmless Alaska Airlines, its affiliates, subsidiaries, advertising and promotional agencies, and their respective officers, directors, employees, and agents from any claims arising out of or relating to participation in the Contest or acceptance, receipt, or use of any prize. Members are responsible for any federal, state or other tax applicable to member’s receipt of the Contest prize.
+
+Huakaʻi Terms and Conditions
+
+Hawaii residents can now sign up for Huakai by Hawaiian to receive exclusive travel benefits, including one free checked bag on Neighbor Island flights and special fare discounts. Best of all, membership is free.
+
+Huaka‘i by Hawaiian | Exclusive deals for Hawaii residents
+
+--ds-basic-color-surface-accent1-muted

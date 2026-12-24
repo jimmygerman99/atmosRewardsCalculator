@@ -1,0 +1,121 @@
+# COMM
+# Source: https://www.alaskaair.com/atmosrewards/content/benefits/2026-updates/communities
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Atmos Homepage Hero - No Image Caption
+
+Communities reward you for how you actually explore. Pick the one that matches the way you travel and unlock bonus points, curated experiences, and offers for the things that matter most to you.
+
+--ds-basic-color-page-background-default
+
+Select a Community when you sign up for Atmos Rewards. Already a member? Sign in and select "Join a Community.”
+
+maximize-your-benefits_v2
+
+Get email updates about Community deals and benefits, and change your marketing communication preferences anytime from your account page.
+
+annual-community-change_v1
+
+You can change your Community once per calendar year. Until then, you'll stay in the one you've chosen.
+
+Switch yearly if you change your mind
+
+How it works:
+
+Sign in
+
+borealis-configurable-merch-banner
+
+20250815_image-test-for-minami_v14
+
+Exclusively for Hawai‘i residents. Free bags, Neighbor Island discounts, and 50% more points on Neighbor Island travel starting January 1, 2027.
+
+segment-huakai-by-hawaiian_v2
+
+Exclusively for Alaska residents. Free bags to, from, and within Alaska, plus intra-state deals and cargo discounts.
+
+A faster path to status on international travel. Earn 10% more status points on flights that begin and/or end outside the United States.
+
+Follow your taste for adventure. Earn up to 10,000 points on travel to culinary destinations, plus 20% off food and wine experiences with Atmos Rewards Unlocked.
+
+Segment - Culinary Journeys
+
+Chase the wild. Earn up to 10,000 points at destinations filled with natural wonder, plus 20% off outdoor experiences with Atmos Rewards Unlocked and exclusive offers from partners, including AllTrails, the app for exploring the outdoors.
+
+Make the most of your time together. Get 20% points back on award travel for kids 12 and under. Plus, earn up to 10,000 points at top family destinations.
+
+Segment - Families On the Go
+
+Frequently asked questions
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|false
+
+Frequently asked questions communities
+
+Community eligibility and selection
+
+Accordion Attribute Collection for JSON GTR
+
+Who can join Atmos Communities?
+Any Atmos Rewards member can join. For Communities designed for specific regions, you'll need a valid address on your account. Joining also means accepting the Community terms and conditions and subscribing to marketing emails.
+
+Who can join Atmos Communities?
+
+Is there a cost to join?
+No, joining a Community is completely free.
+
+How do I join a Community?
+To join, click on “View all benefits” for your chosen Community. Or, log in to your Atmos Rewards account and click on “Join a Community”
+
+How do I join a community?
+
+Do I have to join a Community?
+No, Community membership is 100% optional.
+
+Do I have to join a community?
+
+Can I change my Community?
+Yes, once per calendar year. If you haven't made a Community selection this year, you can switch anytime. If you have, you'll be able to change Communities in the new calendar year.
+For example: join a Community in 2026 and you can switch beginning January 1, 2027. Joined in 2025? You're free to change anytime in 2026.
+
+Can I change my Community?
+
+How do I change my Community?
+Sign in to your Atmos Rewards account and go to Membership benefits. Next to your current Community, select "Change" and follow the prompts.
+If you don't see the "Change" button, you've already made a selection this calendar year. You'll be able to switch in the new year.
+
+How do I change my Community?
+
+Grid - miniBanner - prefooter
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+2026-margin-bottom-top-40px
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Meet your new travel companions
+
+Meet your new travel companions​
+
+Credit Cards - 3840x2160.png
+
+Campaign - Meet your new travel companions​
+
+Join Atmos™ Rewards, choose your community, and earn extra points on what matters to you. Learn more at atmosrewards.com.
+
+Atmos™ Communities - Atmos™ Rewards
+
+--ds-basic-color-page-background-utility
+
+benefits/2026-updates/communities

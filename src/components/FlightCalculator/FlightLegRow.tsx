@@ -1,298 +1,282 @@
-import type { FlightLeg, Airline, AlaskaFareClass, PartnerFareClass, FlightLegEarnings, EliteTier, EarningMethod2026 } from '../../types';
-import { ALASKA_FARE_LABELS, HAWAIIAN_FARE_LABELS, PARTNER_FARE_LABELS, ELITE_LABELS } from '../../data/flights';
-import { haversineDistance } from '../../utils/haversine';
+import {
+  AIRLINES,
+  AIRLINE_MAP,
+  PARTNER_CABIN_LABELS,
+  PARTNER_CHART,
+  segmentDistance,
+  type EarnChoice,
+  type FareType,
+  type FlightResult,
+  type PartnerCabin,
+  type TicketStock,
+} from '../../engine';
+import NumberInput from '../shared/NumberInput';
 import AirportInput from './AirportInput';
+import type { FlightLeg } from './flightLeg';
 
 interface Props {
   leg: FlightLeg;
-  earnings: FlightLegEarnings;
+  result: FlightResult;
   index: number;
-  globalElite: EliteTier;
-  earningMethod: EarningMethod2026;
-  highlightChip: boolean;
+  earnChoice: EarnChoice;
   onChange: (leg: FlightLeg) => void;
   onRemove: () => void;
-  canRemove: boolean;
 }
 
-const ALASKA_FARE_CLASSES = Object.keys(ALASKA_FARE_LABELS) as AlaskaFareClass[];
-const HAWAIIAN_FARE_CLASSES = Object.keys(HAWAIIAN_FARE_LABELS) as AlaskaFareClass[];
-const PARTNER_FARE_CLASSES = Object.keys(PARTNER_FARE_LABELS) as PartnerFareClass[];
-const PARTNER_DIRECT_FARE_CLASSES = PARTNER_FARE_CLASSES.filter((fc) => fc !== 'domestic_first');
-const ALL_TIERS = Object.keys(ELITE_LABELS) as EliteTier[];
+const GROUP_LABELS = { own: 'Alaska & Hawaiian', oneworld: 'oneworld', global: 'Global partners', regional: 'Regional partners' } as const;
+const CABINS = Object.keys(PARTNER_CABIN_LABELS) as PartnerCabin[];
+/** Alaska/Hawaiian cabins — stored on the shared cabin field; the engine ignores cabin on 027 tickets (FL-X-03). */
+const OWN_CABINS: { value: PartnerCabin; label: string }[] = [
+  { value: 'economy', label: 'Main Cabin' },
+  { value: 'premiumEconomy', label: 'Premium Class / Extra Comfort' },
+  { value: 'domesticPremium', label: 'First Class' },
+];
 
-// Soft chip style when inheriting global status
-const TIER_CHIP: Record<EliteTier, string> = {
-  none:     'bg-gray-100 text-gray-500 border-gray-300',
-  silver:   'bg-gray-200 text-gray-700 border-gray-400',
-  gold:     'bg-yellow-100 text-yellow-800 border-yellow-400',
-  platinum: 'bg-sky-100 text-sky-800 border-sky-400',
-  titanium: 'bg-purple-100 text-purple-800 border-purple-400',
+/** Plain-English notes for rules worth calling out on a row. */
+const RULE_NOTES: Record<string, { text: string; tone: 'warn' | 'info' | 'bonus' }> = {
+  'FL-X-01': { text: 'Saver fares earn no points or status points (they still count for the Bonus Points Challenge).', tone: 'warn' },
+  'FL-X-02': { text: 'Partner Basic Economy earns no points or status points.', tone: 'warn' },
+  'FL-PT-06': { text: 'Korean Air booked on a partner site earns nothing — book through alaskaair.com to earn.', tone: 'warn' },
+  'FL-PT-07': { text: 'Booked on the partner’s own site: earns points but no status points.', tone: 'warn' },
+  'FL-A-05': { text: 'Only award tickets booked with Atmos points (027 ticket) earn status points.', tone: 'warn' },
+  'FL-P-05': { text: 'Package with no disclosed fare — earns by distance instead of price paid.', tone: 'info' },
+  'COM-HK-01': { text: 'Huakaʻi: +50% points & status points between the Hawaiian Islands.', tone: 'bonus' },
+  'COM-GL-01': { text: 'Global Locals: +10% status points on this international flight.', tone: 'bonus' },
 };
+const TONE = { warn: 'text-amber-600', info: 'text-lagoon', bonus: 'text-status' };
 
-// Solid chip style when overridden for this leg
-const TIER_CHIP_OVERRIDE: Record<EliteTier, string> = {
-  none:     'bg-gray-500 text-white border-gray-500',
-  silver:   'bg-gray-500 text-white border-gray-500',
-  gold:     'bg-yellow-500 text-white border-yellow-500',
-  platinum: 'bg-sky-600 text-white border-sky-600',
-  titanium: 'bg-purple-600 text-white border-purple-600',
-};
-
-function defaultFareClass(airline: Airline): FlightLeg['fareClass'] {
-  return airline === 'partner' ? 'economy' : 'main';
+function stockOptions(airlineGroup: string, carrier: string): { value: TicketStock; label: string }[] {
+  if (airlineGroup === 'own') return [{ value: '027', label: 'Alaska / Hawaiian (027 ticket)' }];
+  const opts: { value: TicketStock; label: string }[] = [{ value: '027', label: 'alaskaair.com / Hawaiian (027 ticket)' }];
+  if (carrier === 'american') opts.push({ value: '001', label: 'American Airlines (001 ticket)' });
+  else opts.push({ value: 'other', label: 'Partner’s site / elsewhere' });
+  return opts;
 }
 
-// Special sentinel value meaning "no override — use global"
-const GLOBAL_SENTINEL = '__global__';
+export default function FlightLegRow({ leg, result, index, earnChoice, onChange, onRemove }: Props) {
+  const airline = AIRLINE_MAP[leg.airlineId] ?? AIRLINES[0];
+  const own = airline.group === 'own';
+  const award = leg.fareType === 'award';
+  const lowFare: FareType = own ? 'saver' : 'basic';
+  const computed = segmentDistance({ origin: leg.origin, destination: leg.destination });
+  const otherStock = leg.ticketStock === 'other';
+  const priceMode = earnChoice === 'price' && !leg.undisclosedPackageFare;
 
-export default function FlightLegRow({ leg, earnings, index, globalElite, earningMethod, highlightChip, onChange, onRemove, canRemove }: Props) {
-  const isPartner = leg.airline === 'partner';
-  const partnerDirect = isPartner && leg.bookingChannel === 'partner';
-  // Fare class: all airlines in distance mode; partner-direct overrides other methods
-  const showFareClass = earningMethod === 'distance' || (isPartner && partnerDirect);
-  // Booking channel: always show for partner (direct overrides even segment/spend methods)
-  const showBookingChannel = isPartner;
-  // Airports: distance (all airlines) OR any partner-direct (method is overridden to distance)
-  const showAirports = earningMethod === 'distance' || partnerDirect;
-  // Ticket price: spend method, cash ticket, not partner-direct
-  const showTicketPrice = earningMethod === 'spend' && !partnerDirect && !leg.bookedWithPoints;
-  // Points redeemed: spend method, award ticket, not partner-direct (1 SP per 20 pts redeemed)
-  const showPointsRedeemed = earningMethod === 'spend' && !partnerDirect && leg.bookedWithPoints;
-  const hasOverride = leg.eliteOverride !== undefined;
-  const effectiveElite = leg.eliteOverride ?? globalElite;
+  const showPriceInputs = priceMode && !award && !otherStock && leg.fareType === 'cash';
+  const showCabin = leg.fareType === 'cash' || leg.fareType === 'award';
+  const cabinAffectsEarning = earnChoice === 'price' && otherStock && leg.fareType === 'cash';
+  const cabinHint = cabinAffectsEarning
+    ? 'Booked outside Alaska, price paid earns this % of distance instead of 5 pts per $1.'
+    : leg.fareType === 'award'
+      ? 'Award cabin doesn’t change status points — they come from distance, points redeemed or segments.'
+      : earnChoice === 'price'
+        ? 'Cabin counts through the fare you paid — enter it above. Paid Premium/First upgrades earn 5 pts per $1 too.'
+        : earnChoice === 'distance'
+          ? 'In 2027, distance earns 1 pt per mile in every cabin — no class-of-service bonus.'
+          : 'Segment earning pays 500 per flight in every cabin.';
+  const showRedeemed = earnChoice === 'price' && award && leg.ticketStock === '027';
 
-  // Computed distance for display badge
-  const computedDistance = showAirports && leg.origin && leg.destination
-    ? haversineDistance(leg.origin, leg.destination)
-    : 0;
-
-  function handleAirlineChange(airline: Airline) {
-    onChange({ ...leg, airline, fareClass: defaultFareClass(airline) });
+  function changeAirline(id: string) {
+    const a = AIRLINE_MAP[id];
+    const options = stockOptions(a.group, a.carrier);
+    const ticketStock = options.some((o) => o.value === leg.ticketStock) ? leg.ticketStock : options[0].value;
+    const fareType = leg.fareType === 'saver' || leg.fareType === 'basic' ? (a.group === 'own' ? 'saver' : 'basic') : leg.fareType;
+    // Map partner cabins onto the nearest Alaska/Hawaiian cabin
+    const toOwn: Record<PartnerCabin, PartnerCabin> = {
+      intlPremium: 'domesticPremium',
+      domesticPremium: 'domesticPremium',
+      premiumEconomy: 'premiumEconomy',
+      economy: 'economy',
+      discountEconomy: 'economy',
+    };
+    const cabin = a.group === 'own' ? toOwn[leg.cabin] : leg.cabin;
+    onChange({ ...leg, airlineId: id, carrier: a.carrier, ticketStock, fareType, cabin });
   }
 
-  function handleStatusChange(value: string) {
-    if (value === GLOBAL_SENTINEL) {
-      // Remove override — revert to global
-      const { eliteOverride: _, ...rest } = leg;
-      onChange(rest as FlightLeg);
-    } else {
-      onChange({ ...leg, eliteOverride: value as EliteTier });
-    }
-  }
+  const fareButtons: { value: FareType; label: string; on: string }[] = [
+    { value: 'cash', label: 'Cash', on: 'bg-midnight text-white shadow-sm' },
+    { value: 'award', label: 'Award', on: 'bg-plumeria text-midnight shadow-sm' },
+    { value: lowFare, label: own ? 'Saver' : 'Basic', on: 'bg-slate-soft text-white' },
+  ];
 
-  const chipClass = hasOverride ? TIER_CHIP_OVERRIDE[effectiveElite] : TIER_CHIP[effectiveElite];
-  const highlightClass = highlightChip && !hasOverride ? 'ring-2 ring-offset-1 ring-blue-400 scale-105 shadow-md' : '';
-
-  const hasEarnings = earnings.miles > 0 || earnings.statusPoints > 0;
+  const notes = result.rules.filter((r) => RULE_NOTES[r]);
+  const hasEarnings = result.points > 0 || result.statusPoints > 0;
 
   return (
-    <div className="bg-white border border-gray-100 rounded-xl p-4 shadow-lg">
-      {/* Row header */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-gray-600">Leg {index + 1}</span>
-          {/* Distance badge — shown when both airports resolve */}
-          {computedDistance > 0 && (
-            <span className="text-xs text-gray-400 bg-gray-100 rounded-full px-2 py-0.5">
-              {computedDistance.toLocaleString()} mi
-            </span>
+    <div className="subcard">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-display text-base font-semibold text-midnight">Flight {index + 1}</span>
+          {result.distance > 0 && (
+            <span className="pill bg-mist text-slate-soft num">{result.distance.toLocaleString()} mi</span>
           )}
-          {/* Cash / Points toggle */}
-          <div className="flex rounded-full border border-gray-300 overflow-hidden text-xs font-medium">
-            <button
-              onClick={() => onChange({ ...leg, bookedWithPoints: false })}
-              className={`px-2.5 py-0.5 cursor-pointer transition-colors ${!leg.bookedWithPoints ? 'bg-blue-950 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
-            >
-              Cash
-            </button>
-            <button
-              onClick={() => onChange({ ...leg, bookedWithPoints: true })}
-              className={`px-2.5 py-0.5 cursor-pointer transition-colors ${leg.bookedWithPoints ? 'bg-amber-500 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
-            >
-              Points
-            </button>
+          <div className="seg">
+            {fareButtons.map((b) => (
+              <button
+                key={b.value}
+                onClick={() => onChange({ ...leg, fareType: b.value })}
+                className={leg.fareType === b.value ? `${b.on} hover:text-current` : ''}
+              >
+                {b.label}
+              </button>
+            ))}
           </div>
-          {/* Round trip toggle */}
           <button
             onClick={() => onChange({ ...leg, roundTrip: !leg.roundTrip })}
-            className={`text-xs px-2.5 py-0.5 rounded-full border font-medium cursor-pointer transition-colors ${leg.roundTrip ? 'bg-blue-950 text-white border-blue-950' : 'text-gray-500 border-gray-300 hover:bg-gray-100'}`}
+            className={`text-xs px-2.5 py-0.5 rounded-full border font-medium cursor-pointer transition-colors ${
+              leg.roundTrip ? 'bg-midnight text-white border-midnight' : 'text-slate-soft border-midnight/15 hover:bg-mist'
+            }`}
           >
             Round trip
           </button>
         </div>
-        <div className="flex items-center gap-2">
-          {/* Status chip — IS the dropdown */}
-          <div className={`relative flex items-center rounded-full border text-xs font-medium transition-all ${chipClass} ${highlightClass}`}>
-            <select
-              value={hasOverride ? leg.eliteOverride : GLOBAL_SENTINEL}
-              onChange={(e) => handleStatusChange(e.target.value)}
-              title="Set status for this flight leg"
-              className="appearance-none bg-transparent pl-2.5 pr-6 py-1 cursor-pointer focus:outline-none"
-            >
-              <option value={GLOBAL_SENTINEL}>
-                {ELITE_LABELS[globalElite]} (global)
-              </option>
-              <optgroup label="Override for this leg">
-                {ALL_TIERS.map((tier) => (
-                  <option key={tier} value={tier}>{ELITE_LABELS[tier]}</option>
-                ))}
-              </optgroup>
-            </select>
-            {/* Dropdown chevron */}
-            <span className="pointer-events-none absolute right-2 opacity-60">▾</span>
-          </div>
-
-          {canRemove && (
-            <button
-              onClick={onRemove}
-              className="text-xs text-red-400 hover:text-red-600 transition-colors cursor-pointer"
-            >
-              Remove
-            </button>
-          )}
-        </div>
+        <button onClick={onRemove} className="text-xs text-red-400 hover:text-red-600 transition-colors cursor-pointer">
+          Remove
+        </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* Airline — always shown */}
         <div>
-          <label className="block text-xs text-gray-500 mb-1">Airline</label>
+          <label className="field-label">Airline</label>
           <select
-            value={leg.airline}
-            onChange={(e) => handleAirlineChange(e.target.value as Airline)}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+            value={airline.id}
+            onChange={(e) => changeAirline(e.target.value)}
+            className="field"
           >
-            <option value="alaska">Alaska Airlines</option>
-            <option value="hawaiian">Hawaiian Airlines</option>
-            <option value="partner">Partner Airline</option>
+            {(Object.keys(GROUP_LABELS) as (keyof typeof GROUP_LABELS)[]).map((g) => (
+              <optgroup key={g} label={GROUP_LABELS[g]}>
+                {AIRLINES.filter((a) => a.group === g).map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         </div>
 
-        {/* Fare Class — distance method (all airlines) or spend+partner-direct */}
-        {showFareClass && (
-          <div>
-            <label className="block text-xs text-gray-500 mb-1">Fare Class</label>
-            <select
-              value={leg.fareClass}
-              onChange={(e) => onChange({ ...leg, fareClass: e.target.value as FlightLeg['fareClass'] })}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            >
-              {isPartner
-                ? (partnerDirect ? PARTNER_DIRECT_FARE_CLASSES : PARTNER_FARE_CLASSES).map((fc) => (
-                    <option key={fc} value={fc}>{PARTNER_FARE_LABELS[fc]}</option>
-                  ))
-                : leg.airline === 'hawaiian'
-                  ? HAWAIIAN_FARE_CLASSES.map((fc) => (
-                      <option key={fc} value={fc}>{HAWAIIAN_FARE_LABELS[fc]}</option>
-                    ))
-                  : ALASKA_FARE_CLASSES.map((fc) => (
-                      <option key={fc} value={fc}>{ALASKA_FARE_LABELS[fc]}</option>
-                    ))}
-            </select>
-          </div>
-        )}
+        <div>
+          <label className="field-label">Booked through</label>
+          <select
+            value={leg.ticketStock}
+            disabled={own}
+            onChange={(e) => onChange({ ...leg, ticketStock: e.target.value as TicketStock })}
+            className="field"
+          >
+            {stockOptions(airline.group, airline.carrier).map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        {/* Booking channel — partner airlines, non-segment methods */}
-        {showBookingChannel && (
-          <div>
-            <label className="block text-xs text-gray-500 mb-1">Booked through</label>
-            <select
-              value={leg.bookingChannel}
-              onChange={(e) => {
-                const channel = e.target.value as FlightLeg['bookingChannel'];
-                const fareClass = channel === 'partner' && leg.fareClass === 'domestic_first' ? 'first' : leg.fareClass;
-                onChange({ ...leg, bookingChannel: channel, fareClass });
-              }}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            >
-              <option value="atmos">Atmos / AlaskaAir.com</option>
-              <option value="partner">Partner Airline's Site</option>
-            </select>
-          </div>
-        )}
-
-        {/* Airport inputs — classic + distance methods only, always same row */}
-        {showAirports && (
-          <div className="col-span-full flex gap-3">
-            <AirportInput
-              label="Origin"
-              value={leg.origin}
-              onChange={(iata) => onChange({ ...leg, origin: iata })}
-            />
-            <AirportInput
-              label="Destination"
-              value={leg.destination}
-              onChange={(iata) => onChange({ ...leg, destination: iata })}
+        <div className="col-span-full grid grid-cols-2 sm:grid-cols-[1fr_1fr_8rem] gap-3">
+          <AirportInput label="From" value={leg.origin} onChange={(iata) => onChange({ ...leg, origin: iata })} />
+          <AirportInput label="To" value={leg.destination} onChange={(iata) => onChange({ ...leg, destination: iata })} />
+          <div className="col-span-2 sm:col-span-1">
+            <NumberInput
+              label="Distance"
+              suffix="mi"
+              integer
+              value={leg.distanceOverride ?? 0}
+              placeholder={computed ? String(computed) : 'auto'}
+              onChange={(n) => onChange({ ...leg, distanceOverride: n > 0 ? n : undefined })}
             />
           </div>
-        )}
+        </div>
 
-        {/* Ticket price — spend method only */}
-        {showTicketPrice && (
-          <div>
-            <label className="block text-xs text-gray-500 mb-1">Ticket price</label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
-              <input
-                type="number" min="0" step="1"
-                value={leg.ticketPrice || ''}
-                placeholder="0"
-                onKeyDown={(e) => { if (['e', 'E', '+', '-'].includes(e.key)) e.preventDefault(); }}
-                onWheel={(e) => e.currentTarget.blur()}
-                onChange={(e) => onChange({ ...leg, ticketPrice: parseFloat(e.target.value) || 0 })}
-                className="w-full pl-7 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+        {showPriceInputs && (
+          <>
+            <NumberInput label="Base fare" prefix="$" value={leg.baseFare} onChange={(n) => onChange({ ...leg, baseFare: n })} hint="Before taxes & government fees" />
+            <NumberInput label="Carrier surcharges" prefix="$" value={leg.carrierSurcharges} onChange={(n) => onChange({ ...leg, carrierSurcharges: n })} hint="Carrier-imposed fees (not government taxes)" />
+            {(leg.carrier === 'alaska' || leg.carrier === 'hawaiian') && (
+              <NumberInput
+                label="Paid seats / upgrades"
+                prefix="$"
+                value={leg.paidSeatsUpgrades}
+                onChange={(n) => onChange({ ...leg, paidSeatsUpgrades: n })}
+                hint="Premium Class, Exit Row, Main Preferred, First upgrades"
               />
-            </div>
-          </div>
+            )}
+            <p className="text-xs text-slate-soft/80 self-end pb-2">Bags, service fees and taxes don’t earn.</p>
+          </>
         )}
 
-        {/* Points redeemed — spend method, award ticket */}
-        {showPointsRedeemed && (
+        {showCabin && (
           <div>
-            <label className="block text-xs text-gray-500 mb-1">Points redeemed</label>
-            <input
-              type="number" min="0" step="1000"
-              value={leg.pointsRedeemed || ''}
-              placeholder="0"
-              onKeyDown={(e) => { if (['e', 'E', '+', '-'].includes(e.key)) e.preventDefault(); }}
-              onWheel={(e) => e.currentTarget.blur()}
-              onChange={(e) => onChange({ ...leg, pointsRedeemed: parseFloat(e.target.value) || 0 })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-            <p className="text-xs text-gray-400 mt-1">Earns 1 status pt per 20 pts redeemed. No redeemable miles on award tickets.</p>
+            <label className="field-label">Cabin</label>
+            <select
+              value={leg.cabin}
+              onChange={(e) => onChange({ ...leg, cabin: e.target.value as PartnerCabin })}
+              className="field"
+            >
+              {own
+                ? OWN_CABINS.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))
+                : CABINS.map((c) => (
+                    <option key={c} value={c}>
+                      {PARTNER_CABIN_LABELS[c]}
+                      {cabinAffectsEarning ? ` — ${Math.round(PARTNER_CHART[c].statusPoints * 100)}% of miles` : ''}
+                    </option>
+                  ))}
+            </select>
+            <p className={`hint ${cabinAffectsEarning ? 'text-lagoon-dark' : ''}`}>{cabinHint}</p>
           </div>
         )}
 
-        {/* Segment method note — hidden for partner-direct (method is overridden) */}
-        {earningMethod === 'segment' && !partnerDirect && (
-          <div className="flex items-end pb-2">
-            <p className="text-xs text-gray-400">500 pts earned for this segment automatically.</p>
-          </div>
+        {showRedeemed && (
+          <NumberInput
+            label="Points redeemed"
+            step={1000}
+            integer
+            value={leg.pointsRedeemed}
+            onChange={(n) => onChange({ ...leg, pointsRedeemed: n })}
+            hint="1 status point per 20 points redeemed. Awards earn no redeemable points."
+          />
+        )}
+
+        {earnChoice === 'price' && leg.fareType === 'cash' && !otherStock && (
+          <label className="col-span-full flex items-center gap-2 text-xs text-slate-soft cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={leg.undisclosedPackageFare}
+              onChange={(e) => onChange({ ...leg, undisclosedPackageFare: e.target.checked })}
+              className="w-3.5 h-3.5 accent-lagoon"
+            />
+            Vacation package with no fare shown (e.g. Costco Travel) — earns by distance
+          </label>
         )}
       </div>
 
-      {/* Partner via Atmos distance callout — cabin bonuses only apply under distance method */}
-      {isPartner && leg.bookingChannel === 'atmos' && earningMethod === 'distance' && (
-        <p className="mt-2 text-xs text-blue-500">
-          Booking via Atmos earns significantly more on premium cabins (Business/First = 250%).
+      {notes.map((r) => (
+        <p key={r} className={`mt-2 text-xs ${TONE[RULE_NOTES[r].tone]}`}>
+          {RULE_NOTES[r].text}
         </p>
-      )}
-      {/* Partner direct warning — method is always overridden to distance */}
-      {partnerDirect && earningMethod !== 'distance' && (
-        <p className="mt-2 text-xs text-amber-600">
-          Partner direct bookings always earn based on fare class × distance — your selected method is overridden.
-        </p>
-      )}
+      ))}
 
-      {/* Inline earnings */}
-      {hasEarnings && (
-        <div className="mt-3 flex gap-4 text-xs text-gray-500">
+      {(hasEarnings || result.basis !== 'ineligible') && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-soft">
           <span>
-            <span className="font-semibold text-blue-600">{earnings.miles.toLocaleString()}</span> miles
+            <span className="font-semibold text-points">{result.points.toLocaleString()}</span> points
+            {(result.eliteBonusPoints > 0 || result.classBonusPoints > 0 || result.communityBonusPoints > 0) && (
+              <span className="text-slate-soft/80">
+                {' '}
+                ({result.basePoints.toLocaleString()} base
+                {result.classBonusPoints > 0 && ` + ${result.classBonusPoints.toLocaleString()} cabin`}
+                {result.eliteBonusPoints > 0 && ` + ${result.eliteBonusPoints.toLocaleString()} elite`}
+                {result.communityBonusPoints > 0 && ` + ${result.communityBonusPoints.toLocaleString()} community`})
+              </span>
+            )}
           </span>
           <span>
-            <span className="font-semibold text-emerald-600">{earnings.statusPoints.toLocaleString()}</span> status pts
+            <span className="font-semibold text-status">{result.statusPoints.toLocaleString()}</span> status pts
+            {result.communityBonusStatusPoints > 0 && (
+              <span className="text-slate-soft/80"> (incl. +{result.communityBonusStatusPoints.toLocaleString()} community)</span>
+            )}
           </span>
         </div>
       )}

@@ -1,0 +1,388 @@
+# GL
+# Source: https://www.alaskaair.com/atmosrewards/content/global-locals
+# Captured: 2026-12-23
+
+borealis-atmos-hero-content
+
+AtmosHeroContent - Headline and Image Hero
+
+Introducing Global Locals — a Community that helps you make the most of your international adventures. The more you see the world, the faster you’ll level up your status, plus enjoy exclusive offers along the way.
+
+Explore the world. Earn status faster.
+
+Global Locals Atmos Hero copy CTA
+
+10% more status points on international flights
+
+20250730_atmos-23x-points-with-lyft-banner_v12
+
+Earn a 10% status point multiplier on flights that begin and/or end outside the United States (when crediting points to Atmos Rewards).
+Award flights are eligible.
+
+Global Locals benefits
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-surface-default
+
+2026-margin-bottom-top-colorwhite-80px
+
+Bonus Points Challenge: oneworld® hubs
+Let's globetrot together. Earn up to 10,000 bonus points and status points when you fly to the cities oneworld's international carriers call home, with rewards that grow each time you visit somewhere new.
+
+Global Locals benefits heading
+
+Club49 100,000 bonus points
+
+--ds-basic-color-brand-secondary-muted
+
+Secondary Muted Background - default
+
+Be the first member in your Community to complete the destination list and earn 100,000 bonus points.
+Competition valid October 1, 2026 to December 31, 2027
+
+2026 and 2027 destinations:
+
+--ds-basic-color-page-background-default
+
+2026-margin-bottomLR-colorffffff-40px
+
+2026 and 2027 destinations:
+Tokyo, Japan (NRT)
+Sydney, Australia (SYD)
+Doha, Qatar (DOH)
+Casablanca, Morocco (CMN)
+London, UK (LHR) | Hong Kong, Hong Kong (HKG)
+Kuala Lumpur, Malaysia (KUL)
+Amman, Jordan (AMM)
+Helsinki, Finland (HEL)
+Madrid, Spain (MAD) |
+On January 1, 2028, a new list of destinations will be available.
+Every destination counts and every destination is worth more than the last. There’s no required order. Just choose where to go next.
+Number
+visited | Bonus
+points | Status
+points |
+1 | 100 | 100 |
+2 | 200 | 200 |
+3 | 300 | 300 |
+4 | 400 | 400 |
+5 | 500 | 500 |
+6 | 750 | 750 |
+7 | 1,000 | 1,000 |
+8 | 1,250 | 1,250 |
+9 | 2,500 | 2,500 |
+10 | 3,000 | 3,000 |
+
+Global Locals 2026 and 2027 destinations
+
+campaigns.car_rental.miles
+
+Handpicked travel deals in your inbox every three months.
+
+Earn status points for loyalty partner points transfers
+
+Get 1 status point for every 25 points transferred into Atmos Rewards from eligible loyalty partners.
+
+Save 20% when you redeem points for member-exclusive experiences.
+
+20% off Atmos Rewards Unlocked experiences
+
+Enjoy tailored offers and deals with our everyday and travel partners.
+
+atmos-partner-rewards.png
+
+Frequently asked questions
+
+BorealisJsonGtr - fixed|false
+
+2026-margin-bottom-colorwhite-40px
+
+Global Locals Frequently asked questions
+
+Community eligibility and selection Accordion
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true
+
+Who can join Global Locals?
+Any Atmos Rewards member. Joining also means accepting the Community terms and conditions and subscribing to marketing emails.
+
+Who can join Global Locals?
+
+How many Communities can I join?
+One at a time.
+
+How many Communities can I join?
+
+Can I change my Community?
+Yes, once per calendar year. If you haven't made a Community selection this year, you can switch anytime. If you have, you'll be able to change Communities in the new calendar year.
+For example: join a Community in 2026 and you can switch beginning January 1, 2027. Joined in 2025? You're free to change anytime in 2026.
+
+Can I change my Community?
+
+How do I change my Community?
+Sign in to your Atmos Rewards account and go to Membership benefits. Next to your current Community, select "Change" and follow the prompts.
+If you don't see the "Change" button, you've already made a selection this calendar year. You'll be able to switch in the new year.
+
+How do I change my Community?
+
+Community eligibility and selection
+
+Bonus Points Challenge Accordion
+
+How do I earn the bonus points and status points?
+Three things: your Atmos Rewards number on the reservation, the flight earning to Atmos Rewards rather than another airline's loyalty program, and Global Locals membership on your day of travel. You’ll earn the points after you’ve completed your trip.
+Partner flights and flights booked through a partner are eligible, so long as you meet the three criteria above.
+
+GL-How do I earn the bonus points and status points?
+
+Do I need to visit the destinations in order?
+No, you can visit in any order. Points are awarded based on how many destinations you've visited.
+
+Do I need to visit the destinations in order?
+
+Can I visit the same destination multiple times to earn points?
+Each unique destination counts once, the first time you visit. To earn the full 10,000 bonus points and status points, visit all 10 destinations.
+
+Can I visit the same destination multiple times to earn points?
+
+How long do I have to complete the challenge?
+Until the end of the calendar year (December 31, 2027) to visit all 10. A new destination list arrives January 1 of the next year.
+
+How long do I have to complete the challenge?
+
+What if I booked before joining?
+You must be a Global Locals member at time of travel to earn points. When you booked doesn't matter, travel date is what counts.
+
+GL-What if I booked before joining?
+
+If I switch Communities, what happens to my progress?
+You'll keep any points you've already earned, but your visited-destination count resets and you can't earn on the remaining destinations.
+
+If I switch Communities, what happens to my progress?
+
+Will I earn the bonus points and status points on Saver fares?
+Yes. While Saver fares do not normally earn points or status points, they are eligible to earn the bonus points and status points offered through the Bonus Points Challenge only.
+
+Will I earn the bonus points and status points on Saver fares?
+
+How can I track my progress?
+Sign in to your account and go to Membership benefits, then select your Community to view your destinations.
+
+How can I track my progress?
+
+Will I earn points on award travel?
+Yes, award travel to any Bonus Points Challenge destination counts.
+
+Will I earn points on award travel?
+
+What if my trip includes two of the curated destinations? Will both count in a single trip?
+Yes, if you travel to multiple destinations on our list, then your single trip will count for each eligible destination.
+
+What if my trip includes two of the curated destinations? Will both count in a single trip?
+
+Will I earn points If my travel includes a layover at a Bonus Points Challenge destination?
+Yes, you will — for example, if Tokyo, Japan (NRT) was a Bonus Points Challenge destination, and you traveled from Seattle, WA (SEA) to Sapporo, Japan (CTS) via NRT, you’d still earn points for visiting NRT.
+
+Will I earn points If my travel includes a layover at a Bonus Points Challenge destination?
+
+Bonus Points Challenge
+
+10% more status points Accordion
+
+What flights are eligible?
+Any flight — including partner flights — that starts or ends outside the U.S., with points credited to Atmos Rewards.
+
+What flights are eligible?
+
+Does the multiplier apply to redeemable points?
+No, it applies to status points only.
+
+Does the multiplier apply to redeemable points?
+
+What if I leave Global Locals before my trip?
+You need to be a member through completion of travel to earn the 10% multiplier.
+
+What if I leave Global Locals before my trip?
+
+Are award flights eligible?
+Yes, award flights that start or end outside the U.S. qualify.
+
+Are award flights eligible?
+
+What if I booked before I joined Global Locals?
+You're eligible as long as you're a Global Locals member on your day of travel.
+
+What if I booked before I joined Global Locals?
+
+10% more status points
+
+Status points with transfer partners Accordion
+
+Which partners are eligible?
+Bilt and Marriott Bonvoy.
+
+Which partners are eligible?
+
+Is there a limit to how many points I can earn?
+No, there is no limit on the amount of status points you can earn from this benefit.
+
+Status points: Is there a limit to how many points I can earn?
+
+What if I leave Global Locals?
+You'll no longer earn 1 status point per 25 miles/points transferred.
+
+What if I leave Global Locals?
+
+Status points with transfer partners
+
+20% Atmos Rewards Unlocked discount Accordion
+
+How do I get 20% off Unlocked experiences?
+Sign in with your Atmos account at unlocked.atmosrewards.com. Your 20% discount applies to eligible experiences automatically.
+
+How do I get 20% off Unlocked experiences?
+
+Does my 20% off Atmos Unlocked discount work on everything?
+It applies to Global Locals experiences only, not auctions, events and/or travel.
+
+GL-Does my 20% off Atmos Unlocked discount work on everything?
+
+Is there a limit to how often I can use it?
+No, use it as often as you like.
+
+Is there a limit to how often I can use it?
+
+20% Atmos Rewards Unlocked discount
+
+Where do I find my Community’s partner offers?
+Once you join a Community, you’ll find your partner offers in ‘Membership benefits’.
+Sign into your Atmos Rewards account
+Go ‘Account Overview’
+Below ‘Points activity’, click on ‘Membership benefits’
+Open your Community Benefits section and click on the partner offers link
+
+Where do I find my Community’s partner offers?
+
+Partner offers
+
+Terms and Conditions
+Member eligibility
+To be eligible for Global Locals, participants must be a member of Atmos Rewards. Members may join only one Atmos Community at a time. Community selection is optional and free to join.
+Members may make one Community selection per calendar year. Once a member joins a Community, they will remain in that Community until they choose to join a different Community in a future calendar year, or until they are no longer eligible for their current Community.
+By enrolling in Global Locals, you are opting in to receive Alaska Airlines and Hawaiian Airlines marketing communications. You may opt out of communications at any time, however opting out of email marketing communications may result in losing access to some benefits of Global Locals. The benefits associated with the Global Locals Community will be administered and fulfilled by Alaska Airlines.
+10% status point multiplier
+Global Locals members earn 10% more status points on international Alaska, Hawaiian and eligible partner airline flights credited to Atmos Rewards.
+Members must be enrolled in Global Locals at the time of travel and complete travel to receive the additional status points.
+The status point multiplier applies only to status points and does not apply to redeemable points.
+Award travel is eligible for the multiplier provided all other eligibility requirements are met
+Additional terms, limitations, and participating carrier requirements may apply.
+Status points from transfer partners
+Global Locals members earn 1 status point for every 25 Atmos Rewards points deposited into their Atmos Rewards account via transfers from eligible participating transfer partners. Status points are calculated based on the number of Atmos Rewards points received, not the number of partner program points transferred.
+Status points are awarded only on base Atmos Rewards points received through an eligible transfer partner conversion and do not apply to any bonus, promotional, or incentive points awarded in connection with the transfer.
+Eligible transfer partners will be identified by Atmos Rewards and may change at any time.
+Transferred miles or points are subject to the rules and transfer requirements of the originating program and may be subject to additional fees.
+Atmos Rewards reserves the right to modify participating partners, conversion rates, and eligibility criteria at any time.
+Flight Deals
+Global Locals members may be eligible to receive exclusive quarterly flight offers throughout the year.
+Eligibility, destinations, travel periods, booking windows, discount amounts, blackout dates, and other offer details will vary by promotion.
+Members must be enrolled in Global Locals and subscribed to marketing communications at the time the offer is distributed to receive notifications. E-mail notifications are not currently available for members outside of the United States.
+Flight offers are subject to availability and may be modified or discontinued at any time.
+Bonus Points Challenge
+Eligible Global Locals members can earn bonus points and status points by traveling to the Bonus Points Challenge destinations associated with their selected Community.
+Members must:
+Be enrolled in Global Locals at the time of travel;
+Include their Atmos Rewards number on their reservation; and
+Credit eligible travel to Atmos Rewards.
+A member may earn Bonus Points Challenge rewards once per eligible destination during the challenge period. Destinations may be visited in any order.
+Bonus points and status points are awarded according to the published earning schedule and may total up to 10,000 bonus points and 10,000 status points for completing all eligible destinations.
+Travel must be completed during the applicable Bonus Points Challenge period. Bonus Points Challenge destinations are valid only for the published challenge year, and bonus points and status points will not be awarded for travel completed outside of the applicable challenge period.
+Saver fares, award travel, Alaska Airlines flights, Hawaiian Airlines flights, and eligible partner airline flights credited to Atmos Rewards qualify.
+If a member changes Communities, previously earned bonus points and status points will remain in the member's account; however, progress toward unvisited destinations will not transfer between Communities.
+Atmos Rewards reserves the right to modify Bonus Points Challenge destination lists, earning schedules, challenge periods, or eligibility requirements at any time.
+20% off Atmos Unlocked Experiences
+Eligible Global Locals members receive 20% off qualifying Atmos Rewards Unlocked experiences associated with their selected Community.
+Members must:
+Be enrolled in Global Locals;
+Remain enrolled at the time of redemption; and
+Be logged into their Atmos Rewards account when completing the transaction.
+The discount applies only to qualifying Experiences and does not apply to Auctions, Events & Travel offerings, taxes, fees, or other excluded purchases.
+The benefit may be used multiple times unless otherwise stated in a specific offer.
+Atmos Rewards reserves the right to modify eligible experiences, discount amounts, or program participation at any time.
+Bonus Points Challenge Contest
+NO PURCHASE NECESSARY TO ENTER OR WIN.
+The Atmos Communities Bonus Points Challenge Contest ("Contest") is sponsored by Alaska Airlines, Inc. ("Alaska"). The Contest is conducted in connection with the Atmos Communities Bonus Points Challenge. Members may earn escalating bonus points and status points for visiting ten (10) curated destinations associated with their selected Community, and the first member in each Community to fly to all ten (10) destinations will receive a Contest prize.
+1. Eligibility
+The Contest is open to individuals who:
+Are enrolled in Atmos Rewards;
+Are enrolled in an eligible Atmos Community (Active Escapes, Club 49, Culinary Journeys, Families on the Go, Global Locals and Huaka‘i by Hawaiian);
+Have a valid Atmos Rewards account in good standing; and
+Are a U.S. resident and at least eighteen (18) years of age.
+Void where prohibited by law.
+2. Contest Period
+The Contest begins at 12:00 a.m. Pacific Time on October 1, 2026 and ends at 11:59 p.m. Pacific Time on December 31, 2027 ("Contest Period"). Eligible travel must be completed during the Contest Period.
+3. How to Participate
+No separate registration is required.
+To participate, an eligible member must enroll in an Atmos Community and complete the Bonus Points Challenge for their selected Atmos Community by earning credit for all ten (10) curated destinations associated with that Atmos Community during the Contest Period. Each Atmos Community has its own curated destination list.
+4. Determination of Winners
+Six (6) prizes will be awarded, consisting of one (1) winner from each eligible Atmos Community (Active Escapes, Club 49, Culinary Journeys, Families on the Go, Global Locals and Huaka‘i by Hawaiian).
+The winner for each Atmos Community will be the first eligible member, as determined by Alaska's records, to successfully earn credit for all ten (10) curated destinations associated with that Atmos Community during the Contest Period.
+For purposes of determining the first member to complete the Challenge, the completion date and time will be based on the completion of the member's final qualifying flight segment associated with the tenth (10th) eligible destination, as recorded by Alaska. Alaska's records and determinations are final and binding.
+In the event two or more members complete the requirements at substantially the same time, Alaska's official flight activity records will determine the order of completion.
+5. Prize
+Each verified winner will receive 100,000 Atmos Rewards bonus points. ARV: $1,000.
+Bonus points:
+Have no cash value;
+Are non-transferable;
+Will be deposited into the winner's Atmos Rewards account within a reasonable time following verification; and
+Are subject to the Atmos Rewards Terms and Conditions.
+Prize Limitation
+A member may receive a maximum of one (1) Contest prize.
+Members who receive a 100,000 bonus point Contest prize in one Atmos Community are not eligible to receive an additional Contest prize in any Atmos Community, even if they subsequently change to a different Atmos Community and become the first member to complete the Bonus Points Challenge in that Atmos Community.
+If a prior winner would otherwise qualify for a second Contest prize, the prize will instead be awarded to the next eligible member who first completed all Contest requirements for that Atmos Community.
+6. Eligible Travel
+For purposes of this Contest, destination completion will follow the same rules as the Bonus Points Challenge:
+Members may complete destinations in any order.
+Credit is awarded only once per curated destination.
+Revenue tickets, Saver fares, and award tickets are eligible.
+Travel on Alaska Airlines, Hawaiian Airlines, American Airlines, and eligible partner airlines may qualify.
+7. Community Changes and Progress Reset
+A member must be enrolled in an Atmos Community at the time the member completes each qualifying destination in order to be eligible for that Atmos Community's Contest prize.
+If a member changes Communities during the Contest Period, all progress toward the Bonus Points Challenge Contest in the member's previous Atmos Community will be forfeited and reset.
+Progress earned in one Atmos Community does not transfer, carry over, or apply toward completion of another Atmos Community's Bonus Points Challenge Contest.
+Following a change, the member must start over and complete all ten (10) curated destinations associated with the newly selected Atmos Community to become eligible for that Atmos Community's Contest prize.
+8. Winner Notification and Verification
+Potential winners may be notified using the contact information associated with their Atmos Rewards account.
+A potential winner may be required to verify eligibility before a prize is awarded.
+If a potential winner:
+Cannot be contacted;
+Fails to respond within the timeframe specified by Alaska;
+Fails to provide requested verification; or
+Is otherwise determined to be ineligible,
+Alaska reserves the right to award the prize to the next eligible member who completed all Contest requirements.
+9. General Conditions
+By entering the Contest, Entrants, or, if minors, their parents or legal guardians, agree to the use by Sponsor and its designees of their names, cities and states of residence and photographs/likenesses, including but not limited to the posting of Winner’s name on the Sponsor’s or Alaska’s website(s), in a Winners List or other online announcements for advertising and promotional purposes for this and similar promotions, worldwide, and in perpetuity, in any and all forms of media, now known or hereafter devised (including and without limitation, the Internet) without additional compensation, notification, or permission, except where prohibited by law. Entrants release and hold harmless Releasees, and their respective employees, officers, directors and shareholders from any claims, actions, injury, loss or damage of any kind resulting from participating in this Contest or from the acceptance or use of any prize awarded. U.S. law governs this Contest.
+Alaska reserves the right to:
+Audit member accounts and travel activity;
+Verify compliance with these Terms and Conditions;
+Disqualify any member who violates the Atmos Rewards program rules or these Terms and Conditions; and
+Modify, suspend, or terminate the Contest if fraud, technical failures, or circumstances beyond Alaska's reasonable control impair the integrity or proper operation of the Contest.
+All decisions made by Alaska regarding eligibility, qualifying travel, destination completion, winner determination, and prize awards are final and binding.
+10. Limitation of Liability
+By participating in the Contest, members agree to release and hold harmless Alaska Airlines, its affiliates, subsidiaries, advertising and promotional agencies, and their respective officers, directors, employees, and agents from any claims arising out of or relating to participation in the Contest or acceptance, receipt, or use of any prize. Members are responsible for any federal, state or other tax applicable to member’s receipt of the Contest prize.
+
+Global Locals Terms and Conditions
+
+Join Global Locals, the Atmos Rewards Community for international travelers. Earn bonus points, a 10% status point multiplier, and more on flights abroad.
+
+Global Locals  - Alaska Airlines
+
+Global Locals: Earn Status Faster  - Atmos™ Rewards
+
+--ds-basic-color-page-background-utility
+
+[STANDARD PAGE] Global Locals

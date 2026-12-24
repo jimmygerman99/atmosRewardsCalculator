@@ -1,6 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Navy background -->
-  <circle cx="16" cy="16" r="16" fill="#0f2347"/>
-  <!-- Airplane -->
-  <path d="M27 15.1l-8.3-1.7L14.6 6H12.8l2.2 7.4-7.2-.6L6.6 10H5l1.1 6L5 22h1.6l1.2-2.8 7.2-.6-2.2 7.4h1.8l4.1-7.4 8.3-1.7c1.7-.4 2-1 2-1.9s-.3-1.5-2-1.9z" fill="white"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="0.6" stop-color="#13305a"/>
+      <stop offset="1" stop-color="#0e8fa8"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7b267"/>
+      <stop offset="1" stop-color="#f97f51"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="16" cy="16" r="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+  <circle cx="16" cy="16" r="16" fill="url(#sky)"/>
+  <circle cx="21.5" cy="13" r="4" fill="url(#sun)"/>
+  <path d="M3 21l6.5-9 3.5 4.5 2.5-3 6 7.5z" fill="#eef5f7"/>
+  <path d="M9.5 12l1.6 2.2-1.6-.6-1.4 1z" fill="#8fd8e3"/>
+  <path d="M2 22.5c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5 3-1.5 4-1.5V32H2z" fill="#3ccfb4"/>
+  <path d="M2 25.5c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5 3-1.5 4-1.5V32H2z" fill="#0e8fa8"/>
+</g>
 </svg>

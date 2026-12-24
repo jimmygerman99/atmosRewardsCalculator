@@ -1,0 +1,122 @@
+# HAWEB
+# Source: https://www.alaskaair.com/atmosrewards/content/credit-cards/benefits/hawaiian/world-elite-business-mastercard
+# Captured: 2026-12-23
+
+HA World Elite Business Mastercard - Atmos hero
+
+borealis-atmos-hero-content
+
+segment-atmos-rewards-visa-business-cc-hub_v2
+
+Hawaiian Airlines® World Elite Business Mastercard®
+
+HA_World-Elite-Bus-hero.png
+
+Segment - Hawaiian Airlines World Elite Business Mastercard benefits hero
+
+Learn about our benefits - Accordion - json
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|left_grouped|true
+
+--ds-basic-color-page-background-default
+
+Companion discounts
+Receive a one-time 50% off companion discount valid for 13 months from account opening. Discount is valid for roundtrip travel between Hawaii and North America destinations on Hawaiian Airlines operated flights or roundtrip North America main cabin travel on Alaska Airlines operated flights.
+Terms and Conditions
+Companion discounts FAQ
+
+Status points
+Get closer to Atmos™ Rewards status with qualifying purchases on your Hawaiian Airlines® World Elite Business Mastercard®. Earn 1 status point for every $3 spent. There is no limit on the number of status points earned in a calendar year.
+*You may achieve Atmos Rewards status by spending with your Hawaiian Airlines® World Elite Mastercard® credit card account. To achieve status by spending, the Primary Cardmember may earn one Status Point (“Status Point”) for every three dollars of Net Purchases that post to the cardmember’s January through December billing statements. Points earned are in addition to the Atmos Rewards points earned for Net Purchases made using the Hawaiian Airlines® World Elite Mastercard® Card Account. Net Purchases exclude returned goods and services, cash advances, convenience checks, transferred balances, credits, fees, and interest charges. Net Purchases made by authorized users through additional cards on the Primary Cardmember’s Hawaiian Airlines® World Elite Mastercard® Card Account will earn Status Points and count toward the Primary Cardmember’s qualifying spend. Status Points are calculated at the beginning of each month for the prior month's posted Net Purchases. There is no limit on the number of Status Points that can be earned in a calendar year on the card. Allow 4 to 6 weeks for the Status Points to be posted to your Atmos™ Rewards account. Status Points will not appear on your credit card statement. Barclays is not responsible for merchant posting times and fulfillment of Status Points to your Atmos™ Rewards account. Points earned with the Hawaiian Airlines® World Elite Mastercard® Card Account qualify toward the Primary Cardmember’s Atmos Rewards status earning requirements once earned, for the remainder of the calendar year, plus the following full calendar year, subject to the terms and conditions of the Program. To learn more about how to earn status in Atmos Rewards visit https://www.atmosrewards.com.
+
+Huaka‘i by Hawaiian fare deals
+Cardmembers receive a 20% off discount code for a Neighbor Island booking every quarter plus monthly fare deals. Membership is free – you just have to be an Atmos™ Rewards member who lives in Hawaii.
+Join for free
+
+Huaka‘i by Hawaiian fare deals
+
+Anniversary points
+Celebrate your anniversary with bonus points every year. Earn 40,000 bonus points if you spend $100,000 or more in annual purchases or 20,000 bonus points if you spend $50,000 - $99,999 in annual purchases.1
+
+Earn
+Earn 3 points for every $1 spent on eligible Hawaiian Airlines and Alaska Airlines purchases. Earn 2 points for every $1 spent on eligible gas, dining, and office supply store purchases. Earn 1 point per $1 spent on all other purchases. There is no limit to the total Atmos™ Rewards points you can earn.1
+View your points balance
+
+Redeem
+Earned points can be redeemed for award travel to more than 1,100 destinations worldwide on Hawaiian Airlines, Alaska Airlines, or our oneworld® and other global
+9 partners. Or redeem for hotel stays, car rentals, or unique experiences and events. Atmos™ Rewards points never expire, so you can redeem them anytime.
+Book travel
+
+Points sharing
+Share your accumulated points with up to ten additional Atmos™ Rewards members and redeem points with no blackout dates on Hawaiian Airlines, Alaska Airlines, or our network of airline partners.
+To share your points or invite others to your network:
+1. Log in to your Atmos Rewards account.
+2. Navigate to the Rewards Hub by clicking "Rewards" within the dropdown of your profile.
+3. Click "Free points sharing" in the card benefit section.
+Note: non-cardholders or linked members can access the portal from their Atmos Rewards account page.
+Atmos Rewards login
+Points Sharing Terms and Conditions
+Points Sharing FAQ
+
+No foreign transaction fees
+No foreign transaction fees means you don’t pay additional transaction fees on international purchases.2
+
+No foreign transaction fees
+
+Atmos™ Rewards Dining
+Earn 1 point for every $2 spent at participating restaurants through Atmos™ Rewards Dining. Your card will be automatically enrolled in the dining rewards program operated by Rewards Network Establishment Services Inc.
+Atmos Rewards Dining
+
+Learn about our benefits
+
+frequently-asked-questionscc_v2
+
+Frequently Asked Questions
+
+Find answers about some of our most popular card benefits.
+
+HA Frequently Asked Questions-CC
+
+Disclaimer shared across HA pages
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|false
+
+The Hawaiian Airlines® World Elite Mastercard® is issued by Barclays Bank Delaware, pursuant to a license from Mastercard International Incorporated. Mastercard, World Elite Mastercard for Business, and the circles design are registered trademarks of Mastercard International Incorporated.
+¹Please log in to your account to view your Reward Rules for more information about the rewards associated with your account.
+²Please refer to your Cardmember Agreement as amended from time to time for pricing, rates, fees and other terms of your account.
+
+HA Word Elite Mastercard disclosure
+
+Grid - miniBanner - prefooter
+
+borealis-mini-banner-grid
+
+MiniBanner - customBackground|transparent_showInnerImage|true
+
+--ds-basic-color-surface-inverse
+
+20250725_4-ways-to-fly_v14
+
+First seated, first served, First Class.
+
+First_Class_-_3840x2160.png
+
+First Class - 3840x2160.png
+
+Segment - First seated, first served, First Class.
+
+20250820_campaign-atmos-rewards-unlocked_v10
+
+Turn your points into unforgettable experiences.
+
+Campaign - Atmos™ Rewards Unlocked
+
+Hawaiian Airlines® World Elite Business Mastercard® - Benefits
+
+[STANDARD] /content/credit-cards/benefits/hawaiian/world-elite-business-mastercard
+
+credit-cards/benefits/hawaiian/world-elite-business-mastercard

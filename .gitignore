@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal Atmos exports — never commit
+PointsActivity*.csv
+*.points-activity.csv

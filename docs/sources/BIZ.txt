@@ -1,0 +1,269 @@
+# BIZ
+# Source: https://www.alaskaair.com/atmosrewards/content/credit-cards/visa-small-business
+# Captured: 2026-12-23
+
+Busines Card - Atmos hero
+
+borealis-atmos-hero-content
+
+After spending $6,000 or more on purchases within the first 90 days after account opening.
+
+Asset-Card-Overlay-Business-AR-BP-Badge.jpg
+
+CC-AR-AFB Business - Atmos hero - Earn 80,000 bonus points  and a $99 Companion Fare*
+
+JSON GTR Attribute Collection
+
+BorealisJsonGtr - fixed|true
+
+--ds-basic-color-page-background-default
+
+Propel your path upward
+Make every business purchase work harder for you. Earn rewards faster, enjoy premium travel benefits and unlock more opportunities to travel, all with a $195 annual fee. †
+Apply now
+This online only offer may not be available elsewhere if you leave this page. You can take advantage of this offer when you apply now.
+
+CC-AR-AFB Propel your path upward
+
+AtmosHeroContent - Image Only - no caption
+
+Business card Full bleed Annual companion fare
+
+Annual $99 Companion Fare
+
+Relax with annual lounge passes
+Receive four Alaska Lounge passes every calendar year (one per quarter), valid for your entire travel day.
+
+Annual $99 Companion Fare - business
+
+Meet your new travel essential
+
+Meet your new travel companion
+Transform your business spending into elevated travel experiences with a card that earns while you work, so you can focus on what matters most.
+
+Meet your new travel essential - header
+
+Grid - Card - Meet your new travel essential - row 1
+
+Large Image Card - SRT created - text CTA -transparent
+
+segment-3-points-per-1-spent_v3
+
+On eligible Atmos for Business purchases. Must select Price Paid earn and have Platinum or Titanium status.
+
+Segment - 3 points per $1 spent on eligible Alaska Airlines Airlines and Hawaiian Airlines purchases
+
+Earn 2 points for every $1 spent on eligible dining purchases, and 1 point for every $1 spent on all other purchases.
+
+Segment - Earn for everyday life - business
+
+Apply now
+
+Grid - Card - Meet your new travel essential - row 2
+
+Earn 10,000 status points and a 50% Global Flight Discount Code after you spend $100,000 on purchases and earn these rewards again after you spend $200,000 on purchases each card anniversary year.
+
+Segment - Effortless 1:1 earning - business
+
+Segment - A faster path to status - business
+
+Status Points - 3840x2160.png
+
+Earn 1 status point for every $3 spent on purchases, with no cap on earning.
+
+Meet you new travel essential CTA
+
+CC-AR-AFB Meet your new travel essential  - cta
+
+More ways to elevate every journey
+
+BorealisJsonGtr - fixed|false
+
+Travel benefits and perks with the Atmos™ Rewards Visa® Business card
+
+More ways to elevate every journey  - header
+
+Grid - Card - More ways to elevate every journey
+
+Share your accumulated points with up to 10 other Atmos™ Rewards members at no extra cost.
+
+Share points with your team
+
+Segment - share points with team- business
+
+Pay no change fee for same-day confirmed flight changes and receive a $50 electronic voucher for cancellations or delays of two hours or more.
+
+Segment - 20% back onboard - business
+
+Pay a flat $195 annual fee for the company; no fee to add unlimited additional employee cards.
+
+Add employee cards at no extra cost
+
+Segment - 10% rewards bonus - business
+
+Maximize your points earn - Header
+
+CC-AR-AFB Maximize your points earn - header
+
+Maximize your points earn by using your Atmos™ Rewards Visa® Business card to book travel through Atmos™ for Business.
+
+Maximize your points earn - table
+
+Loyalty Tier | Price Paid* earn | Status Holder Bonus Points | Business card earn
+on Atmos™ for Business | TOTAL POINTS** |
+Atmos Silver
+oneworld Ruby | 5x | + 1.25x
+(25% bonus) | + 10x | 16.25x |
+Atmos Gold
+oneworld Sapphire | 5x | + 2.5x
+(50% bonus) | + 10x | 17.5x |
+Atmos Platinum
+oneworld Emerald | 5x | + 5x
+(100% bonus) | + 10x | 20x |
+Atmos Titanium
+oneworld Emerald | 5x | + 7.5x
+(150% bonus) | + 10x | 22.5x |
+*Price Paid must be selected as means of points earn to receive 5x points; click here to learn more and to make a selection.
+**Redeemable points only
+
+CC-AR-AFB Maximize your points earn - table
+
+Benefits that begin before you board
+
+Benefits that begin before you board
+For you and up to six guests on the same reservation when you pay with your card
+
+Benefits that begin before you board - header - business
+
+Grid - pictograph - Benefits that begin before you board
+
+Business - Preferred boarding icon
+
+Segment - Preferred boarding - business
+
+Save up to $90 per person round trip
+
+Business - Free checked bags icon
+
+Segment - Free checked bag - business
+
+A new chapter in business travel rewards - Header
+
+credit-card-margin-bottom-80px-adj-3
+
+A new chapter in business travel rewards
+With the Atmos™ Rewards Visa® Business card, you’ll maximize your rewards and earn points that take you further at every step of your journey — turning business trips into professional perks.
+
+A new chapter in business travel rewards - headline
+
+A new chapter in business travel rewards - card
+
+Your ascent starts here - fine print - cta
+
+CC-AR-AFB A new chapter in business travel rewards - fine print
+
+Apply now
+†For information about the rates, fees, other costs and benefits associated with the use of the credit card, click on Apply now and refer to the disclosures accompanying the online credit card application. This credit card program is issued and administered by Bank of America, N.A.
+
+Already have an Atmos™ Rewards Visa® Business card opened before November 18, 2026?
+Call +1 (800) 892-3219 to explore your new benefit options.
+
+Existing cardholder note - business
+
+More to explore
+
+More to explore - headline - business
+
+Grid Card Concise - Atmos Summit and Ascent
+
+20250820_campaign-atmos-rewards-ascent-visa_v15
+
+Atmos Rewards™ Ascent Visa Signature® card
+
+Image-Asset---Card_1-2---ascent.jpg
+
+Campaign - Atmos Rewards™ Ascent Visa
+
+Campaign - Atmos Rewards™ Summit
+
+Atmos Rewards™ Summit Visa Infinite® card
+
+Meet your new global travel companion
+
+campaign-atmos-rewards-summit_v6
+
+Atmos Rewards Visa business card FAQs - Header
+
+CC-AR-AFB Atmos Rewards Visa business card FAQs - header
+
+Atmos™ Rewards Visa® Business card FAQs
+Find answers to common questions about the Atmos™ Rewards Visa business credit card below.
+
+Accordion - Atmos Rewards Visa business card FAQs
+
+Accordion Attribute Collection for JSON GTR
+
+Accordion - chevron|right_grouped|true|expanded|true
+
+CC-AR-AFB FAQ - What is the Atmos™ Rewards Visa business card?
+
+What is the Atmos™ Rewards Visa business card?
+The Atmos™ Rewards Visa business card is a travel rewards credit card from Atmos Rewards, the loyalty program of Alaska Airlines and Hawaiian Airlines. It's designed for business owners who want to earn points on Atmos™ for Business purchases, travel with our 30+ airline partners, and all other purchases, while enjoying benefits like a free checked bag and four annual lounge passes.
+
+CC-AR-AFB FAQ - What benefits come with the Atmos™ Rewards Visa business card?
+
+What benefits come with the Atmos™ Rewards Visa business card?
+The Atmos™ Rewards Visa business card includes:
+Four (4) annual lounge passes
+A free first checked bag for you and up to six guests on the same reservation when you pay for your flight with your card
+Preferred boarding when you pay for your flight with your card
+Points pooling with up to 10 other Atmos Rewards members
+A 10,000 Status Points Award and a 50% Global Flight Discount code after you spend $100,000 on purchases, and again after you spend $200,000 on purchases, each card anniversary year
+Cardholders also earn 10 points for every $1 spent on flights booked through Atmos for Business, 3 points for every $1 spent on eligible Alaska Airlines and Hawaiian Airlines purchases, 2 points for every $1 spent on eligible dining purchases, and 1 point for every $1 spent on all other purchases.
+
+CC-AR-AFB FAQ - How does the Atmos™ Rewards Visa business card help me earn Atmos status?
+
+How does the Atmos™ Rewards Visa business card help me earn Atmos status?
+The Atmos™ Rewards Visa business card is a great way to earn status points. Cardholders earn one status point for every $3 spent on purchases, with no cap on earning.
+
+CC-AR-AFB FAQ - Does the Atmos™ Rewards Visa business card grant access to Alaska lounges?
+
+Does the Atmos™ Rewards Visa business card grant access to Alaska lounges?
+Yes. Cardholders receive four (4) Alaska Lounge passes every calendar year, one per quarter.
+
+CC-AR-AFB FAQ - Does the Atmos™ Rewards Visa business card offer free checked bags?
+
+Does the Atmos™ Rewards Visa business card offer free checked bags?
+Yes. When you purchase airfare with your business card, your first checked bag is free — for you and up to six guests traveling on the same reservation on Alaska Airlines or Hawaiian Airlines. This benefit can save up to $90 per person roundtrip, making it especially valuable for businesses whose owners or employees travel regularly.
+
+CC-AR-AFB FAQ - How do I apply for the Atmos™ Rewards Visa business card?
+
+How do I apply for the Atmos™ Rewards Visa business card?
+You can complete your Atmos Rewards business card application online by following the link above to the Bank of America application page. The application is quick and straightforward. You should receive a response shortly after submitting.
+
+CC-AR-AFB FAQ - Is the Atmos™ Rewards Visa business card worth it for small businesses?
+
+Is the Atmos™ Rewards Visa business card worth it for small businesses?
+Yes. By booking travel through the Atmos for Business portal using this business card, you can earn more than 20x points per dollar, making it a standout choice for business travelers looking to maximize benefits.
+
+CC-AR-AFB FAQ - Can I get an Atmos™ Rewards Visa business card if I'm self-employed or a sole proprietor?
+
+Can I get an Atmos™ Rewards Visa business card if I'm self-employed or a sole proprietor?
+Yes. Small business owners, including sole proprietors, may be eligible to apply for a business credit card. Eligibility and approval are determined by Bank of America based on the information provided in the application.
+
+CC-AR-AFB FAQ - Can I get employee cards with the Atmos™ Rewards Visa business card?
+
+Can I get employee cards with the Atmos™ Rewards Visa business card?
+Yes. There is no cost to adding employee cards, which can help businesses put more eligible company spending on one account while earning Atmos Rewards points from those purchases.
+
+Empower your business and elevate business travel with 10X points on eligible Atmos™ for Business flights, quarterly lounge passes, preferred boarding and free checked bag benefits.
+
+Atmos  Rewards Visa Business Card - Apply Today
+
+Empower your business and elevate travel with an Atmos™ Rewards Visa Business card. Enjoy perks like 3 miles for every $1 spent, Companion Fare and more.
+
+Atmos™ Rewards Visa Business Card - Apply Today
+
+--ds-basic-color-page-background-utility
+
+credit-cards/visa-small-business
