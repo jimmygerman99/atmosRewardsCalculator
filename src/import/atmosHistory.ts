@@ -260,18 +260,25 @@ export interface ImportPlan {
   eliteTier: EliteTier | null;
   /** Flights that may be added as future trips (previous year only). */
   flightsToPlan: ImportedFlight[];
+  /**
+   * Airports already flown to this year (current year only). Their Bonus Points Challenge
+   * rewards are already in the member's account, so they count as credited visits.
+   */
+  flownDestinations: string[];
 }
 
 export function importPlan(history: ImportedHistory, year: number, planYear = PLAN_YEAR): ImportPlan {
   const y = history.years.find((v) => v.year === year);
   const sp = y?.statusPoints ?? 0;
   if (year >= planYear) {
-    return { kind: 'current', ytdStatusPoints: sp, eliteTier: null, flightsToPlan: [] };
+    const flownDestinations = [...new Set(history.flights.filter((f) => f.year === year).map((f) => f.destination))];
+    return { kind: 'current', ytdStatusPoints: sp, eliteTier: null, flightsToPlan: [], flownDestinations };
   }
   return {
     kind: 'previous',
     ytdStatusPoints: null,
     eliteTier: year === planYear - 1 ? getCurrentTier(sp).tier : null,
     flightsToPlan: history.flights.filter((f) => f.year === year),
+    flownDestinations: [],
   };
 }

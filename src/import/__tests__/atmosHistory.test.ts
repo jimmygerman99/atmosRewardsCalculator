@@ -127,3 +127,28 @@ describe('Applying an import never double counts', () => {
     expect(importPlan(old, 2025, 2027).eliteTier).toBeNull();
   });
 });
+
+describe('Import → Bonus Points Challenge', () => {
+  const h = parseAtmosHistory(CSV);
+
+  it('a 2027 import returns the destinations already flown, so the challenge fills in automatically', () => {
+    expect(importPlan(h, 2027, 2027).flownDestinations.sort()).toEqual(['JFK', 'LAX']);
+    expect(importPlan(h, 2026, 2027).flownDestinations).toEqual([]); // previous year: flights become the plan instead
+  });
+
+  it('flown destinations move you up the ladder without re-adding their bonus; taps then earn the next rungs', () => {
+    // Culinary Journeys list includes JFK and LAX (both flown) — tapping ORD adds the 3rd destination = 300
+    const flown = importPlan(h, 2027, 2027).flownDestinations;
+    const r = calculateAll({
+      member: { earnChoice: 'distance', elite: 'none', community: 'culinary' },
+      segments: [],
+      cards: [],
+      nonAir: newNonAirSpend(),
+      challengeAlreadyVisited: flown.length,
+      challengePlanned: 1,
+      kidsAwardPointsRedeemed: 0,
+      balances: newBalances(),
+    });
+    expect(r.challenge).toMatchObject({ count: 3, points: 300, statusPoints: 300 });
+  });
+});

@@ -4,7 +4,8 @@ import { ImportError, importPlan, readHistoryFile, type ImportCategory, type Imp
 
 interface Props {
   selectedCardIds: string[];
-  onApplyStatusPoints: (statusPoints: number) => void;
+  /** Current-year import: status points so far + challenge destinations already flown. */
+  onApplyCurrentYear: (statusPoints: number, flownDestinations: string[]) => void;
   onApplyElite: (tier: EliteTier) => void;
   onAddFlights: (flights: ImportedFlight[]) => void;
   onSelectCards: (cardIds: string[]) => void;
@@ -32,7 +33,7 @@ function ShieldIcon() {
   );
 }
 
-export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, onApplyElite, onAddFlights, onSelectCards }: Props) {
+export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onApplyElite, onAddFlights, onSelectCards }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   // Held in memory only — never written to localStorage.
   const [history, setHistory] = useState<ImportedHistory | null>(null);
@@ -160,10 +161,14 @@ export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, on
               <>
                 <ApplyRow
                   done={done.sp}
-                  title={`Set “status points earned so far in ${PLAN_YEAR}” to ${plan.ytdStatusPoints.toLocaleString()}`}
-                  note="Then add only flights you haven’t taken yet — flown flights are already in this total."
+                  title={`Use my ${PLAN_YEAR} activity: ${plan.ytdStatusPoints.toLocaleString()} status points so far`}
+                  note={
+                    plan.flownDestinations.length > 0
+                      ? `Also marks the places you’ve flown (${plan.flownDestinations.join(', ')}) in your Community’s Bonus Points Challenge.`
+                      : 'Then add only flights you haven’t taken yet — flown flights are already in this total.'
+                  }
                   onApply={() => {
-                    onApplyStatusPoints(plan.ytdStatusPoints!);
+                    onApplyCurrentYear(plan.ytdStatusPoints!, plan.flownDestinations);
                     setDone((d) => ({ ...d, sp: true }));
                   }}
                 />

@@ -10,9 +10,10 @@ interface Props {
   onAddFlights: (flights: ImportedFlight[]) => void;
   onSelectCards: (cardIds: string[]) => void;
   onApplyElite: (tier: EliteTier) => void;
+  onFlownDestinations: (codes: string[]) => void;
 }
 
-export default function MyAccount({ balances, onChange, selectedCardIds, onAddFlights, onSelectCards, onApplyElite }: Props) {
+export default function MyAccount({ balances, onChange, selectedCardIds, onAddFlights, onSelectCards, onApplyElite, onFlownDestinations }: Props) {
   return (
     <div>
       <h3 className="font-display text-lg font-semibold text-heading">My Account <span className="pill ml-1 bg-field text-slate-soft ring-1 ring-line/10 align-middle">optional</span></h3>
@@ -33,7 +34,10 @@ export default function MyAccount({ balances, onChange, selectedCardIds, onAddFl
       </div>
       <ImportHistory
         selectedCardIds={selectedCardIds}
-        onApplyStatusPoints={(sp) => onChange({ ...balances, ytdStatusPoints: sp })}
+        onApplyCurrentYear={(sp, codes) => {
+          onChange({ ...balances, ytdStatusPoints: sp });
+          onFlownDestinations(codes);
+        }}
         onAddFlights={onAddFlights}
         onApplyElite={onApplyElite}
         onSelectCards={onSelectCards}

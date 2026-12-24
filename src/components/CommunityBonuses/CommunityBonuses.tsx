@@ -7,9 +7,8 @@ interface Props {
   /** Destinations the member marked as already visited (any Community's codes may be stored). */
   visitedManually: string[];
   onToggleVisited: (code: string) => void;
-  /** Tapped destinations are already credited (true) or planned visits that will earn (false). */
-  tappedCredited: boolean;
-  onTappedCredited: (v: boolean) => void;
+  /** Destinations already flown this year (from an imported 2027 activity file) — already credited. */
+  flownCodes: string[];
   kidsAwardPoints: number;
   onKidsAwardPoints: (n: number) => void;
   transferredPoints: number;
@@ -21,8 +20,7 @@ export default function CommunityBonuses({
   summary,
   visitedManually,
   onToggleVisited,
-  tappedCredited,
-  onTappedCredited,
+  flownCodes,
   kidsAwardPoints,
   onKidsAwardPoints,
   transferredPoints,
@@ -31,6 +29,7 @@ export default function CommunityBonuses({
   const info = COMMUNITY_MAP[community];
   const fromFlights = new Set(summary.challenge.destinations);
   const manual = new Set(visitedManually);
+  const flown = new Set(flownCodes);
   const count = summary.challenge.count;
   const nextReward = count < 10 ? CHALLENGE_SCHEDULE[count] : null;
   const flightBonus = summary.flights.reduce(
@@ -58,8 +57,8 @@ export default function CommunityBonuses({
           <div>
             <p className="font-display text-base font-semibold text-heading">Bonus Points Challenge: {info.challengeName}</p>
             <p className="text-xs text-slate-soft">
-              Tap each place you plan to visit (or already have) — its bonus is added to your estimate. Places your flights reach light up
-              on their own. Saver, award and partner flights all count, and layovers count too.
+              Tap each place you plan to visit — its bonus is added to your estimate. Flights you enter light up on their own, and places
+              you’ve already flown this year (from your imported activity) show as flown. Saver, award and partner flights all count, and layovers count too.
             </p>
           </div>
           <div className="shrink-0 text-right">
@@ -75,37 +74,40 @@ export default function CommunityBonuses({
         <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
           {info.destinations.map((code) => {
             const auto = fromFlights.has(code);
-            const marked = manual.has(code) && !auto;
+            const wasFlown = !auto && flown.has(code);
+            const marked = manual.has(code) && !auto && !wasFlown;
             return (
               <button
                 key={code}
                 type="button"
-                disabled={auto}
+                disabled={auto || wasFlown}
                 onClick={() => onToggleVisited(code)}
-                aria-pressed={auto || marked}
-                title={auto ? 'Reached by a flight you entered' : marked ? 'Tap to remove' : 'Tap to add this destination'}
+                aria-pressed={auto || wasFlown || marked}
+                title={
+                  auto
+                    ? 'Reached by a flight you entered'
+                    : wasFlown
+                      ? 'Already flown this year (from your imported activity) — its bonus is already in your account'
+                      : marked
+                        ? 'Tap to remove'
+                        : 'Tap to add this destination'
+                }
                 className={`rounded-xl border px-2 py-2 text-center text-xs font-semibold transition-colors ${
                   auto
                     ? 'border-aurora bg-aurora text-white cursor-default'
-                    : marked
+                    : wasFlown
+                      ? 'border-status/40 bg-status/15 text-status cursor-default'
+                      : marked
                       ? 'border-lagoon bg-lagoon/10 text-link cursor-pointer'
                       : 'border-line/10 bg-field text-slate-soft hover:border-lagoon/50 cursor-pointer'
                 }`}
               >
                 {code}
-                <span className="block text-[10px] font-medium opacity-80">{auto ? 'by flight' : marked ? (tappedCredited ? 'credited ✓' : 'added ✓') : 'tap to add'}</span>
+                <span className="block text-[10px] font-medium opacity-80">{auto ? 'by flight' : wasFlown ? 'flown ✓' : marked ? 'added ✓' : 'tap to add'}</span>
               </button>
             );
           })}
         </div>
-
-        <label className="mt-3 flex cursor-pointer items-start gap-2 text-xs text-slate-soft select-none">
-          <input type="checkbox" checked={tappedCredited} onChange={(e) => onTappedCredited(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 accent-lagoon" />
-          <span>
-            The places I tapped are trips I’ve <b>already taken and been credited for</b> — don’t add their bonus again (they still move me up
-            the ladder).
-          </span>
-        </label>
 
         <p className="mt-3 text-[11px] text-slate-soft num">
           Rewards by destination: {CHALLENGE_SCHEDULE.map((v) => v.toLocaleString()).join(' · ')} (points and status points each) ·

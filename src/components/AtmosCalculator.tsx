@@ -48,8 +48,8 @@ export default function AtmosCalculator() {
   const [nonAir, setNonAir] = useLocalStorage<NonAirSpend>('nonAir', newNonAirSpend());
   // Challenge destinations the member tapped as already visited (before the flights entered here).
   const [visitedCodes, setVisitedCodes] = useLocalStorage<string[]>('challengeVisitedCodes', []);
-  // false: tapped destinations are planned visits that will earn. true: they're already credited to the account.
-  const [tappedCredited, setTappedCredited] = useLocalStorage<boolean>('challengeTappedCredited', false);
+  // Challenge destinations already flown this year (from an imported 2027 Points Activity file).
+  const [flownCodes, setFlownCodes] = useLocalStorage<string[]>('challengeFlownCodes', []);
   const [kidsAwardPoints, setKidsAwardPoints] = useLocalStorage<number>('kidsAwardPoints', 0);
   const [showResetModal, setShowResetModal] = useState(false);
   // Look & feel preference — not cleared by "Reset all".
@@ -64,13 +64,18 @@ export default function AtmosCalculator() {
     [selectedCardIds, spendMap],
   );
 
-  // Count tapped destinations only if they're on this Community's list and not already reached by a flight.
-  const tappedCount = useMemo(() => {
-    if (community === 'none') return 0;
+  // Bonus Points Challenge ladder for the current Community:
+  //  • flown (imported)  → already credited: moves you up the ladder, not re-added
+  //  • planned flights    → counted automatically by the engine
+  //  • tapped             → planned visits that add their reward
+  const challenge = useMemo(() => {
+    if (community === 'none') return { credited: 0, planned: 0 };
     const list = new Set(COMMUNITY_MAP[community].destinations);
     const byFlight = new Set(challengeDestinationsVisited(community, legs));
-    return visitedCodes.filter((c) => list.has(c) && !byFlight.has(c)).length;
-  }, [community, legs, visitedCodes]);
+    const flown = new Set(flownCodes.filter((c) => list.has(c) && !byFlight.has(c)));
+    const planned = visitedCodes.filter((c) => list.has(c) && !byFlight.has(c) && !flown.has(c));
+    return { credited: flown.size, planned: planned.length };
+  }, [community, legs, flownCodes, visitedCodes]);
 
   const calcState = useMemo(
     () => ({
@@ -78,12 +83,12 @@ export default function AtmosCalculator() {
       segments: legs,
       cards: cardSpends,
       nonAir: { ...newNonAirSpend(), ...nonAir },
-      challengeAlreadyVisited: tappedCredited ? tappedCount : 0,
-      challengePlanned: tappedCredited ? 0 : tappedCount,
+      challengeAlreadyVisited: challenge.credited,
+      challengePlanned: challenge.planned,
       kidsAwardPointsRedeemed: kidsAwardPoints,
       balances,
     }),
-    [member, legs, cardSpends, nonAir, tappedCount, tappedCredited, kidsAwardPoints, balances],
+    [member, legs, cardSpends, nonAir, challenge, kidsAwardPoints, balances],
   );
   const summary = useMemo(() => calculateAll(calcState), [calcState]);
   const communityValues = useMemo(() => compareCommunities(calcState), [calcState]);
@@ -101,6 +106,7 @@ export default function AtmosCalculator() {
     setSpendMap({});
     setNonAir(newNonAirSpend());
     setVisitedCodes([]);
+    setFlownCodes([]);
     setKidsAwardPoints(0);
     setShowResetModal(false);
   }
@@ -144,6 +150,7 @@ export default function AtmosCalculator() {
                   selectedCardIds={selectedCardIds}
                   onAddFlights={handleImportFlights}
                   onApplyElite={setElite}
+                  onFlownDestinations={setFlownCodes}
                   onSelectCards={(ids) => handleCardChange([...new Set([...selectedCardIds, ...ids])])}
                 />
               </div>
@@ -184,8 +191,7 @@ export default function AtmosCalculator() {
                 community={community}
                 summary={summary}
                 visitedManually={visitedCodes}
-                tappedCredited={tappedCredited}
-                onTappedCredited={setTappedCredited}
+                flownCodes={flownCodes}
                 onToggleVisited={(code) =>
                   setVisitedCodes((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
                 }
