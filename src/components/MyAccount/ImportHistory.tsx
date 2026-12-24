@@ -79,11 +79,11 @@ export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, on
             load(e.dataTransfer.files[0]);
           }}
           className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
-            dragging ? 'border-lagoon bg-lagoon/5' : 'border-midnight/15 bg-field hover:border-lagoon/50'
+            dragging ? 'border-lagoon bg-lagoon/5' : 'border-line/15 bg-field hover:border-lagoon/50'
           }`}
         >
           <input ref={inputRef} type="file" accept=".csv,text/csv" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
-          <span className="font-display text-base font-semibold text-midnight">Import your Atmos points activity</span>
+          <span className="font-display text-base font-semibold text-heading">Import your Atmos points activity</span>
           <span className="text-xs text-slate-soft">
             Drop the CSV from alaskaair.com → <b>Points activity</b> → download, or <span className="font-semibold text-lagoon underline">choose a file</span>
           </span>
@@ -104,7 +104,7 @@ export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, on
         <div className="subcard mt-3">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p className="font-display text-base font-semibold text-midnight">Points activity imported</p>
+              <p className="font-display text-base font-semibold text-heading">Points activity imported</p>
               <p className="text-xs text-slate-soft num">
                 {history.rows} entries · {history.firstDate} to {history.lastDate}
               </p>
@@ -138,7 +138,7 @@ export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, on
               <p className="text-[11px] text-slate-soft">points earned</p>
             </div>
             <div className="rounded-xl bg-paper-2 px-2 py-3">
-              <p className="font-display text-xl font-semibold text-midnight">{y.pointsRedeemed.toLocaleString()}</p>
+              <p className="font-display text-xl font-semibold text-heading">{y.pointsRedeemed.toLocaleString()}</p>
               <p className="text-[11px] text-slate-soft">points redeemed</p>
             </div>
           </div>
@@ -155,7 +155,7 @@ export default function ImportHistory({ selectedCardIds, onApplyStatusPoints, on
             </div>
           )}
 
-          <div className="mt-4 flex flex-col gap-2 border-t border-midnight/8 pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-line/8 pt-4">
             {plan?.kind === 'current' && plan.ytdStatusPoints !== null && (
               <>
                 <ApplyRow
@@ -235,7 +235,7 @@ function ApplyRow({ title, note, done, onApply }: { title: string; note: string;
         onClick={onApply}
         disabled={done}
         className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-          done ? 'bg-aurora/15 text-status cursor-default' : 'bg-midnight text-white hover:bg-midnight-2'
+          done ? 'bg-aurora/15 text-status cursor-default' : 'bg-primary text-white hover:bg-primary-hover'
         }`}
       >
         {done ? 'Applied ✓' : 'Apply'}

@@ -15,11 +15,11 @@ export const PLAN_YEAR = 2027;
 
 /** ST-01 */
 export const TIERS: TierInfo[] = [
-  { tier: 'none', label: 'Member', threshold: 0, dotColor: 'bg-gray-300', textColor: 'text-gray-500', borderColor: 'border-gray-300' },
-  { tier: 'silver', label: 'Silver', threshold: 20_000, dotColor: 'bg-gray-400', textColor: 'text-gray-600', borderColor: 'border-gray-400' },
-  { tier: 'gold', label: 'Gold', threshold: 40_000, dotColor: 'bg-yellow-500', textColor: 'text-yellow-700', borderColor: 'border-yellow-400' },
-  { tier: 'platinum', label: 'Platinum', threshold: 80_000, dotColor: 'bg-sky-500', textColor: 'text-sky-700', borderColor: 'border-sky-400' },
-  { tier: 'titanium', label: 'Titanium', threshold: 135_000, dotColor: 'bg-purple-600', textColor: 'text-purple-700', borderColor: 'border-purple-500' },
+  { tier: 'none', label: 'Member', threshold: 0, dotColor: 'bg-gray-300', textColor: 'text-gray-500 dark:text-gray-300', borderColor: 'border-gray-300' },
+  { tier: 'silver', label: 'Silver', threshold: 20_000, dotColor: 'bg-gray-400', textColor: 'text-gray-600 dark:text-gray-200', borderColor: 'border-gray-400' },
+  { tier: 'gold', label: 'Gold', threshold: 40_000, dotColor: 'bg-yellow-500', textColor: 'text-yellow-700 dark:text-yellow-300', borderColor: 'border-yellow-400' },
+  { tier: 'platinum', label: 'Platinum', threshold: 80_000, dotColor: 'bg-sky-500', textColor: 'text-sky-700 dark:text-sky-300', borderColor: 'border-sky-400' },
+  { tier: 'titanium', label: 'Titanium', threshold: 135_000, dotColor: 'bg-purple-600', textColor: 'text-purple-700 dark:text-purple-300', borderColor: 'border-purple-500' },
 ];
 
 export interface MilestoneInfo {

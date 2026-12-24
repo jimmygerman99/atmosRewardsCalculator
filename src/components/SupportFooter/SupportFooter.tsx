@@ -56,7 +56,7 @@ export default function SupportFooter() {
             <CupIcon />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-xl font-semibold text-midnight">Enjoy the calculator?</h2>
+            <h2 className="font-display text-xl font-semibold text-heading">Enjoy the calculator?</h2>
             <p className="mt-1.5 max-w-prose text-[15px] leading-relaxed text-ink/80">
               I’m a recent college grad who built this in my spare time. If it helped you plan a trip, I’d really appreciate a
               coffee or a drink. Tell me what to order in the note!
@@ -74,7 +74,7 @@ export default function SupportFooter() {
                       onClick={() => setAmount(a.value)}
                       aria-pressed={selected}
                       className={`rounded-xl border px-3 py-2.5 text-center transition-colors cursor-pointer ${
-                        selected ? 'border-midnight bg-midnight text-white' : 'border-midnight/15 bg-field text-ink hover:border-lagoon/50'
+                        selected ? 'border-primary bg-primary text-white' : 'border-line/15 bg-field text-ink hover:border-lagoon/50'
                       }`}
                     >
                       <span className="block font-display text-lg font-semibold leading-tight">${a.value}</span>
@@ -99,7 +99,7 @@ export default function SupportFooter() {
                 href={paypalUrl(amount)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-midnight/15 bg-field px-4 py-3 text-sm font-semibold text-[#003087] transition-colors hover:bg-paper-2"
+                className="flex items-center justify-center gap-2 rounded-xl border border-line/15 bg-field px-4 py-3 text-sm font-semibold text-[#003087] dark:text-sky-200 transition-colors hover:bg-paper-2"
               >
                 <PayPalIcon />
                 Send ${amount} on PayPal

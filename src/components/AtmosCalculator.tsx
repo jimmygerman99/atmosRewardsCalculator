@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import {
   CARD_MAP,
@@ -32,7 +32,7 @@ import CardSpendingInputs from './CreditCardCalculator/CardSpendingInputs';
 import EarningsSummary from './CreditCardCalculator/EarningsSummary';
 import StatusProgressBar from './StatusProgressBar/StatusProgressBar';
 import SupportFooter from './SupportFooter/SupportFooter';
-import Hero from './Hero/Hero';
+import Hero, { type Theme } from './Hero/Hero';
 import HowItWorks from './HowItWorks/HowItWorks';
 import Outlook, { MobileOutlookBar } from './Outlook/Outlook';
 import { CardIcon, CommunityIcon, PartnersIcon, PlaneIcon } from './shared/Icons';
@@ -48,8 +48,15 @@ export default function AtmosCalculator() {
   const [nonAir, setNonAir] = useLocalStorage<NonAirSpend>('nonAir', newNonAirSpend());
   // Challenge destinations the member tapped as already visited (before the flights entered here).
   const [visitedCodes, setVisitedCodes] = useLocalStorage<string[]>('challengeVisitedCodes', []);
+  // false: tapped destinations are planned visits that will earn. true: they're already credited to the account.
+  const [tappedCredited, setTappedCredited] = useLocalStorage<boolean>('challengeTappedCredited', false);
   const [kidsAwardPoints, setKidsAwardPoints] = useLocalStorage<number>('kidsAwardPoints', 0);
   const [showResetModal, setShowResetModal] = useState(false);
+  // Look & feel preference — not cleared by "Reset all".
+  const [theme, setTheme] = useLocalStorage<Theme>('theme', 'alaska');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const member = useMemo(() => ({ earnChoice, elite, community }), [earnChoice, elite, community]);
   const cardSpends = useMemo(
@@ -58,7 +65,7 @@ export default function AtmosCalculator() {
   );
 
   // Count tapped destinations only if they're on this Community's list and not already reached by a flight.
-  const alreadyVisited = useMemo(() => {
+  const tappedCount = useMemo(() => {
     if (community === 'none') return 0;
     const list = new Set(COMMUNITY_MAP[community].destinations);
     const byFlight = new Set(challengeDestinationsVisited(community, legs));
@@ -71,11 +78,12 @@ export default function AtmosCalculator() {
       segments: legs,
       cards: cardSpends,
       nonAir: { ...newNonAirSpend(), ...nonAir },
-      challengeAlreadyVisited: alreadyVisited,
+      challengeAlreadyVisited: tappedCredited ? tappedCount : 0,
+      challengePlanned: tappedCredited ? 0 : tappedCount,
       kidsAwardPointsRedeemed: kidsAwardPoints,
       balances,
     }),
-    [member, legs, cardSpends, nonAir, alreadyVisited, kidsAwardPoints, balances],
+    [member, legs, cardSpends, nonAir, tappedCount, tappedCredited, kidsAwardPoints, balances],
   );
   const summary = useMemo(() => calculateAll(calcState), [calcState]);
   const communityValues = useMemo(() => compareCommunities(calcState), [calcState]);
@@ -112,7 +120,7 @@ export default function AtmosCalculator() {
 
   return (
     <div className="mx-auto max-w-6xl px-3 sm:px-6 py-4 sm:py-8 pb-28 lg:pb-10">
-      <Hero onReset={() => setShowResetModal(true)} />
+      <Hero onReset={() => setShowResetModal(true)} theme={theme} onTheme={setTheme} />
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <main className="flex min-w-0 flex-col gap-5">
@@ -120,9 +128,9 @@ export default function AtmosCalculator() {
           <section id="profile" className="card scroll-mt-4 overflow-hidden">
             <div className="px-5 sm:px-6 pt-6">
               <p className="eyebrow text-lagoon">Start here</p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-midnight">Your Atmos profile</h2>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-heading">Your Atmos profile</h2>
             </div>
-            <div className="divide-y divide-midnight/6">
+            <div className="divide-y divide-line/6">
               <div className="px-5 sm:px-6 py-5">
                 <EliteStatusSelector value={elite} onChange={setElite} />
               </div>
@@ -176,6 +184,8 @@ export default function AtmosCalculator() {
                 community={community}
                 summary={summary}
                 visitedManually={visitedCodes}
+                tappedCredited={tappedCredited}
+                onTappedCredited={setTappedCredited}
                 onToggleVisited={(code) =>
                   setVisitedCodes((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
                 }
@@ -235,7 +245,7 @@ export default function AtmosCalculator() {
           <section id="results" className="scroll-mt-4 flex flex-col gap-4">
             <div className="px-1">
               <p className="eyebrow text-lagoon">Results</p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-midnight">Your 2027 estimate</h2>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-heading">Your 2027 estimate</h2>
             </div>
             <EarningsSummary summary={summary} balances={balances} />
             {(hasAnyInput || summary.projection.projectedStatusPoints > 0) && (
@@ -257,12 +267,12 @@ export default function AtmosCalculator() {
       {showResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-midnight/60 p-4 backdrop-blur-sm" onClick={() => setShowResetModal(false)}>
           <div className="card w-full max-w-sm p-6" onClick={(e) => e.stopPropagation()}>
-            <h2 className="font-display text-xl font-semibold text-midnight mb-2">Reset everything?</h2>
+            <h2 className="font-display text-xl font-semibold text-heading mb-2">Reset everything?</h2>
             <p className="text-sm text-slate-soft mb-6">This clears your balances, flights, cards and partner purchases. This cannot be undone.</p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowResetModal(false)}
-                className="flex-1 rounded-xl border border-midnight/15 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-mist cursor-pointer"
+                className="flex-1 rounded-xl border border-line/15 px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-mist cursor-pointer"
               >
                 Cancel
               </button>

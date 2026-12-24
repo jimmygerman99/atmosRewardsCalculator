@@ -23,7 +23,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex items-center justify-between mb-1">
-        <h2 className="font-display text-lg font-semibold text-midnight">Status Progress</h2>
+        <h2 className="font-display text-lg font-semibold text-heading">Status Progress</h2>
         <span className="text-xs text-slate-soft">{statusPoints.toLocaleString()} SP projected</span>
       </div>
 
@@ -34,7 +34,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
         </span>
         {next ? (
           <span className="text-sm text-slate-soft">
-            <span className="font-bold text-midnight">{(next.threshold - statusPoints).toLocaleString()}</span>
+            <span className="font-bold text-heading">{(next.threshold - statusPoints).toLocaleString()}</span>
             {' '}more status pts to{' '}
             <span className={`font-semibold ${next.textColor}`}>{next.label}</span>
           </span>
@@ -78,7 +78,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
             return (
               <div
                 key={tier.tier}
-                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm transition-colors ${reached ? tier.dotColor : 'bg-mist ring-1 ring-midnight/10'}`}
+                className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm transition-colors ${reached ? tier.dotColor : 'bg-mist ring-1 ring-line/10'}`}
                 style={{ left: `${pos}%` }}
               />
             );
@@ -97,7 +97,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
                     ? 'bg-plumeria border-sunset'
                     : isNext
                     ? 'bg-field border-lagoon ring-2 ring-lagoon/30'
-                    : 'bg-field border-midnight/20'
+                    : 'bg-field border-line/20'
                 }`}
                 style={{ left: `${pos}%` }}
               />
@@ -128,7 +128,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
         {/* Legend */}
         <div className="flex items-center gap-4 mt-2 text-[10px] text-slate-soft">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-midnight-2 inline-block" /> Tier threshold
+            <span className="w-2.5 h-2.5 rounded-full bg-midnight-2 dark:bg-glacier inline-block" /> Tier threshold
           </span>
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rotate-45 bg-plumeria border border-sunset inline-block" /> Milestone reward
@@ -145,7 +145,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
                 Next Milestone — {nextMilestone.points.toLocaleString()} SP
               </p>
               <p className="text-xs text-slate-soft mt-0.5">
-                <span className="font-semibold text-midnight">{(nextMilestone.points - statusPoints).toLocaleString()}</span> more pts away · Choose {nextMilestone.choices} reward{nextMilestone.choices > 1 ? 's' : ''}
+                <span className="font-semibold text-heading">{(nextMilestone.points - statusPoints).toLocaleString()}</span> more pts away · Choose {nextMilestone.choices} reward{nextMilestone.choices > 1 ? 's' : ''}
               </p>
             </div>
             

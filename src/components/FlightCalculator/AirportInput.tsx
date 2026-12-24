@@ -130,7 +130,7 @@ export default function AirportInput({ label, value, onChange }: Props) {
         className="field"
       />
       {open && results.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-72 bg-field border border-midnight/10 rounded-xl shadow-xl shadow-midnight/15 overflow-hidden">
+        <ul className="absolute z-50 mt-1 w-72 bg-field border border-line/10 rounded-xl shadow-xl shadow-midnight/15 overflow-hidden">
           {results.map((airport, i) => (
             <li
               key={airport.iata}

@@ -7,6 +7,9 @@ interface Props {
   /** Destinations the member marked as already visited (any Community's codes may be stored). */
   visitedManually: string[];
   onToggleVisited: (code: string) => void;
+  /** Tapped destinations are already credited (true) or planned visits that will earn (false). */
+  tappedCredited: boolean;
+  onTappedCredited: (v: boolean) => void;
   kidsAwardPoints: number;
   onKidsAwardPoints: (n: number) => void;
   transferredPoints: number;
@@ -18,6 +21,8 @@ export default function CommunityBonuses({
   summary,
   visitedManually,
   onToggleVisited,
+  tappedCredited,
+  onTappedCredited,
   kidsAwardPoints,
   onKidsAwardPoints,
   transferredPoints,
@@ -51,14 +56,14 @@ export default function CommunityBonuses({
       <div className="subcard">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="font-display text-base font-semibold text-midnight">Bonus Points Challenge: {info.challengeName}</p>
+            <p className="font-display text-base font-semibold text-heading">Bonus Points Challenge: {info.challengeName}</p>
             <p className="text-xs text-slate-soft">
-              Tap places you’ve already been this year. Places your flights reach light up on their own. Saver, award and partner flights
-              all count, and layovers count too.
+              Tap each place you plan to visit (or already have) — its bonus is added to your estimate. Places your flights reach light up
+              on their own. Saver, award and partner flights all count, and layovers count too.
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-display text-xl font-semibold text-midnight num">{count}/10</p>
+            <p className="font-display text-xl font-semibold text-heading num">{count}/10</p>
             {nextReward !== null && <p className="text-[11px] text-slate-soft num">next: +{nextReward.toLocaleString()}</p>}
           </div>
         </div>
@@ -78,32 +83,40 @@ export default function CommunityBonuses({
                 disabled={auto}
                 onClick={() => onToggleVisited(code)}
                 aria-pressed={auto || marked}
-                title={auto ? 'Reached by a flight you entered' : marked ? 'Marked as already visited — tap to undo' : 'Tap if you’ve already been here this year'}
+                title={auto ? 'Reached by a flight you entered' : marked ? 'Tap to remove' : 'Tap to add this destination'}
                 className={`rounded-xl border px-2 py-2 text-center text-xs font-semibold transition-colors ${
                   auto
                     ? 'border-aurora bg-aurora text-white cursor-default'
                     : marked
-                      ? 'border-lagoon bg-lagoon/10 text-lagoon-dark cursor-pointer'
-                      : 'border-midnight/10 bg-field text-slate-soft hover:border-lagoon/50 cursor-pointer'
+                      ? 'border-lagoon bg-lagoon/10 text-link cursor-pointer'
+                      : 'border-line/10 bg-field text-slate-soft hover:border-lagoon/50 cursor-pointer'
                 }`}
               >
                 {code}
-                <span className="block text-[10px] font-medium opacity-80">{auto ? 'by flight' : marked ? 'visited ✓' : 'tap'}</span>
+                <span className="block text-[10px] font-medium opacity-80">{auto ? 'by flight' : marked ? (tappedCredited ? 'credited ✓' : 'added ✓') : 'tap to add'}</span>
               </button>
             );
           })}
         </div>
 
+        <label className="mt-3 flex cursor-pointer items-start gap-2 text-xs text-slate-soft select-none">
+          <input type="checkbox" checked={tappedCredited} onChange={(e) => onTappedCredited(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 accent-lagoon" />
+          <span>
+            The places I tapped are trips I’ve <b>already taken and been credited for</b> — don’t add their bonus again (they still move me up
+            the ladder).
+          </span>
+        </label>
+
         <p className="mt-3 text-[11px] text-slate-soft num">
           Rewards by destination: {CHALLENGE_SCHEDULE.map((v) => v.toLocaleString()).join(' · ')} (points and status points each) ·
-          new from your flights: <b className="text-points">{summary.challenge.points.toLocaleString()} pts</b> +{' '}
+          adding to your estimate: <b className="text-points">{summary.challenge.points.toLocaleString()} pts</b> +{' '}
           <b className="text-status">{summary.challenge.statusPoints.toLocaleString()} SP</b>
         </p>
       </div>
 
       {community === 'globalLocals' && (
         <div className="subcard">
-          <p className="font-display text-base font-semibold text-midnight">Status points on transfers</p>
+          <p className="font-display text-base font-semibold text-heading">Status points on transfers</p>
           <p className="mb-3 text-xs text-slate-soft">1 status point for every 25 points you transfer in from Bilt or Marriott Bonvoy. No cap. Promo transfer bonuses don’t count.</p>
           <div className="grid items-end gap-3 sm:grid-cols-2">
             <NumberInput label="Points transferred from Bilt or Marriott" integer step={1000} value={transferredPoints} onChange={onTransferredPoints} />
@@ -116,7 +129,7 @@ export default function CommunityBonuses({
 
       {community === 'families' && (
         <div className="subcard">
-          <p className="font-display text-base font-semibold text-midnight">20% points back on kids’ award flights</p>
+          <p className="font-display text-base font-semibold text-heading">20% points back on kids’ award flights</p>
           <p className="mb-3 text-xs text-slate-soft">For children 12 and under (up to 7 per reservation), returned within 24 hours after travel. Taxes and fees don’t count.</p>
           <div className="grid items-end gap-3 sm:grid-cols-2">
             <NumberInput label="Points redeemed for kids’ award seats" integer step={1000} value={kidsAwardPoints} onChange={onKidsAwardPoints} />

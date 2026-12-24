@@ -27,7 +27,7 @@ export default function FlightCalculator({ legs, results, earnChoice, onChange }
       </div>
       <button
         onClick={() => onChange([...legs, newLeg()])}
-        className="mt-3 flex items-center gap-2 rounded-full border border-dashed border-lagoon/50 bg-white/70 px-4 py-2 text-sm text-lagoon-dark hover:bg-field hover:border-lagoon font-semibold transition-colors cursor-pointer"
+        className="mt-3 flex items-center gap-2 rounded-full border border-dashed border-lagoon/50 bg-field/70 px-4 py-2 text-sm text-link hover:bg-field hover:border-lagoon font-semibold transition-colors cursor-pointer"
       >
         <span className="text-lg leading-none">+</span> Add flight
       </button>

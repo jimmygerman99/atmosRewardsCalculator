@@ -15,7 +15,7 @@ export default function EarningsSummary({ summary, balances }: Props) {
   if (!hasInputs && !hasBalances) {
     return (
       <div className="card px-6 py-10 text-center">
-        <p className="font-display text-xl font-semibold text-midnight">Your results will land here</p>
+        <p className="font-display text-xl font-semibold text-heading">Your results will land here</p>
         <p className="mt-1 text-sm text-slate-soft">Add a flight, card or partner purchase to see your 2027 estimate.</p>
       </div>
     );
@@ -76,7 +76,7 @@ export default function EarningsSummary({ summary, balances }: Props) {
               <th className="pb-2 text-right font-semibold">Status pts</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-midnight/6">
+          <tbody className="divide-y divide-line/6">
             {rows.map((r) => (
               <tr key={r.label}>
                 <td className="py-2 text-ink">{r.label}</td>
@@ -84,8 +84,8 @@ export default function EarningsSummary({ summary, balances }: Props) {
                 <td className="py-2 text-right font-semibold text-status">{r.e.statusPoints.toLocaleString()}</td>
               </tr>
             ))}
-            <tr className="border-t-2 border-midnight/10">
-              <td className="pt-3 font-semibold text-midnight">Earned in this estimate</td>
+            <tr className="border-t-2 border-line/10">
+              <td className="pt-3 font-semibold text-heading">Earned in this estimate</td>
               <td className="pt-3 text-right font-bold text-points">{earned.points.toLocaleString()}</td>
               <td className="pt-3 text-right font-bold text-status">{earned.statusPoints.toLocaleString()}</td>
             </tr>

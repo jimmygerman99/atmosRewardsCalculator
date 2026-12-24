@@ -29,14 +29,14 @@ export default function CardSpendingInputs({ card, spend, result, onChange }: Pr
     <div className="subcard sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-lg font-semibold text-midnight">{card.name}</h3>
+          <h3 className="font-display text-lg font-semibold text-heading">{card.name}</h3>
           <p className="text-xs text-slate-soft">
             {card.issuer}
             {card.annualFee !== null && ` · $${card.annualFee}/yr`} · {spLabel}
             {card.monthlyPointsCap !== null && ` · max ${card.monthlyPointsCap.toLocaleString()} pts/month`}
           </p>
           {card.provisional && (
-            <p className="text-xs text-amber-600 mt-1">Pre-launch estimate — Alaska hasn’t published final earning rates.</p>
+            <p className="text-xs text-amber-600 dark:text-amber-300 mt-1">Pre-launch estimate — Alaska hasn’t published final earning rates.</p>
           )}
         </div>
         <div className="text-right text-xs">
@@ -80,7 +80,7 @@ export default function CardSpendingInputs({ card, spend, result, onChange }: Pr
       </div>
 
       {(card.boaBonus || hasAnniversary || card.spendThresholdStatusPoints.length > 0) && (
-        <div className="mt-4 pt-4 border-t border-midnight/8 flex flex-col gap-3">
+        <div className="mt-4 pt-4 border-t border-line/8 flex flex-col gap-3">
           {card.boaBonus && (
             <Toggle
               checked={spend.boaPreferred}

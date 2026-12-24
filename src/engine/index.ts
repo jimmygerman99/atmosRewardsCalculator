@@ -22,6 +22,8 @@ export interface CalculatorState {
   nonAir: NonAirSpend;
   /** Challenge destinations already visited before the flights entered here. */
   challengeAlreadyVisited: number;
+  /** Challenge destinations the member plans to visit (not entered as flights) — these DO earn. */
+  challengePlanned?: number;
   /** COM-FOTG-01 — points redeemed this year for kids' award seats. */
   kidsAwardPointsRedeemed: number;
   balances: Balances;
@@ -60,8 +62,9 @@ export function calculateAll(state: CalculatorState): CalculatorSummary {
 
   // COM-BPC-01…03
   const destinations = challengeDestinationsVisited(member.community, state.segments);
+  const planned = Math.max(0, state.challengePlanned ?? 0);
   const count =
-    member.community === 'none' ? 0 : Math.min(10, destinations.length + Math.max(0, state.challengeAlreadyVisited));
+    member.community === 'none' ? 0 : Math.min(10, destinations.length + Math.max(0, state.challengeAlreadyVisited) + planned);
   const already = member.community === 'none' ? 0 : Math.min(10, Math.max(0, state.challengeAlreadyVisited));
   // Only the destinations added by these flights are new earnings.
   const total = challengeReward(count);
@@ -111,6 +114,7 @@ export function compareCommunities(state: CalculatorState): CommunityValue[] {
       ...state,
       member: { ...state.member, community: c.id },
       challengeAlreadyVisited: c.id === state.member.community ? state.challengeAlreadyVisited : 0,
+      challengePlanned: c.id === state.member.community ? state.challengePlanned : 0,
     }).earned;
     return { id: c.id, points: r.points - base.points, statusPoints: r.statusPoints - base.statusPoints };
   });

@@ -26,7 +26,7 @@ function Category({ icon, label, description, points, statusPoints, children }: 
         <div className="flex items-start gap-2">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mist text-lg">{icon}</span>
           <div>
-            <p className="font-display text-base font-semibold text-midnight">{label}</p>
+            <p className="font-display text-base font-semibold text-heading">{label}</p>
             <p className="text-xs text-slate-soft/80">{description}</p>
           </div>
         </div>

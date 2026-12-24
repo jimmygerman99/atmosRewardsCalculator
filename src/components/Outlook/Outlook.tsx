@@ -6,7 +6,7 @@ interface Props {
 }
 
 const SOURCES = [
-  { key: 'flights', label: 'Flights', color: 'bg-midnight-2' },
+  { key: 'flights', label: 'Flights', color: 'bg-midnight-2 dark:bg-glacier' },
   { key: 'community', label: 'Community', color: 'bg-aurora' },
   { key: 'partners', label: 'Partners', color: 'bg-plumeria' },
   { key: 'cards', label: 'Cards', color: 'bg-lagoon' },
@@ -14,10 +14,10 @@ const SOURCES = [
 
 const TIER_BADGE: Record<string, string> = {
   none: 'bg-mist text-slate-soft',
-  silver: 'bg-slate-200 text-slate-700',
-  gold: 'bg-amber-100 text-amber-800',
-  platinum: 'bg-sky-100 text-sky-800',
-  titanium: 'bg-violet-100 text-violet-800',
+  silver: 'bg-slate-200 text-slate-700 dark:bg-slate-500/25 dark:text-slate-200',
+  gold: 'bg-amber-100 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+  platinum: 'bg-sky-100 text-sky-800 dark:bg-sky-400/20 dark:text-sky-200',
+  titanium: 'bg-violet-100 text-violet-800 dark:bg-violet-400/20 dark:text-violet-200',
 };
 
 function sourceTotals(summary: CalculatorSummary) {
@@ -79,7 +79,7 @@ export default function Outlook({ summary, balances }: Props) {
               <b className="text-ink">{(next.threshold - p.projectedStatusPoints).toLocaleString()}</b> SP to {next.label}
             </span>
           ) : (
-            <span className="text-xs font-semibold text-violet-700">Top tier reached</span>
+            <span className="text-xs font-semibold text-violet-700 dark:text-violet-300">Top tier reached</span>
           )}
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-mist">
@@ -90,7 +90,7 @@ export default function Outlook({ summary, balances }: Props) {
           <span>{(next ?? TIERS[TIERS.length - 1]).threshold.toLocaleString()}</span>
         </div>
 
-        <div className="mt-4 border-t border-midnight/6 pt-4">
+        <div className="mt-4 border-t border-line/6 pt-4">
           <p className="eyebrow text-slate-soft mb-2">Where it comes from</p>
           <SourceBar summary={summary} metric="points" />
           <ul className="mt-3 space-y-1.5 text-xs">
@@ -116,7 +116,7 @@ export default function Outlook({ summary, balances }: Props) {
             </p>
           )}
         </div>
-        <a href="#results" className="mt-4 block rounded-xl bg-midnight py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-midnight-2">
+        <a href="#results" className="mt-4 block rounded-xl bg-primary py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-primary-hover">
           See full results
         </a>
       </div>

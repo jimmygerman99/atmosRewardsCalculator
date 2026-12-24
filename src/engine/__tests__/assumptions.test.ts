@@ -79,6 +79,23 @@ describe('K. Assumptions', () => {
     expect(r.challenge.count).toBe(1);
   });
 
+  it('A-CHALLENGE-PLANNED: tapped (planned) destinations earn their reward, after already-credited ones', () => {
+    const base = {
+      member: member({ community: 'globalLocals' as const }),
+      segments: [seg(4800, { origin: 'SEA', destination: 'LHR' })], // 1 by flight
+      cards: [],
+      nonAir: newNonAirSpend(),
+      kidsAwardPointsRedeemed: 0,
+      balances: newBalances(),
+    };
+    // 1 flight + 2 planned → 3 destinations → 100 + 200 + 300
+    expect(calculateAll({ ...base, challengeAlreadyVisited: 0, challengePlanned: 2 }).challenge).toMatchObject({ count: 3, points: 600, statusPoints: 600 });
+    // 2 already credited + 1 flight + 1 planned → positions 3 and 4 are new → 300 + 400
+    expect(calculateAll({ ...base, challengeAlreadyVisited: 2, challengePlanned: 1 }).challenge).toMatchObject({ count: 4, points: 700 });
+    // never more than 10
+    expect(calculateAll({ ...base, challengeAlreadyVisited: 0, challengePlanned: 20 }).challenge).toMatchObject({ count: 10, points: 10000 });
+  });
+
   it('A-CHALLENGE-PRIOR: already-visited destinations set the position; only new ones count as earnings', () => {
     const r = calculateAll({
       member: member({ community: 'culinary' }),

@@ -21,16 +21,16 @@ export default function CollapsibleSection({ id, step, icon, title, description,
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="group flex w-full items-center gap-4 px-5 sm:px-6 py-5 text-left cursor-pointer">
         <span
           className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-lg transition-colors ${
-            active ? 'bg-gradient-to-br from-lagoon to-midnight-2 text-white' : 'bg-mist text-midnight-2'
+            active ? 'bg-gradient-to-br from-lagoon to-midnight-2 text-white' : 'bg-mist text-heading'
           }`}
         >
           {icon}
-          <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-field text-[10px] font-bold text-midnight ring-1 ring-midnight/10">
+          <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-field text-[10px] font-bold text-heading ring-1 ring-line/10">
             {step}
           </span>
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-semibold text-midnight">{title}</span>
+          <span className="block font-display text-lg font-semibold text-heading">{title}</span>
           <span className="block text-xs text-slate-soft truncate">{description}</span>
         </span>
         <span className={`hidden sm:block text-right text-xs num ${active ? '' : 'opacity-0'}`}>
@@ -47,7 +47,7 @@ export default function CollapsibleSection({ id, step, icon, title, description,
           </svg>
         </span>
       </button>
-      {open && <div className="border-t border-midnight/6 px-5 sm:px-6 py-5 bg-gradient-to-b from-mist/40 to-transparent">{children}</div>}
+      {open && <div className="border-t border-line/6 px-5 sm:px-6 py-5 bg-gradient-to-b from-mist/40 to-transparent">{children}</div>}
     </section>
   );
 }

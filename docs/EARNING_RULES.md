@@ -239,7 +239,8 @@ Card SP are earned per **dollar of net purchases** (excludes fees incl. annual f
 | A-BOH-CAP | The Bankoh debit card's 1,000 pts/month cap is applied as 12,000 pts/year (annual spend is entered, not monthly). | Calculator takes annual spend. | ⚪ |
 | A-BOA-RENT | The BofA 10% bonus also applies to Bilt rent points earned with the card ("all points earned from card purchases"). | Rent paid with the card is a card purchase. | ⚪ |
 | A-BPC-BASIC | Partner Basic Economy flights credited to Atmos count for the challenge, like Saver fares (they earn 0 but are still credited). | Alaska explicitly includes Saver; Basic isn't mentioned either way. | ⚪ |
-| A-CHALLENGE-PRIOR | Challenge destinations already visited (user input) count toward position in the schedule, but only newly added destinations are counted as new earnings. | Schedule is cumulative by count. | ⚪ |
+| A-CHALLENGE-PRIOR | Challenge destinations marked as **already credited** count toward position in the schedule, but aren't added again as new earnings. | Schedule is cumulative by count; those bonuses are already in the member's balance. | ⚪ |
+| A-CHALLENGE-PLANNED | Challenge destinations the member taps as **planned** (not entered as flights) earn their schedule reward in the estimate, after any already-credited ones. | Lets members plan the challenge without entering every flight. | ⚪ |
 
 ### Informational rules (true, but nothing to compute)
 

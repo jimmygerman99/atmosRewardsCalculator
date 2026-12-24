@@ -28,11 +28,11 @@ export default function CardSelector({ selectedIds, onChange }: Props) {
                   key={card.id}
                   onClick={() => toggle(card.id)}
                   className={`px-3.5 py-1.5 rounded-full border text-sm font-medium transition-colors cursor-pointer ${
-                    selected ? 'bg-midnight border-midnight text-white' : 'bg-field border-midnight/15 text-ink hover:border-lagoon/60'
+                    selected ? 'bg-primary border-primary text-white' : 'bg-field border-line/15 text-ink hover:border-lagoon/60'
                   }`}
                 >
                   {card.name}
-                  {card.provisional && <span className={`ml-1.5 text-[10px] ${selected ? 'text-amber-300' : 'text-amber-600'}`}>estimate</span>}
+                  {card.provisional && <span className={`ml-1.5 text-[10px] ${selected ? 'text-amber-300' : 'text-amber-600 dark:text-amber-300'}`}>estimate</span>}
                 </button>
               );
             })}

@@ -38,20 +38,20 @@ export default function HowItWorks() {
     <section id="how" className="card scroll-mt-4 overflow-hidden">
       <div className="px-5 sm:px-6 pt-6">
         <p className="eyebrow text-lagoon">How 2027 earning works</p>
-        <h2 className="mt-1 font-display text-2xl font-semibold text-midnight">Three ways to earn. Pick one per year.</h2>
+        <h2 className="mt-1 font-display text-2xl font-semibold text-heading">Three ways to earn. Pick one per year.</h2>
       </div>
       <div className="grid gap-3 px-5 sm:px-6 py-5 sm:grid-cols-3">
         {METHODS.map((m) => (
           <div key={m.name} className="card-inset">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-field text-lagoon ring-1 ring-midnight/8">{m.icon}</span>
-            <p className="mt-3 font-display text-lg font-semibold text-midnight">{m.name}</p>
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-field text-lagoon ring-1 ring-line/8">{m.icon}</span>
+            <p className="mt-3 font-display text-lg font-semibold text-heading">{m.name}</p>
             <p className="text-sm font-semibold text-points">{m.rate}</p>
             <p className="text-xs text-slate-soft">{m.award}</p>
             <p className="mt-2 text-xs text-ink/80">{m.best}</p>
           </div>
         ))}
       </div>
-      <div className="border-t border-midnight/6 bg-sand/60 px-5 sm:px-6 py-5">
+      <div className="border-t border-line/6 bg-sand/60 px-5 sm:px-6 py-5">
         <ul className="grid gap-2 sm:grid-cols-2">
           {RULES.map((r) => (
             <li key={r} className="flex gap-2 text-xs text-ink/80 leading-relaxed">

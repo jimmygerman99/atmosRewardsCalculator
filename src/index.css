@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* `dark:` utilities apply in the Alaska (night) theme */
+@custom-variant dark (&:where([data-theme=alaska], [data-theme=alaska] *));
+
 /* ── Design tokens: "North to the Islands" ─────────────────────────────────
    Alaska midnight, glacier & aurora  →  Hawaiian lagoon, plumeria & sunset   */
 @theme {
@@ -24,6 +27,12 @@
   --color-mist: #e8eff1;
   --color-points: #13305a;
   --color-status: #0f9d84;
+  /* Role tokens (light defaults) — the dark Alaska theme redefines these */
+  --color-heading: #0b1f3a;
+  --color-primary: #0b1f3a;
+  --color-primary-hover: #13305a;
+  --color-line: #0b1f3a;
+  --color-link: #0a6f84;
 }
 
 /* Remove number input spin buttons */
@@ -43,6 +52,38 @@ html {
   scroll-padding-top: 1rem;
 }
 
+/* ── Themes ────────────────────────────────────────────────────────────────
+   Hawaiʻi = the @theme defaults above (warm sand, plumeria, sunset).
+   Alaska  = cool glacier paper, aurora glow, fireweed + midnight-sun accents.
+   Every utility reads these variables, so switching data-theme restyles the whole app. */
+:root {
+  --glow-1: rgb(143 216 227 / 0.28);
+  --glow-2: rgb(247 178 103 / 0.16);
+}
+:root[data-theme='alaska'] {
+  /* Dark "northern night" theme */
+  color-scheme: dark;
+  --color-sand: #08121f;      /* page */
+  --color-mist: #172a44;      /* tracks, chips */
+  --color-paper: #11213a;     /* cards */
+  --color-paper-2: #182c48;   /* insets */
+  --color-field: #0c1a2e;     /* inputs */
+  --color-ink: #e2eaf3;
+  --color-slate-soft: #96a9be;
+  --color-heading: #f3f7fb;
+  --color-primary: #1f8fa8;
+  --color-primary-hover: #2aa5bf;
+  --color-line: #c9d8e8;
+  --color-link: #7fd6e4;
+  --color-points: #9ccaff;
+  --color-status: #4fd8bd;
+  --color-sunset: #e8679a;   /* fireweed */
+  --color-plumeria: #f0bf5a; /* midnight sun */
+  --color-hibiscus: #f0666f;
+  --glow-1: rgb(60 207 180 / 0.16);  /* aurora */
+  --glow-2: rgb(143 216 227 / 0.10); /* glacier */
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -50,31 +91,32 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   background:
-    radial-gradient(60rem 30rem at 0% 0%, rgb(143 216 227 / 0.28), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 15%, rgb(247 178 103 / 0.16), transparent 60%),
+    radial-gradient(60rem 30rem at 0% 0%, var(--glow-1), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 15%, var(--glow-2), transparent 60%),
     linear-gradient(180deg, var(--color-mist) 0%, var(--color-sand) 50%, var(--color-sand) 100%);
   background-attachment: fixed;
+  transition: background-color 0.3s ease;
 }
 
 @layer components {
   .card {
-    @apply bg-paper rounded-2xl border border-midnight/10;
+    @apply bg-paper rounded-2xl border border-line/10;
     box-shadow:
       0 1px 2px rgb(11 31 58 / 0.04),
       0 12px 32px -18px rgb(11 31 58 / 0.35);
   }
   .subcard {
-    @apply rounded-2xl border border-midnight/10 bg-field p-4;
+    @apply rounded-2xl border border-line/10 bg-field p-4;
     box-shadow: 0 1px 2px rgb(11 31 58 / 0.04);
   }
   .card-inset {
-    @apply rounded-xl border border-midnight/8 bg-paper-2 p-4;
+    @apply rounded-xl border border-line/8 bg-paper-2 p-4;
   }
   .field-label {
     @apply block text-[11px] font-semibold uppercase tracking-wider text-slate-soft mb-1.5;
   }
   .field {
-    @apply w-full rounded-xl border border-midnight/15 bg-field px-3 py-2.5 text-sm text-ink
+    @apply w-full rounded-xl border border-line/15 bg-field px-3 py-2.5 text-sm text-ink
       placeholder:text-slate-soft/50 transition-shadow
       focus:outline-none focus:border-lagoon focus:ring-4 focus:ring-lagoon/15
       disabled:bg-mist disabled:text-slate-soft;

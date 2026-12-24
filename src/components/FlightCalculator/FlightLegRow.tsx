@@ -43,7 +43,7 @@ const RULE_NOTES: Record<string, { text: string; tone: 'warn' | 'info' | 'bonus'
   'COM-HK-01': { text: 'Huakaʻi: +50% points & status points between the Hawaiian Islands.', tone: 'bonus' },
   'COM-GL-01': { text: 'Global Locals: +10% status points on this international flight.', tone: 'bonus' },
 };
-const TONE = { warn: 'text-amber-600', info: 'text-lagoon', bonus: 'text-status' };
+const TONE = { warn: 'text-amber-600 dark:text-amber-300', info: 'text-lagoon', bonus: 'text-status' };
 
 function stockOptions(airlineGroup: string, carrier: string): { value: TicketStock; label: string }[] {
   if (airlineGroup === 'own') return [{ value: '027', label: 'Alaska / Hawaiian (027 ticket)' }];
@@ -94,7 +94,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
   }
 
   const fareButtons: { value: FareType; label: string; on: string }[] = [
-    { value: 'cash', label: 'Cash', on: 'bg-midnight text-white shadow-sm' },
+    { value: 'cash', label: 'Cash', on: 'bg-primary text-white shadow-sm' },
     { value: 'award', label: 'Award', on: 'bg-plumeria text-midnight shadow-sm' },
     { value: lowFare, label: own ? 'Saver' : 'Basic', on: 'bg-slate-soft text-white' },
   ];
@@ -106,7 +106,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
     <div className="subcard">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-display text-base font-semibold text-midnight">Flight {index + 1}</span>
+          <span className="font-display text-base font-semibold text-heading">Flight {index + 1}</span>
           {result.distance > 0 && (
             <span className="pill bg-mist text-slate-soft num">{result.distance.toLocaleString()} mi</span>
           )}
@@ -124,7 +124,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
           <button
             onClick={() => onChange({ ...leg, roundTrip: !leg.roundTrip })}
             className={`text-xs px-2.5 py-0.5 rounded-full border font-medium cursor-pointer transition-colors ${
-              leg.roundTrip ? 'bg-midnight text-white border-midnight' : 'text-slate-soft border-midnight/15 hover:bg-mist'
+              leg.roundTrip ? 'bg-primary text-white border-primary' : 'text-slate-soft border-line/15 hover:bg-mist'
             }`}
           >
             Round trip
@@ -224,7 +224,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
                     </option>
                   ))}
             </select>
-            <p className={`hint ${cabinAffectsEarning ? 'text-lagoon-dark' : ''}`}>{cabinHint}</p>
+            <p className={`hint ${cabinAffectsEarning ? 'text-link' : ''}`}>{cabinHint}</p>
           </div>
         )}
 

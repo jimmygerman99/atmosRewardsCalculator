@@ -25,7 +25,7 @@ export default function CommunitySelector({ value, onChange, values = [] }: Prop
   const best = ranked[0]?.id;
   return (
     <div>
-      <h3 className="font-display text-lg font-semibold text-midnight">Atmos Community</h3>
+      <h3 className="font-display text-lg font-semibold text-heading">Atmos Community</h3>
       <p className="text-xs text-slate-soft mb-3">
         Free to join. Pick one and you can switch once a year. Every Community has a 10-destination challenge worth up to 10,000 points and
         10,000 status points.{' '}
@@ -43,14 +43,14 @@ export default function CommunitySelector({ value, onChange, values = [] }: Prop
               onClick={() => onChange(selected ? 'none' : c.id)}
               aria-pressed={selected}
               className={`group flex items-start gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                selected ? 'border-lagoon bg-lagoon/5 ring-4 ring-lagoon/10' : 'border-midnight/10 bg-field hover:border-lagoon/40'
+                selected ? 'border-lagoon bg-lagoon/5 ring-4 ring-lagoon/10' : 'border-line/10 bg-field hover:border-lagoon/40'
               }`}
             >
               <span className={`mt-0.5 h-9 w-9 shrink-0 rounded-lg bg-gradient-to-br ${a.swatch} grid place-items-center text-white`}>
                 {a.icon}
               </span>
               <span className="min-w-0">
-                <span className="flex items-center gap-1.5 text-sm font-semibold text-midnight">
+                <span className="flex items-center gap-1.5 text-sm font-semibold text-heading">
                   {c.name}
                   {selected && <span className="pill bg-lagoon text-white">Joined</span>}
                 </span>

@@ -15,7 +15,7 @@ export default function EarningMethodSelector({ value, onChange }: Props) {
   return (
     <div className="mb-5 rounded-2xl border border-lagoon/20 bg-gradient-to-br from-glacier/20 via-paper to-plumeria/10 p-4">
       <div className="flex items-center gap-2 mb-2">
-        <span className="eyebrow text-lagoon-dark">How you earn on flights</span>
+        <span className="eyebrow text-link">How you earn on flights</span>
         <span className="pill bg-sunset text-white">New for 2027</span>
       </div>
       <p className="text-xs text-slate-soft mb-3">
@@ -29,8 +29,8 @@ export default function EarningMethodSelector({ value, onChange }: Props) {
             onClick={() => onChange(opt.id)}
             className={`text-left px-3.5 py-3 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
               value === opt.id
-                ? 'bg-midnight border-midnight text-white shadow-lg shadow-midnight/20'
-                : 'bg-field border-midnight/10 text-midnight hover:border-lagoon/50'
+                ? 'bg-primary border-primary text-white shadow-lg shadow-midnight/20'
+                : 'bg-field border-line/10 text-heading hover:border-lagoon/50'
             }`}
           >
             <p className="font-display text-base font-semibold mb-0.5">{opt.label}</p>

@@ -15,7 +15,7 @@ interface Props {
 export default function MyAccount({ balances, onChange, selectedCardIds, onAddFlights, onSelectCards, onApplyElite }: Props) {
   return (
     <div>
-      <h3 className="font-display text-lg font-semibold text-midnight">My Account <span className="pill ml-1 bg-field text-slate-soft ring-1 ring-midnight/10 align-middle">optional</span></h3>
+      <h3 className="font-display text-lg font-semibold text-heading">My Account <span className="pill ml-1 bg-field text-slate-soft ring-1 ring-line/10 align-middle">optional</span></h3>
       <p className="text-xs text-slate-soft mb-3">
         Copy these from your Atmos Rewards account so the totals show where you’ll end up. Saved only in this browser.
       </p>
