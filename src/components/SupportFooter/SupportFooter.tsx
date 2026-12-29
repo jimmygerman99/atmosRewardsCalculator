@@ -4,11 +4,7 @@ const VENMO_USER = 'Jimmy-German-1';
 const PAYPAL_USER = 'jimmygerman99';
 const NOTE = 'Atmos Rewards Calculator ☕';
 
-const AMOUNTS = [
-  { value: 5, label: 'Iced latte' },
-  { value: 7, label: 'Boba tea' },
-  { value: 10, label: 'Poke bowl' },
-];
+const AMOUNTS = [5, 10, 15];
 
 /** One plain link each — venmo.com opens the Venmo app on phones, so no app-then-web double open. */
 function venmoUrl(amount: number) {
@@ -65,20 +61,19 @@ export default function SupportFooter() {
             <fieldset className="mt-5">
               <legend className="field-label">Pick an amount</legend>
               <div className="grid grid-cols-3 gap-2 sm:max-w-md">
-                {AMOUNTS.map((a) => {
-                  const selected = amount === a.value;
+                {AMOUNTS.map((value) => {
+                  const selected = amount === value;
                   return (
                     <button
-                      key={a.value}
+                      key={value}
                       type="button"
-                      onClick={() => setAmount(a.value)}
+                      onClick={() => setAmount(value)}
                       aria-pressed={selected}
                       className={`rounded-xl border px-3 py-2.5 text-center transition-colors cursor-pointer ${
                         selected ? 'border-primary bg-primary text-white' : 'border-line/15 bg-field text-ink hover:border-lagoon/50'
                       }`}
                     >
-                      <span className="block font-display text-lg font-semibold leading-tight">${a.value}</span>
-                      <span className={`block text-xs ${selected ? 'text-white/70' : 'text-slate-soft'}`}>{a.label}</span>
+                      <span className="block font-display text-lg font-semibold leading-tight">${value}</span>
                     </button>
                   );
                 })}

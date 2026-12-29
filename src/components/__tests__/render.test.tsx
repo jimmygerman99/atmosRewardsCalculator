@@ -67,9 +67,15 @@ describe('UI smoke tests', () => {
           const stock = airline.group === 'own' ? '027' : airline.carrier === 'american' ? '001' : 'other';
           const leg = { ...newLeg(), airlineId: airline.id, carrier: airline.carrier, ticketStock: stock, fareType, origin: 'SEA', destination: 'NRT', baseFare: 900 } as const;
           const result = calcFlight(leg, { earnChoice, elite: 'gold', community: 'globalLocals' });
-          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" onChange={noop} onRemove={noop} />);
+          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open onToggle={noop} onChange={noop} onRemove={noop} />);
           expect(html).toContain(airline.name);
-          if (fareType === 'cash' || fareType === 'award') expect(html).toContain('Cabin');
+          // Cabin is only asked when it can change earnings: price paid on a cash ticket
+          if (earnChoice === 'price' && fareType === 'cash') expect(html).toContain('Cabin');
+          if (earnChoice !== 'price') expect(html).not.toContain('>Cabin<');
+          // Collapsed view shows the route on one line
+          const compact = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open={false} onToggle={noop} onChange={noop} onRemove={noop} />);
+          expect(compact).toContain('SEA → NRT');
+          expect(compact).not.toContain('Booked through');
         }
       });
     }

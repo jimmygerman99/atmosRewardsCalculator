@@ -24,6 +24,9 @@ interface Props {
   memberElite: EliteTier;
   onChange: (leg: FlightLeg) => void;
   onRemove: () => void;
+  /** Expanded for editing, or collapsed to a one-line summary. */
+  open: boolean;
+  onToggle: () => void;
 }
 
 const GROUP_LABELS = { own: 'Alaska & Hawaiian', oneworld: 'oneworld', global: 'Global partners', regional: 'Regional partners' } as const;
@@ -65,7 +68,7 @@ function stockOptions(airlineGroup: string, carrier: string): { value: TicketSto
   return opts;
 }
 
-export default function FlightLegRow({ leg, result, index, earnChoice, memberElite, onChange, onRemove }: Props) {
+export default function FlightLegRow({ leg, result, index, earnChoice, memberElite, onChange, onRemove, open, onToggle }: Props) {
   const airline = AIRLINE_MAP[leg.airlineId] ?? AIRLINES[0];
   const own = airline.group === 'own';
   const award = leg.fareType === 'award';
@@ -75,17 +78,13 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
   const priceMode = earnChoice === 'price' && !leg.undisclosedPackageFare;
 
   const showPriceInputs = priceMode && !award && !otherStock && leg.fareType === 'cash';
-  const showCabin = leg.fareType === 'cash' || leg.fareType === 'award';
-  const cabinAffectsEarning = earnChoice === 'price' && otherStock && leg.fareType === 'cash';
+  // Cabin only changes earnings under price paid on a cash ticket (distance and segment pay the
+  // same in every cabin; award status points don't depend on cabin) — so only ask then.
+  const showCabin = earnChoice === 'price' && leg.fareType === 'cash' && !leg.undisclosedPackageFare;
+  const cabinAffectsEarning = showCabin && otherStock;
   const cabinHint = cabinAffectsEarning
     ? 'Booked outside Alaska, price paid earns this % of distance instead of 5 pts per $1.'
-    : leg.fareType === 'award'
-      ? 'Award cabin doesn’t change status points — they come from distance, points redeemed or segments.'
-      : earnChoice === 'price'
-        ? 'Cabin counts through the fare you paid — enter it above. Paid Premium/First upgrades earn 5 pts per $1 too.'
-        : earnChoice === 'distance'
-          ? 'In 2027, distance earns 1 pt per mile in every cabin — no class-of-service bonus.'
-          : 'Segment earning pays 500 per flight in every cabin.';
+    : 'Cabin counts through the fare you paid — enter it above. Paid Premium/First upgrades earn 5 pts per $1 too.';
   const showRedeemed = earnChoice === 'price' && award && leg.ticketStock === '027';
 
   function changeAirline(id: string) {
@@ -116,6 +115,48 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
   const tripOptions = TRIP_STATUSES.filter((o) => TIER_ORDER.indexOf(o.tier) > TIER_ORDER.indexOf(memberElite));
   const hasEarnings = result.points > 0 || result.statusPoints > 0;
 
+  const fareLabel = fareButtons.find((b) => b.value === leg.fareType)?.label ?? 'Cash';
+  const route = leg.origin || leg.destination ? `${leg.origin || '—'} → ${leg.destination || '—'}` : 'Choose airports';
+
+  if (!open) {
+    return (
+      <div className="subcard !py-2.5">
+        <div className="flex items-center gap-3">
+          <button onClick={onToggle} aria-expanded={false} className="flex min-w-0 flex-1 items-center gap-3 text-left cursor-pointer">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mist text-xs font-bold text-slate-soft">{index + 1}</span>
+            <span className="min-w-0">
+              <span className="block truncate font-display text-base font-semibold text-heading">
+                {route}
+                {leg.roundTrip && <span className="ml-1.5 text-slate-soft" title="Round trip">⇄</span>}
+              </span>
+              <span className="block truncate text-xs text-slate-soft">
+                {airline.name} · {fareLabel}
+                {leg.roundTrip ? ' · Round trip' : ''}
+                {result.distance > 0 ? ` · ${result.distance.toLocaleString()} mi` : ''}
+              </span>
+            </span>
+          </button>
+          <span className="shrink-0 text-right text-xs num">
+            <span className="block">
+              <b className="text-points">{result.points.toLocaleString()}</b> <span className="text-slate-soft">pts</span>
+            </span>
+            <span className="block">
+              <b className="text-status">{result.statusPoints.toLocaleString()}</b> <span className="text-slate-soft">SP</span>
+            </span>
+          </span>
+          <button onClick={onToggle} aria-expanded={false} aria-label={`Edit flight ${index + 1}`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mist text-slate-soft hover:text-ink cursor-pointer">
+            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+              <path d="M5.2 7.7a.75.75 0 0 1 1.06.04L10 11.6l3.74-3.86a.75.75 0 1 1 1.08 1.04l-4.28 4.42a.75.75 0 0 1-1.08 0L5.16 8.78a.75.75 0 0 1 .04-1.06Z" />
+            </svg>
+          </button>
+          <button onClick={onRemove} aria-label={`Remove flight ${index + 1}`} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-hibiscus/80 hover:bg-hibiscus/10 hover:text-hibiscus cursor-pointer">
+            ×
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="subcard">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -144,9 +185,25 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
             Round trip
           </button>
         </div>
-        <button onClick={onRemove} className="text-xs text-red-400 hover:text-red-600 transition-colors cursor-pointer">
-          Remove
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={onToggle}
+            aria-expanded={true}
+            aria-label={`Collapse flight ${index + 1}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-mist text-slate-soft hover:text-ink cursor-pointer"
+          >
+            <svg viewBox="0 0 20 20" className="h-4 w-4 rotate-180" fill="currentColor" aria-hidden="true">
+              <path d="M5.2 7.7a.75.75 0 0 1 1.06.04L10 11.6l3.74-3.86a.75.75 0 1 1 1.08 1.04l-4.28 4.42a.75.75 0 0 1-1.08 0L5.16 8.78a.75.75 0 0 1 .04-1.06Z" />
+            </svg>
+          </button>
+          <button
+            onClick={onRemove}
+            aria-label={`Remove flight ${index + 1}`}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-hibiscus/80 hover:bg-hibiscus/10 hover:text-hibiscus cursor-pointer"
+          >
+            ×
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
