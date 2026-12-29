@@ -78,7 +78,7 @@ export default function SupportFooter() {
                       }`}
                     >
                       <span className="block font-display text-lg font-semibold leading-tight">${a.value}</span>
-                      <span className={`block text-[11px] ${selected ? 'text-white/70' : 'text-slate-soft'}`}>{a.label}</span>
+                      <span className={`block text-xs ${selected ? 'text-white/70' : 'text-slate-soft'}`}>{a.label}</span>
                     </button>
                   );
                 })}
@@ -109,7 +109,7 @@ export default function SupportFooter() {
         </div>
       </div>
 
-      <p className="mx-auto max-w-lg text-center text-[11px] leading-relaxed text-slate-soft">
+      <p className="mx-auto max-w-lg text-center text-xs leading-relaxed text-slate-soft">
         Results are estimates only — always verify earnings with{' '}
         <a href="https://www.alaskaair.com/atmosrewards" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
           alaskaair.com

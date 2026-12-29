@@ -61,11 +61,11 @@ export default function Outlook({ summary, balances }: Props) {
         <p className="eyebrow text-glacier">Your 2027 outlook</p>
         <div className="relative mt-3 grid grid-cols-2 gap-3">
           <div>
-            <p className="text-[11px] text-white/60">{hasBalances ? 'Points balance' : 'Points earned'}</p>
+            <p className="text-xs text-white/60">{hasBalances ? 'Points balance' : 'Points earned'}</p>
             <p className="font-display text-3xl font-semibold num leading-tight">{p.projectedPoints.toLocaleString()}</p>
           </div>
           <div>
-            <p className="text-[11px] text-white/60">Status points</p>
+            <p className="text-xs text-white/60">Status points</p>
             <p className="font-display text-3xl font-semibold num leading-tight text-aurora">{p.projectedStatusPoints.toLocaleString()}</p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function Outlook({ summary, balances }: Props) {
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-mist">
           <div className="h-full rounded-full bg-gradient-to-r from-lagoon to-aurora transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
-        <div className="mt-1 flex justify-between text-[10px] text-slate-soft num">
+        <div className="mt-1 flex justify-between text-[11px] text-slate-soft num">
           <span>{prevThreshold.toLocaleString()}</span>
           <span>{(next ?? TIERS[TIERS.length - 1]).threshold.toLocaleString()}</span>
         </div>
@@ -110,7 +110,7 @@ export default function Outlook({ summary, balances }: Props) {
             ))}
           </ul>
           {hasBalances && (
-            <p className="mt-3 rounded-lg bg-mist px-3 py-2 text-[11px] text-slate-soft num">
+            <p className="mt-3 rounded-lg bg-mist px-3 py-2 text-xs text-slate-soft num">
               Includes your {balances.currentPoints.toLocaleString()} current points and{' '}
               {(balances.ytdStatusPoints + balances.rolloverStatusPoints).toLocaleString()} status points so far.
             </p>
@@ -133,11 +133,11 @@ export function MobileOutlookBar({ summary }: { summary: CalculatorSummary }) {
       className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-between gap-3 rounded-2xl bg-midnight/95 px-4 py-3 text-white shadow-2xl shadow-midnight/40 backdrop-blur lg:hidden"
     >
       <span className="num">
-        <span className="block text-[10px] uppercase tracking-wider text-white/60">Points</span>
+        <span className="block text-[11px] uppercase tracking-wider text-white/60">Points</span>
         <span className="font-display text-lg font-semibold">{p.projectedPoints.toLocaleString()}</span>
       </span>
       <span className="num">
-        <span className="block text-[10px] uppercase tracking-wider text-white/60">Status pts</span>
+        <span className="block text-[11px] uppercase tracking-wider text-white/60">Status pts</span>
         <span className="font-display text-lg font-semibold text-aurora">{p.projectedStatusPoints.toLocaleString()}</span>
       </span>
       <span className="pill bg-white/15 text-white">{p.tier.tier === 'none' ? 'Member' : p.tier.label}</span>

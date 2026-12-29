@@ -46,7 +46,7 @@ export default function EliteStatusSelector({ value, onChange }: Props) {
             }`}
           >
             {label}
-            <span className="block text-[11px] font-medium opacity-75">{bonus || 'base'}</span>
+            <span className="block text-xs font-medium opacity-75">{bonus || 'base'}</span>
           </button>
         ))}
       </div>

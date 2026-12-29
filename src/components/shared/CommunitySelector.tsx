@@ -6,6 +6,8 @@ interface Props {
   onChange: (c: CommunityId) => void;
   /** What each Community adds to the current plan. */
   values?: CommunityValue[];
+  /** Hide the heading when the surrounding step already titles the section. */
+  hideHeading?: boolean;
 }
 
 /** Accent per Community — swatch gradient + icon. */
@@ -18,14 +20,14 @@ const ACCENT: Record<Exclude<CommunityId, 'none'>, { swatch: string; icon: React
   active: { swatch: 'from-aurora to-lagoon', icon: <TreeIcon /> },
 };
 
-export default function CommunitySelector({ value, onChange, values = [] }: Props) {
+export default function CommunitySelector({ value, onChange, values = [], hideHeading = false }: Props) {
   const byId = Object.fromEntries(values.map((v) => [v.id, v]));
   // Best = most status points, then most points. Only shown once the plan has something in it.
   const ranked = [...values].filter((v) => v.points + v.statusPoints > 0).sort((a, b) => b.statusPoints - a.statusPoints || b.points - a.points);
   const best = ranked[0]?.id;
   return (
     <div>
-      <h3 className="font-display text-lg font-semibold text-heading">Atmos Community</h3>
+      {!hideHeading && <h3 className="font-display text-lg font-semibold text-heading">Atmos Community</h3>}
       <p className="text-xs text-slate-soft mb-3">
         Free to join. Pick one and you can switch once a year. Every Community has a 10-destination challenge worth up to 10,000 points and
         10,000 status points.{' '}
@@ -55,7 +57,7 @@ export default function CommunitySelector({ value, onChange, values = [] }: Prop
                   {selected && <span className="pill bg-lagoon text-white">Joined</span>}
                 </span>
                 {c.residency && (
-                  <span className="block text-[11px] font-medium text-sunset">{c.residency === 'AK' ? 'Alaska residents only' : 'Hawaiʻi residents only'}</span>
+                  <span className="block text-xs font-medium text-sunset">{c.residency === 'AK' ? 'Alaska residents only' : 'Hawaiʻi residents only'}</span>
                 )}
                 <span className="block text-xs leading-snug text-slate-soft">{c.earningPerk}</span>
                 {byId[c.id] && byId[c.id].points + byId[c.id].statusPoints > 0 && (

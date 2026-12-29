@@ -15,7 +15,7 @@ function Toggle({ checked, onChange, title, badge, note }: { checked: boolean; o
       <div>
         <span className="text-sm text-ink font-medium">{title}</span>
         {badge && <span className="ml-2 text-xs text-status font-semibold">{badge}</span>}
-        {note && <p className="text-xs text-slate-soft/80">{note}</p>}
+        {note && <p className="text-xs text-slate-soft">{note}</p>}
       </div>
     </label>
   );
@@ -41,15 +41,15 @@ export default function CardSpendingInputs({ card, spend, result, onChange }: Pr
         </div>
         <div className="text-right text-xs">
           <p>
-            <span className="font-semibold text-points">{result.points.toLocaleString()}</span> <span className="text-slate-soft/80">pts</span>
+            <span className="font-semibold text-points">{result.points.toLocaleString()}</span> <span className="text-slate-soft">pts</span>
           </p>
           <p>
-            <span className="font-semibold text-status">{result.statusPoints.toLocaleString()}</span> <span className="text-slate-soft/80">SP</span>
+            <span className="font-semibold text-status">{result.statusPoints.toLocaleString()}</span> <span className="text-slate-soft">SP</span>
           </p>
         </div>
       </div>
 
-      <p className="text-xs text-slate-soft/80 mb-3">Enter annual spend. Status points count every dollar the same — bonus categories don’t add extra status points.</p>
+      <p className="text-xs text-slate-soft mb-3">Enter annual spend. Status points count every dollar the same — bonus categories don’t add extra status points.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {card.categories.map((cat) => (
           <NumberInput

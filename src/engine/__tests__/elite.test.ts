@@ -41,4 +41,17 @@ describe('D. Elite bonus', () => {
     expect(r.points).toBe(21000);
     expect(r.statusPoints).toBe(17500);
   });
+
+  it('FL-E-04: a trip status (e.g. 10K "Try Silver for a trip") gives that tier’s bonus on that flight only', () => {
+    const m = member({ elite: 'none', earnChoice: 'distance' });
+    const trial = calcFlight(seg(1000, { statusOverride: 'silver' }), m);
+    expect(trial).toMatchObject({ eliteBonusPoints: 250, points: 1250, statusPoints: 1000 });
+    expect(trial.rules).toContain('FL-E-04');
+    // other flights keep the member's own tier
+    expect(calcFlight(seg(1000), m).points).toBe(1000);
+    // 30K "Try Gold for a trip" for a Silver member, under segment
+    expect(calcFlight(seg(1000, { statusOverride: 'gold' }), member({ elite: 'silver', earnChoice: 'segment' })).points).toBe(750);
+    // status points never change (FL-E-02)
+    expect(calcFlight(seg(1000, { statusOverride: 'gold' }), m).statusPoints).toBe(1000);
+  });
 });

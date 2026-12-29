@@ -32,7 +32,7 @@ export default function CardSelector({ selectedIds, onChange }: Props) {
                   }`}
                 >
                   {card.name}
-                  {card.provisional && <span className={`ml-1.5 text-[10px] ${selected ? 'text-amber-300' : 'text-amber-600 dark:text-amber-300'}`}>estimate</span>}
+                  {card.provisional && <span className={`ml-1.5 text-[11px] ${selected ? 'text-amber-300' : 'text-amber-600 dark:text-amber-300'}`}>estimate</span>}
                 </button>
               );
             })}

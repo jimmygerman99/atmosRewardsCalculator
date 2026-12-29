@@ -25,7 +25,7 @@ export default function CollapsibleSection({ id, step, icon, title, description,
           }`}
         >
           {icon}
-          <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-field text-[10px] font-bold text-heading ring-1 ring-line/10">
+          <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-field text-[11px] font-bold text-heading ring-1 ring-line/10">
             {step}
           </span>
         </span>

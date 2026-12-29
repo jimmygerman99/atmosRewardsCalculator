@@ -60,7 +60,7 @@ export default function HowItWorks() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex items-start gap-2 text-[11px] text-slate-soft">
+        <p className="mt-4 flex items-start gap-2 text-xs text-slate-soft">
           <InfoIcon className="h-4 w-4 shrink-0" />
           <span>
             Every rule in this calculator is sourced from{' '}

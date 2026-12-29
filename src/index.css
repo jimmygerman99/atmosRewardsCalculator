@@ -9,6 +9,12 @@
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
+  /* Slightly larger type for readability */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4rem;
+
   --color-midnight: #0b1f3a;
   --color-midnight-2: #13305a;
   --color-ink: #142235;
@@ -68,11 +74,11 @@ html {
   --color-paper: #11213a;     /* cards */
   --color-paper-2: #182c48;   /* insets */
   --color-field: #0c1a2e;     /* inputs */
-  --color-ink: #e2eaf3;
-  --color-slate-soft: #96a9be;
+  --color-ink: #e9eff6;
+  --color-slate-soft: #b3c2d3;   /* 8.9:1 on cards */
   --color-heading: #f3f7fb;
-  --color-primary: #1f8fa8;
-  --color-primary-hover: #2aa5bf;
+  --color-primary: #16798f;       /* white text 5.0:1 */
+  --color-primary-hover: #1b8aa3;
   --color-line: #c9d8e8;
   --color-link: #7fd6e4;
   --color-points: #9ccaff;
@@ -113,7 +119,7 @@ body {
     @apply rounded-xl border border-line/8 bg-paper-2 p-4;
   }
   .field-label {
-    @apply block text-[11px] font-semibold uppercase tracking-wider text-slate-soft mb-1.5;
+    @apply block text-xs font-semibold uppercase tracking-wider text-slate-soft mb-1.5;
   }
   .field {
     @apply w-full rounded-xl border border-line/15 bg-field px-3 py-2.5 text-sm text-ink
@@ -122,10 +128,10 @@ body {
       disabled:bg-mist disabled:text-slate-soft;
   }
   .hint {
-    @apply text-xs text-slate-soft/80 mt-1.5 leading-snug;
+    @apply text-xs text-slate-soft mt-1.5 leading-snug;
   }
   .eyebrow {
-    @apply text-[11px] font-bold uppercase tracking-[0.18em];
+    @apply text-xs font-bold uppercase tracking-[0.16em];
   }
   .seg {
     @apply inline-flex rounded-full bg-mist p-0.5 text-xs font-semibold;
@@ -134,7 +140,7 @@ body {
     @apply px-3 py-1 rounded-full text-slate-soft transition-colors cursor-pointer hover:text-ink;
   }
   .pill {
-    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold;
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
   }
   .num {
     font-variant-numeric: tabular-nums;

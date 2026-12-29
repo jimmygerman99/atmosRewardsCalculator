@@ -5,6 +5,7 @@ import {
   PARTNER_CHART,
   segmentDistance,
   type EarnChoice,
+  type EliteTier,
   type FareType,
   type FlightResult,
   type PartnerCabin,
@@ -19,6 +20,8 @@ interface Props {
   result: FlightResult;
   index: number;
   earnChoice: EarnChoice;
+  /** The member's usual status — trip statuses above it can be applied per flight (FL-E-04). */
+  memberElite: EliteTier;
   onChange: (leg: FlightLeg) => void;
   onRemove: () => void;
 }
@@ -42,7 +45,16 @@ const RULE_NOTES: Record<string, { text: string; tone: 'warn' | 'info' | 'bonus'
   'FL-P-05': { text: 'Package with no disclosed fare — earns by distance instead of price paid.', tone: 'info' },
   'COM-HK-01': { text: 'Huakaʻi: +50% points & status points between the Hawaiian Islands.', tone: 'bonus' },
   'COM-GL-01': { text: 'Global Locals: +10% status points on this international flight.', tone: 'bonus' },
+  'FL-E-04': { text: 'Trip status applied — this flight earns that tier’s elite bonus (trip status lasts 14 days).', tone: 'bonus' },
 };
+const TIER_ORDER: EliteTier[] = ['none', 'silver', 'gold', 'platinum', 'titanium'];
+const TIER_NAME: Record<EliteTier, string> = { none: 'No status', silver: 'Silver', gold: 'Gold', platinum: 'Platinum', titanium: 'Titanium' };
+/** Milestone trip statuses Alaska offers: 10K "Try Silver for a trip", 30K "Try Gold for a trip" (also giftable). */
+const TRIP_STATUSES: { tier: EliteTier; label: string }[] = [
+  { tier: 'silver', label: 'Silver for a trip (10K milestone or gifted)' },
+  { tier: 'gold', label: 'Gold for a trip (30K milestone or gifted)' },
+];
+
 const TONE = { warn: 'text-amber-600 dark:text-amber-300', info: 'text-lagoon', bonus: 'text-status' };
 
 function stockOptions(airlineGroup: string, carrier: string): { value: TicketStock; label: string }[] {
@@ -53,7 +65,7 @@ function stockOptions(airlineGroup: string, carrier: string): { value: TicketSto
   return opts;
 }
 
-export default function FlightLegRow({ leg, result, index, earnChoice, onChange, onRemove }: Props) {
+export default function FlightLegRow({ leg, result, index, earnChoice, memberElite, onChange, onRemove }: Props) {
   const airline = AIRLINE_MAP[leg.airlineId] ?? AIRLINES[0];
   const own = airline.group === 'own';
   const award = leg.fareType === 'award';
@@ -100,6 +112,8 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
   ];
 
   const notes = result.rules.filter((r) => RULE_NOTES[r]);
+  // Only trip statuses above the member's own tier are worth offering.
+  const tripOptions = TRIP_STATUSES.filter((o) => TIER_ORDER.indexOf(o.tier) > TIER_ORDER.indexOf(memberElite));
   const hasEarnings = result.points > 0 || result.statusPoints > 0;
 
   return (
@@ -171,6 +185,25 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
           </select>
         </div>
 
+        {(tripOptions.length > 0 || leg.statusOverride) && (
+          <div className="col-span-full sm:col-span-1">
+            <label className="field-label">Status on this flight</label>
+            <select
+              value={leg.statusOverride ?? ''}
+              onChange={(e) => onChange({ ...leg, statusOverride: (e.target.value || undefined) as EliteTier | undefined })}
+              className="field"
+            >
+              <option value="">My status ({TIER_NAME[memberElite]})</option>
+              {tripOptions.map((o) => (
+                <option key={o.tier} value={o.tier}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <p className="hint">Using a milestone “Try status for a trip” or a gifted trip status? Pick it for the flights in that 14-day window.</p>
+          </div>
+        )}
+
         <div className="col-span-full grid grid-cols-2 sm:grid-cols-[1fr_1fr_8rem] gap-3">
           <AirportInput label="From" value={leg.origin} onChange={(iata) => onChange({ ...leg, origin: iata })} />
           <AirportInput label="To" value={leg.destination} onChange={(iata) => onChange({ ...leg, destination: iata })} />
@@ -199,7 +232,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
                 hint="Premium Class, Exit Row, Main Preferred, First upgrades"
               />
             )}
-            <p className="text-xs text-slate-soft/80 self-end pb-2">Bags, service fees and taxes don’t earn.</p>
+            <p className="text-xs text-slate-soft self-end pb-2">Bags, service fees and taxes don’t earn.</p>
           </>
         )}
 
@@ -263,7 +296,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
           <span>
             <span className="font-semibold text-points">{result.points.toLocaleString()}</span> points
             {(result.eliteBonusPoints > 0 || result.classBonusPoints > 0 || result.communityBonusPoints > 0) && (
-              <span className="text-slate-soft/80">
+              <span className="text-slate-soft">
                 {' '}
                 ({result.basePoints.toLocaleString()} base
                 {result.classBonusPoints > 0 && ` + ${result.classBonusPoints.toLocaleString()} cabin`}
@@ -275,7 +308,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, onChange,
           <span>
             <span className="font-semibold text-status">{result.statusPoints.toLocaleString()}</span> status pts
             {result.communityBonusStatusPoints > 0 && (
-              <span className="text-slate-soft/80"> (incl. +{result.communityBonusStatusPoints.toLocaleString()} community)</span>
+              <span className="text-slate-soft"> (incl. +{result.communityBonusStatusPoints.toLocaleString()} community)</span>
             )}
           </span>
         </div>

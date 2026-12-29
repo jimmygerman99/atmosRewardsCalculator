@@ -77,6 +77,11 @@ export interface FlightSegment {
   /** Package with no disclosed fare ⇒ price paid falls back to distance (FL-P-05). */
   undisclosedPackageFare: boolean;
   roundTrip: boolean;
+  /**
+   * FL-E-04 — status held on this flight when it differs from the member's usual tier,
+   * e.g. a milestone "Try Silver/Gold for a trip" (14 days) or a gifted trip status.
+   */
+  statusOverride?: EliteTier;
   /** Override airport-based detection (useful when airports are unknown). */
   internationalOverride?: boolean;
   interIslandOverride?: boolean;

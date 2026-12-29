@@ -35,9 +35,13 @@ import SupportFooter from './SupportFooter/SupportFooter';
 import Hero, { type Theme } from './Hero/Hero';
 import HowItWorks from './HowItWorks/HowItWorks';
 import Outlook, { MobileOutlookBar } from './Outlook/Outlook';
-import { CardIcon, CommunityIcon, PartnersIcon, PlaneIcon } from './shared/Icons';
+import { CardIcon, CommunityIcon, PartnersIcon, PlaneIcon, SparkIcon } from './shared/Icons';
+import Home from './Home/Home';
+import ResultsRecap from './Results/ResultsRecap';
+import { StepFrame, Stepper } from './Steps/Steps';
+import { STEPS, useRoute, type Route, type StepId } from './route';
 
-export default function AtmosCalculator() {
+export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } = {}) {
   const [elite, setElite] = useLocalStorage<EliteTier>('elite', 'none');
   const [earnChoice, setEarnChoice] = useLocalStorage<EarnChoice>('earnChoice', 'distance');
   const [community, setCommunity] = useLocalStorage<CommunityId>('community', 'none');
@@ -124,151 +128,235 @@ export default function AtmosCalculator() {
     });
   }
 
-  return (
-    <div className="mx-auto max-w-6xl px-3 sm:px-6 py-4 sm:py-8 pb-28 lg:pb-10">
-      <Hero onReset={() => setShowResetModal(true)} theme={theme} onTheme={setTheme} />
+  const hasBalances = balances.currentPoints + balances.ytdStatusPoints + balances.rolloverStatusPoints > 0;
+  const hasSavedData = hasAnyInput || hasBalances;
+  // New visitors start on the homepage; returning visitors (saved answers) land on their results.
+  const [hashRoute] = useRoute(() => (hasSavedData ? 'results' : 'home'));
+  const route = forceRoute ?? hashRoute;
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <main className="flex min-w-0 flex-col gap-5">
-          {/* Profile */}
-          <section id="profile" className="card scroll-mt-4 overflow-hidden">
-            <div className="px-5 sm:px-6 pt-6">
-              <p className="eyebrow text-lagoon">Start here</p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-heading">Your Atmos profile</h2>
-            </div>
-            <div className="divide-y divide-line/6">
-              <div className="px-5 sm:px-6 py-5">
-                <EliteStatusSelector value={elite} onChange={setElite} />
-              </div>
-              <div className="px-5 sm:px-6 py-5">
-                <CommunitySelector value={community} onChange={setCommunity} values={communityValues} />
-              </div>
-              <div className="px-5 sm:px-6 py-5 bg-sand/50">
-                <MyAccount
-                  balances={balances}
-                  onChange={setBalances}
-                  selectedCardIds={selectedCardIds}
-                  onAddFlights={handleImportFlights}
-                  onApplyElite={setElite}
-                  onFlownDestinations={setFlownCodes}
-                  onSelectCards={(ids) => handleCardChange([...new Set([...selectedCardIds, ...ids])])}
-                />
-              </div>
-            </div>
-          </section>
+  const done: Partial<Record<StepId, boolean>> = {
+    profile: elite !== 'none' || hasBalances,
+    flights: summary.flightTotal.points + summary.flightTotal.statusPoints > 0,
+    community: community !== 'none',
+    partners: summary.nonAir.total.points + summary.nonAir.total.statusPoints > 0,
+    cards: cardSpends.length > 0,
+  };
 
-          <CollapsibleSection
-            id="flights"
-            step={1}
-            icon={<PlaneIcon />}
-            title="Flights"
-            description="Alaska, Hawaiian and 33 partner airlines — cash, award or Saver."
-            defaultOpen
-            points={summary.flightTotal.points}
-            statusPoints={summary.flightTotal.statusPoints}
-          >
-            <EarningMethodSelector value={earnChoice} onChange={setEarnChoice} />
-            <FlightCalculator legs={legs} results={summary.flights} earnChoice={earnChoice} onChange={setLegs} />
-          </CollapsibleSection>
-
-          <CollapsibleSection
-            id="community"
-            step={2}
-            icon={<CommunityIcon />}
-            title="Community Bonuses"
-            description="Bonus Points Challenge progress and Community perks."
-            defaultOpen={community !== 'none'}
-            points={summary.communityTotal.points}
-            statusPoints={summary.communityTotal.statusPoints}
-          >
-            {community === 'none' ? (
-              <div className="card-inset text-sm text-slate-soft">
-                Pick an Atmos Community in <a href="#profile" className="font-semibold text-lagoon underline">your profile</a> to track its
-                10-destination Bonus Points Challenge — up to 10,000 points and 10,000 status points.
-              </div>
-            ) : (
-              <CommunityBonuses
-                community={community}
-                summary={summary}
-                visitedManually={visitedCodes}
-                flownCodes={flownCodes}
-                onToggleVisited={(code) =>
-                  setVisitedCodes((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
-                }
-                kidsAwardPoints={kidsAwardPoints}
-                onKidsAwardPoints={setKidsAwardPoints}
-                transferredPoints={nonAir.transferredPoints ?? 0}
-                onTransferredPoints={(n) => setNonAir((prev) => ({ ...newNonAirSpend(), ...prev, transferredPoints: n }))}
-              />
-            )}
-          </CollapsibleSection>
-
-          <CollapsibleSection
-            id="partners"
-            step={3}
-            icon={<PartnersIcon />}
-            title="Partners"
-            description="Hotels, cruises, car rentals, Lyft, dining, shopping and more."
-            defaultOpen={false}
-            points={summary.nonAir.total.points}
-            statusPoints={summary.nonAir.total.statusPoints}
-          >
-            <PartnerEarnings
-              spend={{ ...newNonAirSpend(), ...nonAir }}
-              result={summary.nonAir}
-              carRentalPointsPerRental={carRentalPointsPerRental(elite, hasAtmosCard)}
+  // ── Step content (shared by the guided steps and the one-page view) ──
+  const stepContent: Record<StepId, React.ReactNode> = {
+    profile: (
+      <div className="flex flex-col gap-6">
+        <EliteStatusSelector value={elite} onChange={setElite} />
+        <div className="border-t border-line/8 pt-6">
+          <MyAccount
+            balances={balances}
+            onChange={setBalances}
+            selectedCardIds={selectedCardIds}
+            onAddFlights={handleImportFlights}
+            onApplyElite={setElite}
+            onFlownDestinations={setFlownCodes}
+            onSelectCards={(ids) => handleCardChange([...new Set([...selectedCardIds, ...ids])])}
+          />
+        </div>
+      </div>
+    ),
+    flights: (
+      <>
+        <EarningMethodSelector value={earnChoice} onChange={setEarnChoice} />
+        <FlightCalculator legs={legs} results={summary.flights} earnChoice={earnChoice} memberElite={elite} onChange={setLegs} />
+      </>
+    ),
+    community: (
+      <div className="flex flex-col gap-6">
+        <CommunitySelector value={community} onChange={setCommunity} values={communityValues} hideHeading />
+        {community !== 'none' && (
+          <div className="border-t border-line/8 pt-6">
+            <CommunityBonuses
               community={community}
-              onChange={setNonAir}
+              summary={summary}
+              visitedManually={visitedCodes}
+              flownCodes={flownCodes}
+              onToggleVisited={(code) =>
+                setVisitedCodes((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]))
+              }
+              kidsAwardPoints={kidsAwardPoints}
+              onKidsAwardPoints={setKidsAwardPoints}
+              transferredPoints={nonAir.transferredPoints ?? 0}
+              onTransferredPoints={(n) => setNonAir((prev) => ({ ...newNonAirSpend(), ...prev, transferredPoints: n }))}
             />
-          </CollapsibleSection>
+          </div>
+        )}
+      </div>
+    ),
+    partners: (
+      <PartnerEarnings
+        spend={{ ...newNonAirSpend(), ...nonAir }}
+        result={summary.nonAir}
+        carRentalPointsPerRental={carRentalPointsPerRental(elite, hasAtmosCard)}
+        community={community}
+        onChange={setNonAir}
+      />
+    ),
+    cards: (
+      <>
+        <CardSelector selectedIds={selectedCardIds} onChange={handleCardChange} />
+        {cardSpends.length > 0 && (
+          <div className="flex flex-col gap-4">
+            {cardSpends.map((spend, i) => (
+              <CardSpendingInputs
+                key={spend.cardId}
+                card={CARD_MAP[spend.cardId]}
+                spend={spend}
+                result={summary.cards[i]}
+                onChange={(s) => setSpendMap((prev) => ({ ...prev, [s.cardId]: s }))}
+              />
+            ))}
+          </div>
+        )}
+      </>
+    ),
+  };
+  const stepIcon: Record<StepId, React.ReactNode> = {
+    profile: <SparkIcon />,
+    flights: <PlaneIcon />,
+    community: <CommunityIcon />,
+    partners: <PartnersIcon />,
+    cards: <CardIcon />,
+  };
+  const stepTotals: Record<StepId, { points: number; statusPoints: number }> = {
+    profile: { points: 0, statusPoints: 0 },
+    flights: summary.flightTotal,
+    community: summary.communityTotal,
+    partners: summary.nonAir.total,
+    cards: summary.cardTotal,
+  };
 
-          <CollapsibleSection
-            id="cards"
-            step={4}
-            icon={<CardIcon />}
-            title="Credit & Debit Cards"
-            description="Atmos Rewards Visa, Hawaiian Mastercard and debit cards."
-            defaultOpen={false}
-            points={summary.cardTotal.points}
-            statusPoints={summary.cardTotal.statusPoints}
-          >
-            <CardSelector selectedIds={selectedCardIds} onChange={handleCardChange} />
-            {cardSpends.length > 0 && (
-              <div className="flex flex-col gap-4">
-                {cardSpends.map((spend, i) => (
-                  <CardSpendingInputs
-                    key={spend.cardId}
-                    card={CARD_MAP[spend.cardId]}
-                    spend={spend}
-                    result={summary.cards[i]}
-                    onChange={(s) => setSpendMap((prev) => ({ ...prev, [s.cardId]: s }))}
-                  />
-                ))}
-              </div>
-            )}
-          </CollapsibleSection>
+  const results = (
+    <>
+      <EarningsSummary summary={summary} balances={balances} />
+      {(hasAnyInput || summary.projection.projectedStatusPoints > 0) && <StatusProgressBar statusPoints={summary.projection.projectedStatusPoints} />}
+    </>
+  );
 
-          <section id="results" className="scroll-mt-4 flex flex-col gap-4">
-            <div className="px-1">
-              <p className="eyebrow text-lagoon">Results</p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-heading">Your 2027 estimate</h2>
-            </div>
-            <EarningsSummary summary={summary} balances={balances} />
-            {(hasAnyInput || summary.projection.projectedStatusPoints > 0) && (
-              <StatusProgressBar statusPoints={summary.projection.projectedStatusPoints} />
-            )}
+  const header =
+    route === 'home' ? (
+      <Hero onReset={() => setShowResetModal(true)} theme={theme} onTheme={setTheme} variant="home">
+        <a href={hasSavedData ? '#results' : '#profile'} className="rounded-xl bg-plumeria px-6 py-3 text-sm font-bold text-midnight shadow-lg shadow-midnight/30 transition-transform hover:-translate-y-0.5">
+          {hasSavedData ? 'See my results →' : 'Start now →'}
+        </a>
+        {hasSavedData && (
+          <a href="#profile" className="rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20">
+            Walk through the steps
+          </a>
+        )}
+      </Hero>
+    ) : (
+      <Hero onReset={() => setShowResetModal(true)} theme={theme} onTheme={setTheme} variant="compact" />
+    );
+
+  let body: React.ReactNode;
+  if (route === 'home') {
+    body = (
+      <main className="mt-6 flex flex-col gap-5">
+        <Home hasSavedData={hasSavedData} />
+        <HowItWorks />
+        <SupportFooter />
+      </main>
+    );
+  } else if (route === 'results') {
+    body = (
+      <main className="mt-5 flex flex-col gap-5">
+        <Stepper current="results" done={done} />
+        <div className="flex flex-wrap items-end justify-between gap-3 px-1">
+          <div>
+            <p className="eyebrow text-link">Results</p>
+            <h2 className="mt-1 font-display text-3xl font-semibold text-heading">Your 2027 estimate</h2>
+          </div>
+          <a href="#all" className="text-xs font-semibold text-slate-soft hover:text-ink hover:underline">
+            Show everything on one page
+          </a>
+        </div>
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="flex min-w-0 flex-col gap-5">{results}</div>
+          <div className="lg:sticky lg:top-4">
+            <ResultsRecap member={member} legs={legs} cards={cardSpends} summary={summary} />
+          </div>
+        </div>
+        <HowItWorks />
+        <SupportFooter />
+      </main>
+    );
+  } else if (route === 'all') {
+    body = (
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <main className="flex min-w-0 flex-col gap-5">
+          <div className="flex items-center justify-between px-1">
+            <p className="eyebrow text-link">Everything on one page</p>
+            <a href="#profile" className="text-xs font-semibold text-slate-soft hover:text-ink hover:underline">
+              Switch to step-by-step
+            </a>
+          </div>
+          {STEPS.map((s, i) => (
+            <CollapsibleSection
+              key={s.id}
+              id={`all-${s.id}`}
+              step={i + 1}
+              icon={stepIcon[s.id]}
+              title={s.title}
+              description={s.description}
+              defaultOpen={i === 0 || done[s.id]}
+              points={stepTotals[s.id].points}
+              statusPoints={stepTotals[s.id].statusPoints}
+            >
+              {stepContent[s.id]}
+            </CollapsibleSection>
+          ))}
+          <section className="flex flex-col gap-4">
+            <h2 className="px-1 font-display text-2xl font-semibold text-heading">Your 2027 estimate</h2>
+            {results}
           </section>
-
           <HowItWorks />
           <SupportFooter />
         </main>
-
         <div className="hidden lg:block lg:sticky lg:top-4">
           <Outlook summary={summary} balances={balances} />
         </div>
       </div>
+    );
+  } else {
+    const step = route as StepId;
+    body = (
+      <>
+        <div className="mt-5">
+          <Stepper current={step} done={done} />
+        </div>
+        <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <main className="flex min-w-0 flex-col gap-4">
+            <StepFrame step={step} icon={stepIcon[step]} points={stepTotals[step].points} statusPoints={stepTotals[step].statusPoints}>
+              {stepContent[step]}
+            </StepFrame>
+            <p className="px-1 text-center text-xs text-slate-soft">
+              Prefer scrolling?{' '}
+              <a href="#all" className="font-semibold text-link hover:underline">
+                Show everything on one page
+              </a>
+            </p>
+          </main>
+          <div className="hidden lg:block lg:sticky lg:top-4">
+            <Outlook summary={summary} balances={balances} />
+          </div>
+        </div>
+      </>
+    );
+  }
 
-      <MobileOutlookBar summary={summary} />
+  const showMobileBar = route !== 'home' && route !== 'results';
+
+  return (
+    <div className={`mx-auto max-w-6xl px-3 sm:px-6 py-4 sm:py-8 ${showMobileBar ? 'pb-28 lg:pb-10' : ''}`}>
+      {header}
+      {body}
+      {showMobileBar && <MobileOutlookBar summary={summary} />}
 
       {showResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-midnight/60 p-4 backdrop-blur-sm" onClick={() => setShowResetModal(false)}>
@@ -282,7 +370,13 @@ export default function AtmosCalculator() {
               >
                 Cancel
               </button>
-              <button onClick={handleReset} className="flex-1 rounded-xl bg-hibiscus px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-hibiscus/90 cursor-pointer">
+              <button
+                onClick={() => {
+                  handleReset();
+                  window.location.hash = 'home';
+                }}
+                className="flex-1 rounded-xl bg-hibiscus px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-hibiscus/90 cursor-pointer"
+              >
                 Reset all
               </button>
             </div>

@@ -105,6 +105,7 @@ A round trip is simply two (or more) segments; under segment earning, count flig
 | FL-E-01 | Bonus on **base points from flights** under **all three** methods: Silver **+25%**, Gold **+50%**, Platinum **+100%**, Titanium **+150%**. *(BIZ table confirms for price paid: Silver = 5× + 1.25×.)* | FAQ, BIZ | ✅ |
 | FL-E-02 | The elite bonus is **redeemable points only**; it does **not** count as SP. ("Status bonus points are applied to base points earned only… do not count toward future Atmos Rewards status qualification.") | TERMS | ✅ |
 | FL-E-03 | Partner % chart flights: the elite bonus applies to the chart's **Base** column only, not its class-of-service Bonus column. | P2027, TERMS | ✅ |
+| FL-E-04 | **Trip status:** the milestone rewards "Try Atmos Silver for a trip" (10K) and "Try Atmos Gold for a trip" (30K), or a status gifted by another member ("Gift Atmos Silver/Gold for a trip"), give that status for **14 days**. Flights in that window earn that tier's elite bonus (FL-E-01). Set per flight. | TERMS ("you will receive the indicated Atmos Rewards status for 14 days"), BEN | ✅ |
 
 ## E. Partner airlines
 

@@ -27,15 +27,15 @@ function Category({ icon, label, description, points, statusPoints, children }: 
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mist text-lg">{icon}</span>
           <div>
             <p className="font-display text-base font-semibold text-heading">{label}</p>
-            <p className="text-xs text-slate-soft/80">{description}</p>
+            <p className="text-xs text-slate-soft">{description}</p>
           </div>
         </div>
         <div className={`text-right text-xs shrink-0 ${active ? '' : 'invisible'}`}>
           <p>
-            <span className="font-semibold text-points">{points.toLocaleString()}</span> <span className="text-slate-soft/80">pts</span>
+            <span className="font-semibold text-points">{points.toLocaleString()}</span> <span className="text-slate-soft">pts</span>
           </p>
           <p>
-            <span className="font-semibold text-status">{statusPoints.toLocaleString()}</span> <span className="text-slate-soft/80">SP</span>
+            <span className="font-semibold text-status">{statusPoints.toLocaleString()}</span> <span className="text-slate-soft">SP</span>
           </p>
         </div>
       </div>

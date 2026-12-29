@@ -26,16 +26,36 @@ import StatusProgressBar from '../StatusProgressBar/StatusProgressBar';
 const noop = () => {};
 
 describe('UI smoke tests', () => {
-  it('renders the full calculator with default state', () => {
+  it('renders the homepage for a new visitor, with Start now', () => {
     const html = renderToString(<AtmosCalculator />);
     expect(html).toMatch(/Atmos Rewards .*Calculator/);
-    expect(html).toContain('Your Atmos profile');
-    expect(html).toContain('Your 2027 outlook');
+    expect(html).toContain('Start now');
     expect(html).toContain('How 2027 earning works');
-    expect(html).toContain('Import your Atmos points activity');
-    expect(html).toContain('Atmos Community');
-    expect(html).toContain('My Account');
-    expect(html).toMatch(/Flight (<!-- -->)?1/);
+    expect(html.replaceAll('<!-- -->', '')).not.toContain('Step 1 of 5');
+  });
+
+  it.each(['profile', 'flights', 'community', 'partners', 'cards'] as const)('renders the %s step with Back / Next', (step) => {
+    const html = renderToString(<AtmosCalculator forceRoute={step} />);
+    const text = html.replaceAll('<!-- -->', '');
+    expect(text).toMatch(/Step [1-5] of 5/);
+    expect(html).toContain('Your 2027 outlook');
+    expect(text).toMatch(step === 'cards' ? /See my results/ : /Next: /);
+    if (step === 'profile') expect(html).toContain('Import your Atmos points activity');
+    if (step === 'community') expect(html).toContain('Atmos Community');
+  });
+
+  it('renders the one-page view with every section and the results', () => {
+    const html = renderToString(<AtmosCalculator forceRoute="all" />);
+    for (const title of ['About you', 'Flights', 'Atmos Community', 'Partners', 'Credit &amp; debit cards', 'Your 2027 estimate']) {
+      expect(html).toContain(title);
+    }
+  });
+
+  it('renders the results view with the recap and Edit links', () => {
+    const html = renderToString(<AtmosCalculator forceRoute="results" />);
+    expect(html).toContain('Your 2027 estimate');
+    expect(html).toContain('Your answers');
+    expect(html).toContain('href="#flights"');
   });
 
   const choices: EarnChoice[] = ['distance', 'price', 'segment'];
@@ -47,7 +67,7 @@ describe('UI smoke tests', () => {
           const stock = airline.group === 'own' ? '027' : airline.carrier === 'american' ? '001' : 'other';
           const leg = { ...newLeg(), airlineId: airline.id, carrier: airline.carrier, ticketStock: stock, fareType, origin: 'SEA', destination: 'NRT', baseFare: 900 } as const;
           const result = calcFlight(leg, { earnChoice, elite: 'gold', community: 'globalLocals' });
-          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} onChange={noop} onRemove={noop} />);
+          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" onChange={noop} onRemove={noop} />);
           expect(html).toContain(airline.name);
           if (fareType === 'cash' || fareType === 'award') expect(html).toContain('Cabin');
         }

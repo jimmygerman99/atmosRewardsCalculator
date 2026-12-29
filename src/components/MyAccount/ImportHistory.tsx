@@ -91,7 +91,7 @@ export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onA
         </label>
       )}
 
-      <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-slate-soft">
+      <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-slate-soft">
         <ShieldIcon />
         <span>
           Read on your device only — the file is never uploaded. Names and confirmation codes are discarded, and nothing from the file is saved
@@ -132,15 +132,15 @@ export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onA
           <div className="mt-4 grid grid-cols-3 gap-2 text-center num">
             <div className="rounded-xl bg-paper-2 px-2 py-3">
               <p className="font-display text-xl font-semibold text-status">{y.statusPoints.toLocaleString()}</p>
-              <p className="text-[11px] text-slate-soft">status pts in {y.year}</p>
+              <p className="text-xs text-slate-soft">status pts in {y.year}</p>
             </div>
             <div className="rounded-xl bg-paper-2 px-2 py-3">
               <p className="font-display text-xl font-semibold text-points">{y.pointsEarned.toLocaleString()}</p>
-              <p className="text-[11px] text-slate-soft">points earned</p>
+              <p className="text-xs text-slate-soft">points earned</p>
             </div>
             <div className="rounded-xl bg-paper-2 px-2 py-3">
               <p className="font-display text-xl font-semibold text-heading">{y.pointsRedeemed.toLocaleString()}</p>
-              <p className="text-[11px] text-slate-soft">points redeemed</p>
+              <p className="text-xs text-slate-soft">points redeemed</p>
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onA
                   }}
                 />
                 {history.flights.some((f) => f.year === year) && (
-                  <p className="text-[11px] text-slate-soft">
+                  <p className="text-xs text-slate-soft">
                     {history.flights.filter((f) => f.year === year).length} flown flight(s) are already counted above, so they aren’t added
                     again.
                   </p>
@@ -181,7 +181,7 @@ export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onA
               </>
             )}
             {plan?.kind === 'previous' && (
-              <p className="rounded-xl bg-plumeria/15 px-3 py-2 text-[11px] leading-snug text-ink/80">
+              <p className="rounded-xl bg-plumeria/15 px-3 py-2 text-xs leading-snug text-ink/80">
                 These are {y.year} status points. They reset on January 1, so they don’t count toward {PLAN_YEAR} — but they decide the
                 status you hold during {PLAN_YEAR}.
               </p>
@@ -220,7 +220,7 @@ export default function ImportHistory({ selectedCardIds, onApplyCurrentYear, onA
               />
             )}
           </div>
-          <p className="mt-3 text-[11px] text-slate-soft">
+          <p className="mt-3 text-xs text-slate-soft">
             Your points <i>balance</i> isn’t in this file (it only lists changes), so enter it above from your account page.
           </p>
         </div>
@@ -234,7 +234,7 @@ function ApplyRow({ title, note, done, onApply }: { title: string; note: string;
     <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
         <p className="text-sm font-medium text-ink">{title}</p>
-        <p className="truncate text-[11px] text-slate-soft">{note}</p>
+        <p className="truncate text-xs text-slate-soft">{note}</p>
       </div>
       <button
         onClick={onApply}

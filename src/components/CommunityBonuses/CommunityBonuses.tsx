@@ -63,7 +63,7 @@ export default function CommunityBonuses({
           </div>
           <div className="shrink-0 text-right">
             <p className="font-display text-xl font-semibold text-heading num">{count}/10</p>
-            {nextReward !== null && <p className="text-[11px] text-slate-soft num">next: +{nextReward.toLocaleString()}</p>}
+            {nextReward !== null && <p className="text-xs text-slate-soft num">next: +{nextReward.toLocaleString()}</p>}
           </div>
         </div>
 
@@ -103,13 +103,13 @@ export default function CommunityBonuses({
                 }`}
               >
                 {code}
-                <span className="block text-[10px] font-medium opacity-80">{auto ? 'by flight' : wasFlown ? 'flown ✓' : marked ? 'added ✓' : 'tap to add'}</span>
+                <span className="block text-[11px] font-medium opacity-80">{auto ? 'by flight' : wasFlown ? 'flown ✓' : marked ? 'added ✓' : 'tap to add'}</span>
               </button>
             );
           })}
         </div>
 
-        <p className="mt-3 text-[11px] text-slate-soft num">
+        <p className="mt-3 text-xs text-slate-soft num">
           Rewards by destination: {CHALLENGE_SCHEDULE.map((v) => v.toLocaleString()).join(' · ')} (points and status points each) ·
           adding to your estimate: <b className="text-points">{summary.challenge.points.toLocaleString()} pts</b> +{' '}
           <b className="text-status">{summary.challenge.statusPoints.toLocaleString()} SP</b>
@@ -155,12 +155,12 @@ export default function CommunityBonuses({
 function Stat({ label, points, sp, hint }: { label: string; points: number; sp: number; hint: string }) {
   return (
     <div className="rounded-xl bg-paper-2 px-3 py-2.5">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-soft">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-soft">{label}</p>
       <p className="mt-0.5 text-sm num">
         <b className="text-points">+{points.toLocaleString()}</b> <span className="text-slate-soft">pts</span> ·{' '}
         <b className="text-status">+{sp.toLocaleString()}</b> <span className="text-slate-soft">SP</span>
       </p>
-      <p className="text-[11px] text-slate-soft">{hint}</p>
+      <p className="text-xs text-slate-soft">{hint}</p>
     </div>
   );
 }

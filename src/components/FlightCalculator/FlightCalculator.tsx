@@ -1,4 +1,4 @@
-import type { EarnChoice, FlightResult } from '../../engine';
+import type { EarnChoice, EliteTier, FlightResult } from '../../engine';
 import FlightLegRow from './FlightLegRow';
 import { newLeg, type FlightLeg } from './flightLeg';
 
@@ -6,10 +6,11 @@ interface Props {
   legs: FlightLeg[];
   results: FlightResult[];
   earnChoice: EarnChoice;
+  memberElite: EliteTier;
   onChange: (legs: FlightLeg[]) => void;
 }
 
-export default function FlightCalculator({ legs, results, earnChoice, onChange }: Props) {
+export default function FlightCalculator({ legs, results, earnChoice, memberElite, onChange }: Props) {
   return (
     <section>
       <div className="flex flex-col gap-3">
@@ -20,6 +21,7 @@ export default function FlightCalculator({ legs, results, earnChoice, onChange }
             result={results[i]}
             index={i}
             earnChoice={earnChoice}
+            memberElite={memberElite}
             onChange={(updated) => onChange(legs.map((l) => (l.id === updated.id ? updated : l)))}
             onRemove={() => onChange(legs.filter((l) => l.id !== leg.id))}
           />
@@ -31,7 +33,7 @@ export default function FlightCalculator({ legs, results, earnChoice, onChange }
       >
         <span className="text-lg leading-none">+</span> Add flight
       </button>
-      <p className="mt-2 text-xs text-slate-soft/80">
+      <p className="mt-2 text-xs text-slate-soft">
         One row per flight number. A connection is two flights; a direct flight with a stop is one.
       </p>
     </section>

@@ -70,7 +70,7 @@ export default function EarningsSummary({ summary, balances }: Props) {
         </div>
         <table className="mt-5 w-full text-sm num">
           <thead>
-            <tr className="text-left text-[11px] uppercase tracking-wider text-slate-soft">
+            <tr className="text-left text-xs uppercase tracking-wider text-slate-soft">
               <th className="pb-2 font-semibold">Source</th>
               <th className="pb-2 text-right font-semibold">Points</th>
               <th className="pb-2 text-right font-semibold">Status pts</th>

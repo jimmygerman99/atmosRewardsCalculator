@@ -4,17 +4,32 @@ interface Props {
   onReset: () => void;
   theme: Theme;
   onTheme: (t: Theme) => void;
+  /** 'home' = full illustrated hero with call-to-action; 'compact' = slim header for the steps. */
+  variant?: 'home' | 'compact';
+  /** Call-to-action buttons shown on the home hero. */
+  children?: React.ReactNode;
 }
 
-const NAV = [
-  { href: '#profile', label: 'Profile' },
-  { href: '#flights', label: 'Flights' },
-  { href: '#community', label: 'Community' },
-  { href: '#partners', label: 'Partners' },
-  { href: '#cards', label: 'Cards' },
-  { href: '#results', label: 'Results' },
-  { href: '#how', label: 'How it works' },
-];
+export function ThemeSwitch({ theme, onTheme }: { theme: Theme; onTheme: (t: Theme) => void }) {
+  return (
+    <div role="radiogroup" aria-label="Color theme" className="flex rounded-full border border-white/25 bg-white/10 p-0.5 text-xs font-semibold backdrop-blur">
+      {(['alaska', 'hawaii'] as const).map((th) => (
+        <button
+          key={th}
+          role="radio"
+          aria-checked={theme === th}
+          onClick={() => onTheme(th)}
+          className={`rounded-full px-2.5 sm:px-3 py-1 transition-colors cursor-pointer ${theme === th ? 'bg-white text-midnight' : 'text-white/80 hover:text-white'}`}
+        >
+          {th === 'alaska' ? 'Alaska' : 'Hawaiʻi'}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const headerButton =
+  'shrink-0 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 backdrop-blur transition-colors hover:bg-white/20 cursor-pointer';
 
 /** Original illustration: aurora over Alaskan peaks → plane → sunset over a Hawaiian island. */
 function Scene({ theme }: { theme: Theme }) {
@@ -130,38 +145,47 @@ function Scene({ theme }: { theme: Theme }) {
   );
 }
 
-export default function Hero({ onReset, theme, onTheme }: Props) {
+export default function Hero({ onReset, theme, onTheme, variant = 'home', children }: Props) {
+  if (variant === 'compact') {
+    return (
+      <header className="relative overflow-hidden rounded-3xl shadow-xl shadow-midnight/25 ring-1 ring-white/10">
+        <Scene theme={theme} />
+        <div className="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/50 to-midnight/20" />
+        <div className="relative flex items-center justify-between gap-3 px-5 sm:px-8 py-4">
+          <a href="#home" className="group flex min-w-0 items-baseline gap-2 text-white">
+            <span className="truncate font-display text-[17px] min-[400px]:text-lg min-[440px]:text-xl sm:text-2xl font-semibold leading-tight">
+              Atmos <span className="hidden min-[440px]:inline">Rewards </span>
+              <span className="italic text-plumeria">Calculator</span>
+            </span>
+            <span className="hidden text-xs font-semibold text-white/60 group-hover:text-white sm:inline">← Home</span>
+          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <ThemeSwitch theme={theme} onTheme={onTheme} />
+            <button onClick={onReset} className={`${headerButton} hidden sm:block`}>
+              Reset all
+            </button>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className="relative overflow-hidden rounded-3xl shadow-2xl shadow-midnight/30 ring-1 ring-white/10">
       <Scene theme={theme} />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_0%_0%,rgb(11_31_58/0.85),rgb(11_31_58/0.35)_55%,transparent_80%)]" />
 
-      <div className="relative px-6 sm:px-10 pt-8 pb-24 sm:pt-12 sm:pb-32">
+      <div className="relative px-6 sm:px-10 pt-8 pb-28 sm:pt-12 sm:pb-36">
         <div className="flex items-start justify-end gap-4 sm:justify-between">
           <p className="eyebrow hidden text-glacier sm:block">Unofficial · Alaska + Hawaiian · 2027 rules</p>
           <div className="flex shrink-0 items-center gap-2">
-            <div role="radiogroup" aria-label="Color theme" className="flex rounded-full border border-white/25 bg-white/10 p-0.5 text-xs font-semibold backdrop-blur">
-              {(['alaska', 'hawaii'] as const).map((th) => (
-                <button
-                  key={th}
-                  role="radio"
-                  aria-checked={theme === th}
-                  onClick={() => onTheme(th)}
-                  className={`rounded-full px-3 py-1 transition-colors cursor-pointer ${theme === th ? 'bg-white text-midnight' : 'text-white/80 hover:text-white'}`}
-                >
-                  {th === 'alaska' ? 'Alaska' : 'Hawaiʻi'}
-                </button>
-              ))}
-            </div>
-            <button
-              onClick={onReset}
-              className="shrink-0 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90 backdrop-blur transition-colors hover:bg-white/20 cursor-pointer"
-            >
+            <ThemeSwitch theme={theme} onTheme={onTheme} />
+            <button onClick={onReset} className={headerButton}>
               Reset all
             </button>
           </div>
         </div>
-        <h1 className="mt-4 max-w-xl font-display text-4xl sm:text-5xl font-semibold leading-[1.05] text-white">
+        <h1 className="mt-4 max-w-xl font-display text-4xl sm:text-6xl font-semibold leading-[1.02] text-white">
           Atmos Rewards <span className="italic text-plumeria">Calculator</span>
         </h1>
         <div className="mt-6 flex flex-wrap gap-2">
@@ -171,19 +195,8 @@ export default function Hero({ onReset, theme, onTheme }: Props) {
             </span>
           ))}
         </div>
+        {children && <div className="mt-7 flex flex-wrap items-center gap-3">{children}</div>}
       </div>
-
-      <nav className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-midnight/55 backdrop-blur-md">
-        <ul className="flex gap-1 overflow-x-auto px-4 sm:px-8 py-2 text-xs font-semibold [scrollbar-width:none]">
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <a href={n.href} className="block whitespace-nowrap rounded-full px-3 py-1.5 text-white/75 transition-colors hover:bg-white/10 hover:text-white">
-                {n.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

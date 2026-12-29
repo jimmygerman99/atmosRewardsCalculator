@@ -114,7 +114,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
             return (
               <span
                 key={m.points}
-                className={`absolute text-[10px] -translate-x-1/2 font-medium ${
+                className={`absolute text-[11px] -translate-x-1/2 font-medium ${
                   isNext ? 'text-lagoon' : reached ? 'text-sunset' : 'text-slate-soft/40'
                 }`}
                 style={{ left: `${pos}%` }}
@@ -126,7 +126,7 @@ export default function StatusProgressBar({ statusPoints }: Props) {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center gap-4 mt-2 text-[10px] text-slate-soft">
+        <div className="flex items-center gap-4 mt-2 text-[11px] text-slate-soft">
           <span className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded-full bg-midnight-2 dark:bg-glacier inline-block" /> Tier threshold
           </span>

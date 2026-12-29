@@ -163,9 +163,12 @@ export function calcFlight(seg: FlightSegment, member: Member): FlightResult {
     rules.push('FL-PT-07');
   }
 
-  // 4 ── Elite bonus: base points only (FL-E-01/02/03, A-BONUS-BASE)
-  const eliteBonusPoints = Math.round(basePoints * ELITE_BONUS[member.elite]);
+  // 4 ── Elite bonus: base points only (FL-E-01/02/03, A-BONUS-BASE).
+  //      A trip status (FL-E-04) replaces the member's usual tier for this flight.
+  const tier = seg.statusOverride ?? member.elite;
+  const eliteBonusPoints = Math.round(basePoints * ELITE_BONUS[tier]);
   if (eliteBonusPoints > 0) rules.push('FL-E-01');
+  if (seg.statusOverride && seg.statusOverride !== member.elite) rules.push('FL-E-04');
 
   // 5/6 ── Community bonuses on the base (A-BONUS-BASE)
   let communityBonusPoints = 0;

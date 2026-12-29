@@ -39,7 +39,7 @@ export default function EarningMethodSelector({ value, onChange }: Props) {
           </button>
         ))}
       </div>
-      <p className="text-[11px] text-slate-soft mt-3">
+      <p className="text-xs text-slate-soft mt-3">
         No class-of-service bonus or 500-point minimum anymore. Saver and Basic Economy fares earn nothing under any method.
       </p>
     </div>

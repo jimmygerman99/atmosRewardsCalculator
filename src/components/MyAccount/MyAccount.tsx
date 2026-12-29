@@ -21,8 +21,22 @@ export default function MyAccount({ balances, onChange, selectedCardIds, onAddFl
         Copy these from your Atmos Rewards account so the totals show where you’ll end up. Saved only in this browser.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <NumberInput label="Current points balance" integer step={1000} value={balances.currentPoints} onChange={(n) => onChange({ ...balances, currentPoints: n })} />
-        <NumberInput label={`Status points earned so far in ${PLAN_YEAR}`} integer step={1000} value={balances.ytdStatusPoints} onChange={(n) => onChange({ ...balances, ytdStatusPoints: n })} />
+        <NumberInput
+          label="Points balance"
+          integer
+          step={1000}
+          value={balances.currentPoints}
+          onChange={(n) => onChange({ ...balances, currentPoints: n })}
+          hint="Your redeemable points today"
+        />
+        <NumberInput
+          label="Status points so far"
+          integer
+          step={1000}
+          value={balances.ytdStatusPoints}
+          onChange={(n) => onChange({ ...balances, ytdStatusPoints: n })}
+          hint={`Earned in ${PLAN_YEAR} to date`}
+        />
         <NumberInput
           label="Rollover status points"
           integer
