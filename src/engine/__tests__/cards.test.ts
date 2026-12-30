@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_MAP, calcCard, newCardSpend, type CardSpend } from '../index';
+import { CARD_MAP, calcCard, calculateAll, newBalances, newCardSpend, newNonAirSpend, type CardSpend } from '../index';
 
 function spend(cardId: string, partial: Partial<CardSpend> = {}): CardSpend {
   return { ...newCardSpend(cardId), includeAnniversary: false, ...partial };
@@ -74,5 +74,24 @@ describe('G. Credit & debit cards', () => {
     expect(card.provisional).toBe(true);
     const r = calcCard(card, spend(card.id, { categorySpend: { atmosPurchases: 300, diningRideshare: 300 }, otherSpend: 600 }));
     expect(r).toMatchObject({ points: 900, statusPoints: 400 });
+  });
+
+  it('CC-MULTI-01: two Summit card accounts each earn their own SP and their own 10,000 anniversary SP', () => {
+    const r = calculateAll({
+      member: { earnChoice: 'distance', elite: 'none', community: 'none' },
+      segments: [],
+      cards: [
+        { ...newCardSpend('summit'), instanceId: 'summit', otherSpend: 4000, includeAnniversary: true },
+        { ...newCardSpend('summit'), instanceId: 'summit#2', otherSpend: 2000, includeAnniversary: true },
+      ],
+      nonAir: newNonAirSpend(),
+      challengeAlreadyVisited: 0,
+      kidsAwardPointsRedeemed: 0,
+      balances: newBalances(),
+    });
+    expect(r.cards).toHaveLength(2);
+    expect(r.cardTotal).toEqual({ points: 6000, statusPoints: 2000 + 1000 + 20000 });
+    // 20,000 anniversary SP alone reaches Silver
+    expect(r.projection.tier.tier).toBe('silver');
   });
 });

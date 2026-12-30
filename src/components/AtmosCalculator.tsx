@@ -29,6 +29,7 @@ import CommunityBonuses from './CommunityBonuses/CommunityBonuses';
 import PartnerEarnings from './PartnerEarnings/PartnerEarnings';
 import CardSelector from './CreditCardCalculator/CardSelector';
 import CardSpendingInputs from './CreditCardCalculator/CardSpendingInputs';
+import { baseCardId, nextInstanceKey } from './CreditCardCalculator/cardInstances';
 import EarningsSummary from './CreditCardCalculator/EarningsSummary';
 import StatusProgressBar from './StatusProgressBar/StatusProgressBar';
 import SupportFooter from './SupportFooter/SupportFooter';
@@ -64,7 +65,10 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
 
   const member = useMemo(() => ({ earnChoice, elite, community }), [earnChoice, elite, community]);
   const cardSpends = useMemo(
-    () => selectedCardIds.filter((id) => CARD_MAP[id]).map((id) => spendMap[id] ?? newCardSpend(id)),
+    () =>
+      selectedCardIds
+        .filter((key) => CARD_MAP[baseCardId(key)])
+        .map((key) => ({ ...(spendMap[key] ?? newCardSpend(baseCardId(key))), cardId: baseCardId(key), instanceId: key })),
     [selectedCardIds, spendMap],
   );
 
@@ -123,7 +127,7 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
     setSelectedCardIds(ids);
     setSpendMap((prev) => {
       const next = { ...prev };
-      for (const id of ids) if (!next[id]) next[id] = newCardSpend(id);
+      for (const key of ids) if (!next[key]) next[key] = { ...newCardSpend(baseCardId(key)), instanceId: key };
       return next;
     });
   }
@@ -204,11 +208,15 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
           <div className="flex flex-col gap-4">
             {cardSpends.map((spend, i) => (
               <CardSpendingInputs
-                key={spend.cardId}
+                key={spend.instanceId ?? spend.cardId}
                 card={CARD_MAP[spend.cardId]}
                 spend={spend}
                 result={summary.cards[i]}
-                onChange={(s) => setSpendMap((prev) => ({ ...prev, [s.cardId]: s }))}
+                instanceNumber={selectedCardIds.filter((k) => baseCardId(k) === spend.cardId).indexOf(spend.instanceId!) + 1}
+                instanceCount={selectedCardIds.filter((k) => baseCardId(k) === spend.cardId).length}
+                onAddAnother={() => handleCardChange([...selectedCardIds, nextInstanceKey(selectedCardIds, spend.cardId)])}
+                onRemoveInstance={() => handleCardChange(selectedCardIds.filter((k) => k !== spend.instanceId))}
+                onChange={(s) => setSpendMap((prev) => ({ ...prev, [s.instanceId ?? s.cardId]: s }))}
               />
             ))}
           </div>

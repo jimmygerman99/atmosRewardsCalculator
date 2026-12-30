@@ -34,7 +34,15 @@ export default function ResultsRecap({ member, legs, cards, summary }: Props) {
     { label: 'Partners', value: nonAir.points + nonAir.statusPoints > 0 ? 'Added' : 'None yet', href: '#partners', pts: nonAir.points, sp: nonAir.statusPoints },
     {
       label: 'Cards',
-      value: cards.length ? cards.map((c) => CARD_MAP[c.cardId]?.name.replace('Atmos Rewards ', '')).join(', ') : 'None selected',
+      value: cards.length
+        ? [...new Set(cards.map((c) => c.cardId))]
+            .map((id) => {
+              const n = cards.filter((c) => c.cardId === id).length;
+              const name = CARD_MAP[id]?.name.replace('Atmos Rewards ', '') ?? id;
+              return n > 1 ? `${n}× ${name}` : name;
+            })
+            .join(', ')
+        : 'None selected',
       href: '#cards',
       pts: summary.cardTotal.points,
       sp: summary.cardTotal.statusPoints,

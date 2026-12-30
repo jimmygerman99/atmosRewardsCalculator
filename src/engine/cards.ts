@@ -172,6 +172,11 @@ export const BILT_RENT_ANNUAL_CAP = 50_000;
 
 export interface CardSpend {
   cardId: string;
+  /**
+   * CC-MULTI-01 — distinguishes two accounts of the same card (e.g. 'summit' and 'summit#2').
+   * Each account earns on its own spend and gets its own anniversary benefits.
+   */
+  instanceId?: string;
   /** Annual $ by category id. */
   categorySpend: Record<string, number>;
   /** Annual $ on everything else. */

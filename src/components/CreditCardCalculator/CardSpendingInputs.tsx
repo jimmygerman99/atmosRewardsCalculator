@@ -6,6 +6,11 @@ interface Props {
   spend: CardSpend;
   result: CardResult;
   onChange: (spend: CardSpend) => void;
+  /** 1-based position among accounts of the same card, and how many there are (CC-MULTI-01). */
+  instanceNumber?: number;
+  instanceCount?: number;
+  onAddAnother?: () => void;
+  onRemoveInstance?: () => void;
 }
 
 function Toggle({ checked, onChange, title, badge, note }: { checked: boolean; onChange: (v: boolean) => void; title: string; badge?: string; note?: string }) {
@@ -21,7 +26,7 @@ function Toggle({ checked, onChange, title, badge, note }: { checked: boolean; o
   );
 }
 
-export default function CardSpendingInputs({ card, spend, result, onChange }: Props) {
+export default function CardSpendingInputs({ card, spend, result, onChange, instanceNumber = 1, instanceCount = 1, onAddAnother, onRemoveInstance }: Props) {
   const spLabel = card.statusPointDivisor > 0 ? `1 status pt per $${card.statusPointDivisor}` : 'No status points';
   const hasAnniversary = card.anniversaryStatusPoints > 0 || card.anniversaryPointTiers.length > 0;
 
@@ -29,7 +34,10 @@ export default function CardSpendingInputs({ card, spend, result, onChange }: Pr
     <div className="subcard sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h3 className="font-display text-lg font-semibold text-heading">{card.name}</h3>
+          <h3 className="font-display text-lg font-semibold text-heading">
+            {card.name}
+            {instanceCount > 1 && <span className="pill ml-2 bg-mist text-slate-soft align-middle">Card {instanceNumber}</span>}
+          </h3>
           <p className="text-xs text-slate-soft">
             {card.issuer}
             {card.annualFee !== null && ` · $${card.annualFee}/yr`} · {spLabel}
@@ -117,6 +125,25 @@ export default function CardSpendingInputs({ card, spend, result, onChange }: Pr
           )}
         </div>
       )}
+      {(card.kind === 'credit' && onAddAnother) || (instanceCount > 1 && onRemoveInstance) ? (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line/8 pt-3">
+          {card.kind === 'credit' && onAddAnother && instanceNumber === instanceCount ? (
+            <button
+              onClick={onAddAnother}
+              className="flex items-center gap-2 rounded-full border border-dashed border-lagoon/50 bg-field/70 px-4 py-2 text-sm font-semibold text-link transition-colors hover:border-lagoon hover:bg-field cursor-pointer"
+            >
+              <span className="text-lg leading-none">+</span> Add {instanceCount > 1 ? 'another' : 'a second'} {card.name.replace('Atmos Rewards ', '')}
+            </button>
+          ) : (
+            <span />
+          )}
+          {instanceCount > 1 && onRemoveInstance && (
+            <button onClick={onRemoveInstance} className="text-xs font-semibold text-hibiscus/90 hover:text-hibiscus cursor-pointer">
+              Remove this card
+            </button>
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

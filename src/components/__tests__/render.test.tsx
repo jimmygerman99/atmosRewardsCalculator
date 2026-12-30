@@ -81,6 +81,18 @@ describe('UI smoke tests', () => {
     }
   }
 
+  it('renders a second account of a card with its own label and remove button', () => {
+    const card = CARDS.find((c) => c.id === 'summit')!;
+    const spend = { ...newCardSpend('summit'), instanceId: 'summit#2' };
+    const html = renderToString(
+      <CardSpendingInputs card={card} spend={spend} result={calcCard(card, spend)} onChange={noop} instanceNumber={2} instanceCount={2} onAddAnother={noop} onRemoveInstance={noop} />,
+    );
+    const text = html.replaceAll('<!-- -->', '');
+    expect(text).toContain('Card 2');
+    expect(text).toContain('Remove this card');
+    expect(text).toContain('Add another Summit');
+  });
+
   it('renders inputs for every card', () => {
     for (const card of CARDS) {
       const spend = { ...newCardSpend(card.id), otherSpend: 120_000, boaPreferred: true };
