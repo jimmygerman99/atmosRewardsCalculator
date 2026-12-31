@@ -123,7 +123,7 @@ export default function PartnerEarnings({ spend, result, carRentalPointsPerRenta
       {on('hotels') && (
         <Category icon="🏨" label="Hotels" description="1 pt + 1 status pt per $1 booked through Alaska/Hawaiian" points={c.hotels.points} statusPoints={c.hotels.statusPoints}>
           <NumberInput label="Stays booked via Alaska / Hawaiian" prefix="$" value={spend.hotelViaAlaskaDollars} onChange={set('hotelViaAlaskaDollars')} />
-          <NumberInput label="Aspen Hotels (booked direct)" prefix="$" value={spend.aspenDollars} onChange={set('aspenDollars')} hint="5 pts/$ + your elite bonus, 1 SP/$" />
+          <NumberInput label="Aspen Hotels (booked direct)" prefix="$" value={spend.aspenDollars} onChange={set('aspenDollars')} hint="5 pts per $1 plus your status bonus, and 1 status point per $1" />
           <NumberInput label="Points from other hotel partners" integer value={spend.otherHotelPoints} onChange={set('otherHotelPoints')} />
         </Category>
       )}

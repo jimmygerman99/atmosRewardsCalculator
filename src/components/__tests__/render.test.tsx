@@ -179,7 +179,7 @@ describe('UI smoke tests', () => {
       <FlightLegRow leg={leg} result={result} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />,
     ).replaceAll('<!-- -->', '');
     expect(text).toContain('Fare before taxes (round-trip total)');
-    expect(text).toContain('not doubled');
+    expect(text).not.toContain('not doubled');
   });
 
   it('shows one fare box that includes surcharges, and paid seats only where they earn (FL-P-02)', () => {

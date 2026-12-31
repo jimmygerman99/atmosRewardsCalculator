@@ -25,11 +25,11 @@ const METHODS = [
 ];
 
 const RULES = [
-  'Saver (X) and partner Basic Economy fares earn nothing under any method.',
-  'No more class-of-service bonuses or 500-point minimum on short flights.',
-  'Elite bonus (+25% to +150%) applies to base flight points only — never to status points.',
-  'Partner flights booked outside Alaska/Hawaiian (not a 027 or 001 ticket) can’t use 5/$ — they earn a % of distance.',
-  'Credit cards and non-air partners earn the same no matter which method you choose.',
+  'Saver fares and partner airlines’ Basic Economy fares don’t earn anything.',
+  'No more extra points for pricier fares, and no 500-point minimum on short flights.',
+  'Your status bonus (25% to 150% extra) adds to flight points, not to status points.',
+  'Partner flights booked on the partner’s own site can’t earn by price paid. They earn a share of the distance instead.',
+  'Credit cards and other partners (hotels, Lyft, dining and more) earn the same whichever method you choose.',
   'Status points reset every January 1. Silver 20K · Gold 40K · Platinum 80K · Titanium 135K.',
 ];
 

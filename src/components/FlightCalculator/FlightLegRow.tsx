@@ -77,17 +77,16 @@ const OWN_CABINS: { value: PartnerCabin; label: string }[] = [
 
 /** Plain-English notes for rules worth calling out on a row. */
 const RULE_NOTES: Record<string, { text: string; tone: 'warn' | 'info' | 'bonus' }> = {
-  'FL-X-01': { text: 'Saver fares earn no points or status points (they still count for the Bonus Points Challenge).', tone: 'warn' },
-  'FL-X-02': { text: 'Partner Basic Economy earns no points or status points.', tone: 'warn' },
-  'FL-PT-06': { text: 'Korean Air booked on a partner site earns nothing — book through alaskaair.com to earn.', tone: 'warn' },
-  'FL-PT-07': { text: 'Booked on the partner’s own site: earns points but no status points.', tone: 'warn' },
-  'FL-A-05': { text: 'Only award tickets booked with Atmos points (027 ticket) earn status points.', tone: 'warn' },
-  'FL-P-05': { text: 'Package with no disclosed fare — earns by distance instead of price paid.', tone: 'info' },
-  'COM-HK-01': { text: 'Huakaʻi: +50% points & status points between the Hawaiian Islands.', tone: 'bonus' },
-  'COM-GL-01': { text: 'Global Locals: +10% status points on this international flight.', tone: 'bonus' },
-  'A-COMPLETED': { text: 'Completed trips are already in your “status points so far”, so they aren’t added again.', tone: 'info' },
-  'A-RT-PRICE': { text: 'Round trip under price paid: earns on the total you entered for both directions (not doubled).', tone: 'info' },
-  'FL-E-04': { text: 'Trip status applied — this flight earns that tier’s elite bonus (trip status lasts 14 days).', tone: 'bonus' },
+  'FL-X-01': { text: 'Saver fares don’t earn points or status points.', tone: 'warn' },
+  'FL-X-02': { text: 'Basic Economy on this airline doesn’t earn points or status points.', tone: 'warn' },
+  'FL-PT-06': { text: 'Korean Air flights only earn when booked on alaskaair.com.', tone: 'warn' },
+  'FL-PT-07': { text: 'Booked on this airline’s own site: you earn points but no status points.', tone: 'warn' },
+  'FL-A-05': { text: 'Award tickets only earn status points when booked with Atmos points.', tone: 'warn' },
+  'FL-P-05': { text: 'No fare shown for this package, so it earns by distance.', tone: 'info' },
+  'COM-HK-01': { text: 'Huakaʻi: 50% extra points and status points on flights between the Hawaiian Islands.', tone: 'bonus' },
+  'COM-GL-01': { text: 'Global Locals: 10% extra status points on this international flight.', tone: 'bonus' },
+  'A-COMPLETED': { text: 'Flights you’ve already taken are counted in your status points so far, so they aren’t added twice.', tone: 'info' },
+  'FL-E-04': { text: 'You earn bonus points at this status level on this flight.', tone: 'bonus' },
 };
 const TIER_ORDER: EliteTier[] = ['none', 'silver', 'gold', 'platinum', 'titanium'];
 const TIER_NAME: Record<EliteTier, string> = { none: 'No status', silver: 'Silver', gold: 'Gold', platinum: 'Platinum', titanium: 'Titanium' };
@@ -104,10 +103,10 @@ const fmtDate = (iso: string) =>
 const TONE = { warn: 'text-amber-600 dark:text-amber-300', info: 'text-lagoon', bonus: 'text-status' };
 
 function stockOptions(airlineGroup: string, carrier: string): { value: TicketStock; label: string }[] {
-  if (airlineGroup === 'own') return [{ value: '027', label: 'Alaska / Hawaiian (027 ticket)' }];
-  const opts: { value: TicketStock; label: string }[] = [{ value: '027', label: 'alaskaair.com / Hawaiian (027 ticket)' }];
-  if (carrier === 'american') opts.push({ value: '001', label: 'American Airlines (001 ticket)' });
-  else opts.push({ value: 'other', label: 'Partner’s site / elsewhere' });
+  if (airlineGroup === 'own') return [{ value: '027', label: 'Alaska or Hawaiian' }];
+  const opts: { value: TicketStock; label: string }[] = [{ value: '027', label: 'alaskaair.com or Hawaiian' }];
+  if (carrier === 'american') opts.push({ value: '001', label: 'American Airlines' });
+  else opts.push({ value: 'other', label: 'The airline’s own site or elsewhere' });
   return opts;
 }
 
