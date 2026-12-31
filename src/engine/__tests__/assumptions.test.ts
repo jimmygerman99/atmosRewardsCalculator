@@ -96,6 +96,21 @@ describe('K. Assumptions', () => {
     expect(calculateAll({ ...base, challengeAlreadyVisited: 0, challengePlanned: 20 }).challenge).toMatchObject({ count: 10, points: 10000 });
   });
 
+  it('A-RT-PRICE: round trip under price paid uses the entered total once; other bases still double', () => {
+    const rt = { roundTrip: true, baseFare: 400 };
+    // $400 round-trip fare → 2,000 points / SP (not 4,000)
+    expect(calcFlight(seg(954, rt), member({ earnChoice: 'price' }))).toMatchObject({ points: 2000, statusPoints: 2000 });
+    // Gold: +50% of the 2,000 base, still not doubled
+    expect(calcFlight(seg(954, rt), member({ earnChoice: 'price', elite: 'gold' })).points).toBe(3000);
+    // Award, 50,000 pts for the round trip → 2,500 SP (not 5,000)
+    expect(calcFlight(seg(954, { roundTrip: true, fareType: 'award', pointsRedeemed: 50000 }), member({ earnChoice: 'price' })).statusPoints).toBe(2500);
+    // Distance and segment still double: you fly it twice
+    expect(calcFlight(seg(954, rt), member({ earnChoice: 'distance' })).points).toBe(1908);
+    expect(calcFlight(seg(954, rt), member({ earnChoice: 'segment' })).points).toBe(1000);
+    // Partner % chart (booked elsewhere) is distance-based, so it doubles too
+    expect(calcFlight(seg(1000, { ...rt, carrier: 'partner', ticketStock: 'other', cabin: 'economy' }), member({ earnChoice: 'price' })).points).toBe(1000);
+  });
+
   it('A-CHALLENGE-PRIOR: already-visited destinations set the position; only new ones count as earnings', () => {
     const r = calculateAll({
       member: member({ community: 'culinary' }),

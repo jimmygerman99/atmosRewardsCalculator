@@ -184,8 +184,10 @@ export function calcFlight(seg: FlightSegment, member: Member): FlightResult {
     if (communityBonusStatusPoints > 0) rules.push('COM-GL-01');
   }
 
-  // 7 ── Sum; round trip doubles every component
-  const k = seg.roundTrip ? 2 : 1;
+  // 7 ── Sum. A round trip doubles distance- and segment-based earnings, but under price paid
+  //      the fare / points redeemed entered are the round-trip TOTAL, so they aren't doubled (A-RT-PRICE).
+  const k = seg.roundTrip && basis !== 'price' ? 2 : 1;
+  if (seg.roundTrip && basis === 'price') rules.push('A-RT-PRICE');
   const points = basePoints + classBonusPoints + eliteBonusPoints + communityBonusPoints;
   const statusPoints = baseStatusPoints + communityBonusStatusPoints;
   return {

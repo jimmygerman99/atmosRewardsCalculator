@@ -48,6 +48,7 @@ const RULE_NOTES: Record<string, { text: string; tone: 'warn' | 'info' | 'bonus'
   'FL-P-05': { text: 'Package with no disclosed fare — earns by distance instead of price paid.', tone: 'info' },
   'COM-HK-01': { text: 'Huakaʻi: +50% points & status points between the Hawaiian Islands.', tone: 'bonus' },
   'COM-GL-01': { text: 'Global Locals: +10% status points on this international flight.', tone: 'bonus' },
+  'A-RT-PRICE': { text: 'Round trip under price paid: earns on the total you entered for both directions (not doubled).', tone: 'info' },
   'FL-E-04': { text: 'Trip status applied — this flight earns that tier’s elite bonus (trip status lasts 14 days).', tone: 'bonus' },
 };
 const TIER_ORDER: EliteTier[] = ['none', 'silver', 'gold', 'platinum', 'titanium'];
@@ -86,6 +87,8 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
     ? 'Booked outside Alaska, price paid earns this % of distance instead of 5 pts per $1.'
     : 'Cabin counts through the fare you paid — enter it above. Paid Premium/First upgrades earn 5 pts per $1 too.';
   const showRedeemed = earnChoice === 'price' && award && leg.ticketStock === '027';
+  // A-RT-PRICE — on a round trip, price-paid inputs are the total for both directions (not doubled).
+  const rtTotal = leg.roundTrip ? ' (round-trip total)' : '';
 
   function changeAirline(id: string) {
     const a = AIRLINE_MAP[id];
@@ -278,11 +281,23 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
 
         {showPriceInputs && (
           <>
-            <NumberInput label="Base fare" prefix="$" value={leg.baseFare} onChange={(n) => onChange({ ...leg, baseFare: n })} hint="Before taxes & government fees" />
-            <NumberInput label="Carrier surcharges" prefix="$" value={leg.carrierSurcharges} onChange={(n) => onChange({ ...leg, carrierSurcharges: n })} hint="Carrier-imposed fees (not government taxes)" />
+            <NumberInput
+              label={`Base fare${rtTotal}`}
+              prefix="$"
+              value={leg.baseFare}
+              onChange={(n) => onChange({ ...leg, baseFare: n })}
+              hint={leg.roundTrip ? 'Total for both directions, before taxes & government fees' : 'Before taxes & government fees'}
+            />
+            <NumberInput
+              label={`Carrier surcharges${rtTotal}`}
+              prefix="$"
+              value={leg.carrierSurcharges}
+              onChange={(n) => onChange({ ...leg, carrierSurcharges: n })}
+              hint="Carrier-imposed fees (not government taxes)"
+            />
             {(leg.carrier === 'alaska' || leg.carrier === 'hawaiian') && (
               <NumberInput
-                label="Paid seats / upgrades"
+                label={`Paid seats / upgrades${rtTotal}`}
                 prefix="$"
                 value={leg.paidSeatsUpgrades}
                 onChange={(n) => onChange({ ...leg, paidSeatsUpgrades: n })}
@@ -320,7 +335,7 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
 
         {showRedeemed && (
           <NumberInput
-            label="Points redeemed"
+            label={`Points redeemed${rtTotal}`}
             step={1000}
             integer
             value={leg.pointsRedeemed}

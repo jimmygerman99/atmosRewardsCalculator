@@ -93,6 +93,17 @@ describe('UI smoke tests', () => {
     expect(text).toContain('Add another Summit');
   });
 
+  it('labels price-paid inputs as the round-trip total on a round trip (A-RT-PRICE)', () => {
+    const leg = { ...newLeg(), origin: 'SEA', destination: 'LAX', baseFare: 400, roundTrip: true };
+    const result = calcFlight(leg, { earnChoice: 'price', elite: 'none', community: 'none' });
+    expect(result.points).toBe(2000);
+    const text = renderToString(
+      <FlightLegRow leg={leg} result={result} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onChange={noop} onRemove={noop} />,
+    ).replaceAll('<!-- -->', '');
+    expect(text).toContain('Base fare (round-trip total)');
+    expect(text).toContain('not doubled');
+  });
+
   it('renders inputs for every card', () => {
     for (const card of CARDS) {
       const spend = { ...newCardSpend(card.id), otherSpend: 120_000, boaPreferred: true };
