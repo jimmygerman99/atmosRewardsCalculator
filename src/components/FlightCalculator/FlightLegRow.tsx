@@ -17,6 +17,39 @@ import {
 import NumberInput from '../shared/NumberInput';
 import AirportInput from './AirportInput';
 import { tripStatus, type FlightLeg } from './flightLeg';
+import { useState } from 'react';
+
+/**
+ * Trip count field (1–365). While editing, the box may be empty, so "1" can be cleared and
+ * replaced with "5"; any valid number applies immediately, and an empty box goes back to 1 on blur.
+ */
+function TimesInput({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null); // null = not editing → show value
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      aria-label="Times"
+      value={draft ?? String(value)}
+      onFocus={(e) => {
+        setDraft(String(value));
+        e.currentTarget.select();
+      }}
+      onChange={(e) => {
+        const digits = e.target.value.replace(/\D/g, '').slice(0, 3);
+        setDraft(digits);
+        const n = Number(digits);
+        if (digits !== '' && n >= 1) onChange(Math.min(365, n));
+      }}
+      onBlur={() => {
+        if (!draft || Number(draft) < 1) onChange(1);
+        setDraft(null);
+      }}
+      className="field num"
+    />
+  );
+}
 
 interface Props {
   leg: FlightLeg;
@@ -92,12 +125,40 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
   // same in every cabin; award status points don't depend on cabin) — so only ask then.
   const showCabin = earnChoice === 'price' && leg.fareType === 'cash' && !leg.undisclosedPackageFare;
   const cabinAffectsEarning = showCabin && otherStock;
-  const cabinHint = cabinAffectsEarning
-    ? 'Booked outside Alaska, price paid earns this % of distance instead of 5 pts per $1.'
-    : 'Cabin counts through the fare you paid — enter it above. Paid Premium/First upgrades earn 5 pts per $1 too.';
   const showRedeemed = earnChoice === 'price' && award && leg.ticketStock === '027';
   // A-RT-PRICE — on a round trip, price-paid inputs are the total for both directions (not doubled).
   const rtTotal = leg.roundTrip ? ' (round-trip total)' : '';
+  const cabinSelect = (
+    <div>
+      <label className="field-label">Cabin</label>
+      <select value={leg.cabin} onChange={(e) => onChange({ ...leg, cabin: e.target.value as PartnerCabin })} className="field">
+        {own
+          ? OWN_CABINS.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))
+          : CABINS.map((c) => (
+              <option key={c} value={c}>
+                {PARTNER_CABIN_LABELS[c]}
+                {cabinAffectsEarning ? ` — ${Math.round(PARTNER_CHART[c].statusPoints * 100)}% of miles` : ''}
+              </option>
+            ))}
+      </select>
+      {cabinAffectsEarning && <p className="hint">Booked elsewhere, price paid earns this % of distance.</p>}
+    </div>
+  );
+  // "More options": the less common fields. Count the ones that are set, and start open if any are.
+  const moreSet = [
+    showPriceInputs && leg.carrierSurcharges > 0,
+    showPriceInputs && leg.paidSeatsUpgrades > 0,
+    showCabin && !cabinAffectsEarning && leg.cabin !== 'economy',
+    !!leg.statusOverride,
+    leg.distanceOverride !== undefined,
+    !!leg.note,
+    leg.undisclosedPackageFare,
+  ].filter(Boolean).length;
+  const [showMore, setShowMore] = useState(moreSet > 0);
 
   function changeAirline(id: string) {
     const a = AIRLINE_MAP[id];
@@ -243,13 +304,9 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
+        <div className={own ? 'sm:col-span-2' : ''}>
           <label className="field-label">Airline</label>
-          <select
-            value={airline.id}
-            onChange={(e) => changeAirline(e.target.value)}
-            className="field"
-          >
+          <select value={airline.id} onChange={(e) => changeAirline(e.target.value)} className="field">
             {(Object.keys(GROUP_LABELS) as (keyof typeof GROUP_LABELS)[]).map((g) => (
               <optgroup key={g} label={GROUP_LABELS[g]}>
                 {AIRLINES.filter((a) => a.group === g).map((a) => (
@@ -262,59 +319,25 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
           </select>
         </div>
 
-        <div>
-          <label className="field-label">Booked through</label>
-          <select
-            value={leg.ticketStock}
-            disabled={own}
-            onChange={(e) => onChange({ ...leg, ticketStock: e.target.value as TicketStock })}
-            className="field"
-          >
-            {stockOptions(airline.group, airline.carrier).map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {(tripOptions.length > 0 || leg.statusOverride) && (
-          <div className="col-span-full sm:col-span-1">
-            <label className="field-label">Status on this flight</label>
-            <select
-              value={leg.statusOverride ?? ''}
-              onChange={(e) => onChange({ ...leg, statusOverride: (e.target.value || undefined) as EliteTier | undefined })}
-              className="field"
-            >
-              <option value="">My status ({TIER_NAME[memberElite]})</option>
-              {tripOptions.map((o) => (
-                <option key={o.tier} value={o.tier}>
+        {!own && (
+          <div>
+            <label className="field-label">Booked through</label>
+            <select value={leg.ticketStock} onChange={(e) => onChange({ ...leg, ticketStock: e.target.value as TicketStock })} className="field">
+              {stockOptions(airline.group, airline.carrier).map((o) => (
+                <option key={o.value} value={o.value}>
                   {o.label}
                 </option>
               ))}
             </select>
-            <p className="hint">Using a milestone “Try status for a trip” or a gifted trip status? Pick it for the flights in that 14-day window.</p>
           </div>
         )}
 
-        <div className="col-span-full grid grid-cols-2 sm:grid-cols-[1fr_1fr_8rem] gap-3">
-          <AirportInput label="From" value={leg.origin} onChange={(iata) => onChange({ ...leg, origin: iata })} />
-          <AirportInput label="To" value={leg.destination} onChange={(iata) => onChange({ ...leg, destination: iata })} />
-          <div className="col-span-2 sm:col-span-1">
-            <NumberInput
-              label="Distance"
-              suffix="mi"
-              integer
-              value={leg.distanceOverride ?? 0}
-              placeholder={computed ? String(computed) : 'auto'}
-              onChange={(n) => onChange({ ...leg, distanceOverride: n > 0 ? n : undefined })}
-            />
-          </div>
-        </div>
+        <AirportInput label="From" value={leg.origin} onChange={(iata) => onChange({ ...leg, origin: iata })} />
+        <AirportInput label="To" value={leg.destination} onChange={(iata) => onChange({ ...leg, destination: iata })} />
 
-        <div className="col-span-full grid grid-cols-2 sm:grid-cols-[1fr_7rem_1fr] gap-3">
+        <div className="col-span-full grid grid-cols-2 sm:grid-cols-[1fr_6rem_1fr] gap-3">
           <div className="col-span-2 sm:col-span-1">
-            <label className="field-label">{times > 1 ? 'First flight date' : 'Flight date'} (optional)</label>
+            <label className="field-label">{times > 1 ? 'First flight date' : 'Date'} (optional)</label>
             <input
               type="date"
               value={leg.date ?? ''}
@@ -326,21 +349,12 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
           </div>
           <div>
             <label className="field-label">Times</label>
-            <input
-              type="number"
-              min={1}
-              max={365}
-              inputMode="numeric"
+            <TimesInput
               value={times}
-              onWheel={(e) => e.currentTarget.blur()}
-              onChange={(e) => {
-                const n = Math.min(365, Math.max(1, Math.floor(Number(e.target.value) || 1)));
-                onChange({ ...leg, repeat: n > 1 ? { times: n, every: leg.repeat?.every ?? 'spread' } : undefined });
-              }}
-              className="field num"
+              onChange={(n) => onChange({ ...leg, repeat: n > 1 ? { times: n, every: leg.repeat?.every ?? 'spread' } : undefined })}
             />
           </div>
-          {times > 1 ? (
+          {times > 1 && (
             <div>
               <label className="field-label">How often</label>
               <select
@@ -355,103 +369,102 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
                 ))}
               </select>
             </div>
-          ) : (
-            <p className="hint self-end pb-2">Fly this route often? Set Times (e.g. 5) instead of adding it again.</p>
           )}
-          <div className="col-span-full">
-            <label className="field-label">Note (optional)</label>
-            <input
-              type="text"
-              maxLength={80}
-              value={leg.note ?? ''}
-              placeholder="e.g. Client visit, Mom’s birthday"
-              onChange={(e) => onChange({ ...leg, note: e.target.value || undefined })}
-              className="field"
-            />
-          </div>
           {result.outsideTrips > 0 && (
             <p className="col-span-full text-xs text-amber-600 dark:text-amber-300">
-              {result.outsideTrips} trip{result.outsideTrips > 1 ? 's fall' : ' falls'} outside {PLAN_YEAR}, so {result.outsideTrips > 1 ? 'they don’t' : 'it doesn’t'} count — status points reset every January 1.
+              {result.outsideTrips} trip{result.outsideTrips > 1 ? 's fall' : ' falls'} outside {PLAN_YEAR}, so {result.outsideTrips > 1 ? 'they don’t' : 'it doesn’t'} count.
             </p>
           )}
         </div>
 
         {showPriceInputs && (
-          <>
-            <NumberInput
-              label={`Base fare${rtTotal}`}
-              prefix="$"
-              value={leg.baseFare}
-              onChange={(n) => onChange({ ...leg, baseFare: n })}
-              hint={leg.roundTrip ? 'Total for both directions, before taxes & government fees' : 'Before taxes & government fees'}
-            />
-            <NumberInput
-              label={`Carrier surcharges${rtTotal}`}
-              prefix="$"
-              value={leg.carrierSurcharges}
-              onChange={(n) => onChange({ ...leg, carrierSurcharges: n })}
-              hint="Carrier-imposed fees (not government taxes)"
-            />
-            {(leg.carrier === 'alaska' || leg.carrier === 'hawaiian') && (
-              <NumberInput
-                label={`Paid seats / upgrades${rtTotal}`}
-                prefix="$"
-                value={leg.paidSeatsUpgrades}
-                onChange={(n) => onChange({ ...leg, paidSeatsUpgrades: n })}
-                hint="Premium Class, Exit Row, Main Preferred, First upgrades"
-              />
-            )}
-            <p className="text-xs text-slate-soft self-end pb-2">Bags, service fees and taxes don’t earn.</p>
-          </>
-        )}
-
-        {showCabin && (
-          <div>
-            <label className="field-label">Cabin</label>
-            <select
-              value={leg.cabin}
-              onChange={(e) => onChange({ ...leg, cabin: e.target.value as PartnerCabin })}
-              className="field"
-            >
-              {own
-                ? OWN_CABINS.map((c) => (
-                    <option key={c.value} value={c.value}>
-                      {c.label}
-                    </option>
-                  ))
-                : CABINS.map((c) => (
-                    <option key={c} value={c}>
-                      {PARTNER_CABIN_LABELS[c]}
-                      {cabinAffectsEarning ? ` — ${Math.round(PARTNER_CHART[c].statusPoints * 100)}% of miles` : ''}
-                    </option>
-                  ))}
-            </select>
-            <p className={`hint ${cabinAffectsEarning ? 'text-link' : ''}`}>{cabinHint}</p>
-          </div>
-        )}
-
-        {showRedeemed && (
           <NumberInput
-            label={`Points redeemed${rtTotal}`}
-            step={1000}
-            integer
-            value={leg.pointsRedeemed}
-            onChange={(n) => onChange({ ...leg, pointsRedeemed: n })}
-            hint="1 status point per 20 points redeemed. Awards earn no redeemable points."
+            label={`Base fare${rtTotal}`}
+            prefix="$"
+            value={leg.baseFare}
+            onChange={(n) => onChange({ ...leg, baseFare: n })}
+            hint="Before taxes & government fees"
           />
         )}
 
-        {earnChoice === 'price' && leg.fareType === 'cash' && !otherStock && (
-          <label className="col-span-full flex items-center gap-2 text-xs text-slate-soft cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={leg.undisclosedPackageFare}
-              onChange={(e) => onChange({ ...leg, undisclosedPackageFare: e.target.checked })}
-              className="w-3.5 h-3.5 accent-lagoon"
-            />
-            Vacation package with no fare shown (e.g. Costco Travel) — earns by distance
-          </label>
+        {showRedeemed && (
+          <NumberInput label={`Points redeemed${rtTotal}`} step={1000} integer value={leg.pointsRedeemed} onChange={(n) => onChange({ ...leg, pointsRedeemed: n })} />
         )}
+
+        {cabinAffectsEarning && cabinSelect}
+      </div>
+
+      {/* Less common fields — hidden until needed */}
+      <div className="mt-3">
+          <button
+            onClick={() => setShowMore((v) => !v)}
+            aria-expanded={showMore}
+            className="flex items-center gap-1.5 text-xs font-semibold text-link hover:underline cursor-pointer"
+          >
+            {showMore ? 'Fewer options' : 'More options'}
+            {moreSet > 0 && <span className="pill bg-lagoon/15 text-link">{moreSet} set</span>}
+            <svg viewBox="0 0 20 20" className={`h-3.5 w-3.5 transition-transform ${showMore ? 'rotate-180' : ''}`} fill="currentColor" aria-hidden="true">
+              <path d="M5.2 7.7a.75.75 0 0 1 1.06.04L10 11.6l3.74-3.86a.75.75 0 1 1 1.08 1.04l-4.28 4.42a.75.75 0 0 1-1.08 0L5.16 8.78a.75.75 0 0 1 .04-1.06Z" />
+            </svg>
+          </button>
+          {showMore && (
+            <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line/10 bg-paper-2/60 p-3 sm:grid-cols-2">
+              {showPriceInputs && (
+                <NumberInput label={`Carrier surcharges${rtTotal}`} prefix="$" value={leg.carrierSurcharges} onChange={(n) => onChange({ ...leg, carrierSurcharges: n })} />
+              )}
+              {showPriceInputs && (leg.carrier === 'alaska' || leg.carrier === 'hawaiian') && (
+                <NumberInput label={`Paid seats / upgrades${rtTotal}`} prefix="$" value={leg.paidSeatsUpgrades} onChange={(n) => onChange({ ...leg, paidSeatsUpgrades: n })} />
+              )}
+              {showCabin && !cabinAffectsEarning && cabinSelect}
+              {(tripOptions.length > 0 || leg.statusOverride) && (
+                <div>
+                  <label className="field-label">Status on this flight</label>
+                  <select
+                    value={leg.statusOverride ?? ''}
+                    onChange={(e) => onChange({ ...leg, statusOverride: (e.target.value || undefined) as EliteTier | undefined })}
+                    className="field"
+                  >
+                    <option value="">My status ({TIER_NAME[memberElite]})</option>
+                    {tripOptions.map((o) => (
+                      <option key={o.tier} value={o.tier}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+              <NumberInput
+                label="Distance"
+                suffix="mi"
+                integer
+                value={leg.distanceOverride ?? 0}
+                placeholder={computed ? String(computed) : 'auto'}
+                onChange={(n) => onChange({ ...leg, distanceOverride: n > 0 ? n : undefined })}
+              />
+              <div className="sm:col-span-2">
+                <label className="field-label">Note</label>
+                <input
+                  type="text"
+                  maxLength={80}
+                  value={leg.note ?? ''}
+                  placeholder="e.g. Client visit"
+                  onChange={(e) => onChange({ ...leg, note: e.target.value || undefined })}
+                  className="field"
+                />
+              </div>
+              {earnChoice === 'price' && leg.fareType === 'cash' && !otherStock && (
+                <label className="sm:col-span-2 flex items-center gap-2 text-xs text-slate-soft cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={leg.undisclosedPackageFare}
+                    onChange={(e) => onChange({ ...leg, undisclosedPackageFare: e.target.checked })}
+                    className="w-3.5 h-3.5 accent-lagoon"
+                  />
+                  Vacation package with no fare shown (e.g. Costco Travel)
+                </label>
+              )}
+            </div>
+          )}
       </div>
 
       {notes.map((r) => (

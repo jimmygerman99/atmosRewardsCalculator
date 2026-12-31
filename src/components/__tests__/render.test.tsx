@@ -23,6 +23,7 @@ import FlightLegRow from '../FlightCalculator/FlightLegRow';
 import FlightCalculator from '../FlightCalculator/FlightCalculator';
 import { newLeg } from '../FlightCalculator/flightLeg';
 import PartnerEarnings from '../PartnerEarnings/PartnerEarnings';
+import EarningMethodSelector from '../shared/EarningMethodSelector';
 import StatusProgressBar from '../StatusProgressBar/StatusProgressBar';
 import Timeline from '../Timeline/Timeline';
 
@@ -93,9 +94,13 @@ describe('UI smoke tests', () => {
           const result = planned(leg, { earnChoice, elite: 'gold', community: 'globalLocals' });
           const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
           expect(html).toContain(airline.name);
-          // Cabin is only asked when it can change earnings: price paid on a cash ticket
-          if (earnChoice === 'price' && fareType === 'cash') expect(html).toContain('Cabin');
-          if (earnChoice !== 'price') expect(html).not.toContain('>Cabin<');
+          // Cabin is up front only when it changes earnings (price paid, booked elsewhere);
+          // otherwise it sits behind "More options".
+          if (earnChoice === 'price' && fareType === 'cash' && stock === 'other') expect(html).toContain('>Cabin<');
+          if (stock !== 'other' || earnChoice !== 'price') expect(html).not.toContain('>Cabin<');
+          expect(html).toContain('More options');
+          // Extras are hidden by default
+          for (const hidden of ['Carrier surcharges', 'Status on this flight', '>Note<']) expect(html).not.toContain(hidden);
           // Collapsed view shows the route on one line
           const compact = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open={false} onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
           expect(compact).toContain('SEA → NRT');
@@ -118,7 +123,26 @@ describe('UI smoke tests', () => {
     expect(done).toContain('Completed');
     const open = renderToString(<FlightLegRow leg={leg} result={planned(leg, m)} index={0} earnChoice="distance" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
     expect(open).toContain('How often');
-    expect(open).toContain('Note (optional)');
+    // A note is set, so More options opens on its own and shows it
+    expect(open).toContain('Fewer options');
+    expect(open).toContain('>Note<');
+    expect(open).toContain('Client visits');
+  });
+
+  it('renders the compact earning-method picker', () => {
+    const html = renderToString(<EarningMethodSelector value="distance" onChange={noop} />);
+    for (const s of ['1 pt / mile', '5 pts / $1', '500 / flight', 'What’s the difference?']) expect(html).toContain(s);
+  });
+
+  it('Partners: only chosen categories (or ones with values) show their inputs', () => {
+    const m = { earnChoice: 'distance' as const, elite: 'none' as const, community: 'none' as const };
+    const empty = newNonAirSpend();
+    const blank = renderToString(<PartnerEarnings spend={empty} result={calcNonAir(empty, m, true)} carRentalPointsPerRental={750} community="none" onChange={noop} />);
+    expect(blank).toContain('Which partners do you use?');
+    expect(blank).not.toContain('<input');
+    const lyft = { ...empty, lyftAirportDollars: 300 };
+    const some = renderToString(<PartnerEarnings spend={lyft} result={calcNonAir(lyft, m, true)} carRentalPointsPerRental={750} community="none" onChange={noop} />);
+    expect(some).toContain('<input');
   });
 
   it('renders the flight list toolbar (filter, sort, search, group by month)', () => {
