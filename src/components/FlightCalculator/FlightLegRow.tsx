@@ -128,6 +128,9 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
   const showRedeemed = earnChoice === 'price' && award && leg.ticketStock === '027';
   // A-RT-PRICE — on a round trip, price-paid inputs are the total for both directions (not doubled).
   const rtTotal = leg.roundTrip ? ' (round-trip total)' : '';
+  // FL-P-02 / FL-PT-02 — paid seats/upgrades only earn on Alaska/Hawaiian flights on 027 tickets.
+  const seatsEarn = leg.ticketStock === '027' && (leg.carrier === 'alaska' || leg.carrier === 'hawaiian');
+  const eligibleFare = leg.baseFare + leg.carrierSurcharges + (seatsEarn ? leg.paidSeatsUpgrades : 0);
   const cabinSelect = (
     <div>
       <label className="field-label">Cabin</label>
@@ -150,8 +153,6 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
   );
   // "More options": the less common fields. Count the ones that are set, and start open if any are.
   const moreSet = [
-    showPriceInputs && leg.carrierSurcharges > 0,
-    showPriceInputs && leg.paidSeatsUpgrades > 0,
     showCabin && !cabinAffectsEarning && leg.cabin !== 'economy',
     !!leg.statusOverride,
     leg.distanceOverride !== undefined,
@@ -379,11 +380,17 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
 
         {showPriceInputs && (
           <NumberInput
-            label={`Base fare${rtTotal}`}
+            label={`Fare before taxes${rtTotal}`}
             prefix="$"
-            value={leg.baseFare}
-            onChange={(n) => onChange({ ...leg, baseFare: n })}
-            hint="Before taxes & government fees"
+            value={eligibleFare}
+            // One box for everything that earns (FL-P-02). Older saved flights may still have
+            // surcharges/seats in their own fields; editing folds them into the fare.
+            onChange={(n) => onChange({ ...leg, baseFare: n, carrierSurcharges: 0, paidSeatsUpgrades: 0 })}
+            hint={
+              seatsEarn
+                ? 'Include carrier surcharges and paid seats or upgrades. Leave out taxes and bag fees.'
+                : 'Include carrier surcharges. Leave out taxes and fees.'
+            }
           />
         )}
 
@@ -409,12 +416,6 @@ export default function FlightLegRow({ leg, result, index, earnChoice, memberEli
           </button>
           {showMore && (
             <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line/10 bg-paper-2/60 p-3 sm:grid-cols-2">
-              {showPriceInputs && (
-                <NumberInput label={`Carrier surcharges${rtTotal}`} prefix="$" value={leg.carrierSurcharges} onChange={(n) => onChange({ ...leg, carrierSurcharges: n })} />
-              )}
-              {showPriceInputs && (leg.carrier === 'alaska' || leg.carrier === 'hawaiian') && (
-                <NumberInput label={`Paid seats / upgrades${rtTotal}`} prefix="$" value={leg.paidSeatsUpgrades} onChange={(n) => onChange({ ...leg, paidSeatsUpgrades: n })} />
-              )}
               {showCabin && !cabinAffectsEarning && cabinSelect}
               {(tripOptions.length > 0 || leg.statusOverride) && (
                 <div>

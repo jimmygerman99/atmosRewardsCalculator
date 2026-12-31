@@ -100,7 +100,7 @@ describe('UI smoke tests', () => {
           if (stock !== 'other' || earnChoice !== 'price') expect(html).not.toContain('>Cabin<');
           expect(html).toContain('More options');
           // Extras are hidden by default
-          for (const hidden of ['Carrier surcharges', 'Status on this flight', '>Note<']) expect(html).not.toContain(hidden);
+          for (const hidden of ['Status on this flight', '>Note<']) expect(html).not.toContain(hidden);
           // Collapsed view shows the route on one line
           const compact = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open={false} onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
           expect(compact).toContain('SEA → NRT');
@@ -178,8 +178,26 @@ describe('UI smoke tests', () => {
     const text = renderToString(
       <FlightLegRow leg={leg} result={result} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />,
     ).replaceAll('<!-- -->', '');
-    expect(text).toContain('Base fare (round-trip total)');
+    expect(text).toContain('Fare before taxes (round-trip total)');
     expect(text).toContain('not doubled');
+  });
+
+  it('shows one fare box that includes surcharges, and paid seats only where they earn (FL-P-02)', () => {
+    const m = { earnChoice: 'price' as const, elite: 'none' as const, community: 'none' as const };
+    const row = (leg: FlightSegment & { airlineId: string }) =>
+      renderToString(<FlightLegRow leg={leg} result={planned(leg, m)} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
+    // Older saved flight with separate fields: the box shows the combined eligible amount
+    const alaska = { ...newLeg(), origin: 'SEA', destination: 'LAX', baseFare: 200, carrierSurcharges: 40, paidSeatsUpgrades: 60 };
+    expect(planned(alaska, m).points).toBe(1500);
+    const html = row(alaska);
+    expect(html).toContain('value="300"');
+    expect(html).toContain('paid seats or upgrades');
+    expect(html).not.toContain('>Carrier surcharges');
+    // American on an AA ticket: seats don't earn, so they aren't included
+    const aa = { ...alaska, airlineId: 'american-airlines', carrier: 'american' as const, ticketStock: '001' as const };
+    const aaHtml = row(aa);
+    expect(aaHtml).toContain('value="240"');
+    expect(aaHtml).not.toContain('paid seats');
   });
 
   it('renders inputs for every card', () => {
