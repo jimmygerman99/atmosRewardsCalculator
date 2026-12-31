@@ -6,7 +6,6 @@ import {
   CARDS,
   COMMUNITIES,
   calcCard,
-  calcFlight,
   calcNonAir,
   calculateAll,
   newBalances,
@@ -14,16 +13,25 @@ import {
   newNonAirSpend,
   type EarnChoice,
   type FareType,
+  type FlightSegment,
+  type Member,
 } from '../../engine';
 import AtmosCalculator from '../AtmosCalculator';
 import CardSpendingInputs from '../CreditCardCalculator/CardSpendingInputs';
 import CommunityBonuses from '../CommunityBonuses/CommunityBonuses';
 import FlightLegRow from '../FlightCalculator/FlightLegRow';
+import FlightCalculator from '../FlightCalculator/FlightCalculator';
 import { newLeg } from '../FlightCalculator/flightLeg';
 import PartnerEarnings from '../PartnerEarnings/PartnerEarnings';
 import StatusProgressBar from '../StatusProgressBar/StatusProgressBar';
+import Timeline from '../Timeline/Timeline';
 
 const noop = () => {};
+
+/** Full per-row flight result (trips, dates, completed split) via the engine. */
+function planned(leg: FlightSegment, member: Member, asOf?: string, balances = newBalances()) {
+  return calculateAll({ member, segments: [leg], cards: [], nonAir: newNonAirSpend(), challengeAlreadyVisited: 0, kidsAwardPointsRedeemed: 0, balances, asOf }).flights[0];
+}
 
 describe('UI smoke tests', () => {
   it('renders the homepage for a new visitor, with Start now', () => {
@@ -51,6 +59,22 @@ describe('UI smoke tests', () => {
     }
   });
 
+  it('renders the status timeline with the month each tier is reached', () => {
+    const m = { earnChoice: 'distance' as const, elite: 'none' as const, community: 'none' as const };
+    const summary = calculateAll({
+      member: m,
+      segments: [{ ...newLeg(), distanceOverride: 25000, date: '2027-05-10' }],
+      cards: [],
+      nonAir: newNonAirSpend(),
+      challengeAlreadyVisited: 0,
+      kidsAwardPointsRedeemed: 0,
+      balances: newBalances(),
+    });
+    const html = renderToString(<Timeline summary={summary} />).replaceAll('<!-- -->', '');
+    expect(html).toContain('Status timeline');
+    expect(html).toContain('Silver in May');
+  });
+
   it('renders the results view with the recap and Edit links', () => {
     const html = renderToString(<AtmosCalculator forceRoute="results" />);
     expect(html).toContain('Your 2027 estimate');
@@ -66,20 +90,50 @@ describe('UI smoke tests', () => {
         for (const fareType of fares) {
           const stock = airline.group === 'own' ? '027' : airline.carrier === 'american' ? '001' : 'other';
           const leg = { ...newLeg(), airlineId: airline.id, carrier: airline.carrier, ticketStock: stock, fareType, origin: 'SEA', destination: 'NRT', baseFare: 900 } as const;
-          const result = calcFlight(leg, { earnChoice, elite: 'gold', community: 'globalLocals' });
-          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open onToggle={noop} onChange={noop} onRemove={noop} />);
+          const result = planned(leg, { earnChoice, elite: 'gold', community: 'globalLocals' });
+          const html = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
           expect(html).toContain(airline.name);
           // Cabin is only asked when it can change earnings: price paid on a cash ticket
           if (earnChoice === 'price' && fareType === 'cash') expect(html).toContain('Cabin');
           if (earnChoice !== 'price') expect(html).not.toContain('>Cabin<');
           // Collapsed view shows the route on one line
-          const compact = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open={false} onToggle={noop} onChange={noop} onRemove={noop} />);
+          const compact = renderToString(<FlightLegRow leg={leg} result={result} index={0} earnChoice={earnChoice} memberElite="none" open={false} onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
           expect(compact).toContain('SEA → NRT');
           expect(compact).not.toContain('Booked through');
         }
       });
     }
   }
+
+  it('shows date, ×N, a Completed/Upcoming badge and the note on collapsed rows', () => {
+    const m = { earnChoice: 'distance' as const, elite: 'none' as const, community: 'none' as const };
+    const leg = { ...newLeg(), origin: 'SEA', destination: 'CLE', roundTrip: true, date: '2027-02-10', repeat: { times: 5, every: 'spread' as const }, note: 'Client visits' };
+    const upcoming = renderToString(<FlightLegRow leg={leg} result={planned(leg, m, '2027-01-05')} index={0} earnChoice="distance" memberElite="none" open={false} onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />).replaceAll('<!-- -->', '');
+    expect(upcoming).toContain('×5');
+    expect(upcoming).toContain('Feb 10');
+    expect(upcoming).toContain('Upcoming');
+    expect(upcoming).toContain('Client visits');
+    expect(upcoming).toContain('Duplicate flight');
+    const done = renderToString(<FlightLegRow leg={{ ...leg, repeat: undefined }} result={planned({ ...leg, repeat: undefined }, m, '2027-03-01')} index={0} earnChoice="distance" memberElite="none" open={false} onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
+    expect(done).toContain('Completed');
+    const open = renderToString(<FlightLegRow leg={leg} result={planned(leg, m)} index={0} earnChoice="distance" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />);
+    expect(open).toContain('How often');
+    expect(open).toContain('Note (optional)');
+  });
+
+  it('renders the flight list toolbar (filter, sort, search, group by month)', () => {
+    const m = { earnChoice: 'distance' as const, elite: 'none' as const, community: 'none' as const };
+    const legs = [
+      { ...newLeg(), origin: 'SEA', destination: 'BOI', date: '2027-03-01' },
+      { ...newLeg(), origin: 'SEA', destination: 'LAX', date: '2027-01-15' },
+    ];
+    const results = legs.map((l) => planned(l, m));
+    const html = renderToString(<FlightCalculator legs={legs} results={results} earnChoice="distance" memberElite="none" onChange={noop} />);
+    for (const s of ['Upcoming', 'Completed', 'No date', 'Soonest first', 'Group by month', 'Search airport']) expect(html).toContain(s);
+    // grouped by month, January before March
+    expect(html.indexOf('January')).toBeGreaterThan(-1);
+    expect(html.indexOf('January')).toBeLessThan(html.indexOf('March'));
+  });
 
   it('renders a second account of a card with its own label and remove button', () => {
     const card = CARDS.find((c) => c.id === 'summit')!;
@@ -95,10 +149,10 @@ describe('UI smoke tests', () => {
 
   it('labels price-paid inputs as the round-trip total on a round trip (A-RT-PRICE)', () => {
     const leg = { ...newLeg(), origin: 'SEA', destination: 'LAX', baseFare: 400, roundTrip: true };
-    const result = calcFlight(leg, { earnChoice: 'price', elite: 'none', community: 'none' });
+    const result = planned(leg, { earnChoice: 'price', elite: 'none', community: 'none' });
     expect(result.points).toBe(2000);
     const text = renderToString(
-      <FlightLegRow leg={leg} result={result} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onChange={noop} onRemove={noop} />,
+      <FlightLegRow leg={leg} result={result} index={0} earnChoice="price" memberElite="none" open onToggle={noop} onDuplicate={noop} onChange={noop} onRemove={noop} />,
     ).replaceAll('<!-- -->', '');
     expect(text).toContain('Base fare (round-trip total)');
     expect(text).toContain('not doubled');

@@ -1,4 +1,4 @@
-import { TIERS, type Balances, type CalculatorSummary } from '../../engine';
+import { TIERS, reachedText, type Balances, type CalculatorSummary } from '../../engine';
 
 interface Props {
   summary: CalculatorSummary;
@@ -109,6 +109,22 @@ export default function Outlook({ summary, balances }: Props) {
               </li>
             ))}
           </ul>
+          {(summary.flightsCompleted.statusPoints > 0 || reachedText(summary.timeline)) && (
+            <div className="mt-3 space-y-1 rounded-lg bg-mist px-3 py-2 text-xs text-slate-soft num">
+              {reachedText(summary.timeline, true) && (
+                <p>
+                  At this pace: <b className="text-status">{reachedText(summary.timeline, true)}</b>
+                </p>
+              )}
+              {summary.flightsCompleted.statusPoints > 0 && (
+                <p>
+                  Flights flown: <b className="text-ink">{summary.flightsCompleted.statusPoints.toLocaleString()}</b> SP
+                  {balances.ytdStatusPoints > 0 ? ' (already in your balance)' : ''} · upcoming:{' '}
+                  <b className="text-ink">{summary.flightsUpcoming.statusPoints.toLocaleString()}</b> SP
+                </p>
+              )}
+            </div>
+          )}
           {hasBalances && (
             <p className="mt-3 rounded-lg bg-mist px-3 py-2 text-xs text-slate-soft num">
               Includes your {balances.currentPoints.toLocaleString()} current points and{' '}

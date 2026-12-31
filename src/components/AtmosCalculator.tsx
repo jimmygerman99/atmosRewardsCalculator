@@ -39,6 +39,7 @@ import Outlook, { MobileOutlookBar } from './Outlook/Outlook';
 import { CardIcon, CommunityIcon, PartnersIcon, PlaneIcon, SparkIcon } from './shared/Icons';
 import Home from './Home/Home';
 import ResultsRecap from './Results/ResultsRecap';
+import Timeline from './Timeline/Timeline';
 import { StepFrame, Stepper } from './Steps/Steps';
 import { STEPS, useRoute, type Route, type StepId } from './route';
 
@@ -63,6 +64,8 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  // Today in local time (yyyy-mm-dd): flights dated before it are completed (A-COMPLETED).
+  const today = useMemo(() => new Date().toLocaleDateString('en-CA'), []);
   const member = useMemo(() => ({ earnChoice, elite, community }), [earnChoice, elite, community]);
   const cardSpends = useMemo(
     () =>
@@ -95,8 +98,9 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
       challengePlanned: challenge.planned,
       kidsAwardPointsRedeemed: kidsAwardPoints,
       balances,
+      asOf: today,
     }),
-    [member, legs, cardSpends, nonAir, challenge, kidsAwardPoints, balances],
+    [member, legs, cardSpends, nonAir, challenge, kidsAwardPoints, balances, today],
   );
   const summary = useMemo(() => calculateAll(calcState), [calcState]);
   const communityValues = useMemo(() => compareCommunities(calcState), [calcState]);
@@ -242,6 +246,7 @@ export default function AtmosCalculator({ forceRoute }: { forceRoute?: Route } =
   const results = (
     <>
       <EarningsSummary summary={summary} balances={balances} />
+      {(hasAnyInput || summary.projection.projectedStatusPoints > 0) && <Timeline summary={summary} asOf={today} />}
       {(hasAnyInput || summary.projection.projectedStatusPoints > 0) && <StatusProgressBar statusPoints={summary.projection.projectedStatusPoints} />}
     </>
   );

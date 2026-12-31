@@ -82,6 +82,12 @@ export interface FlightSegment {
    * e.g. a milestone "Try Silver/Gold for a trip" (14 days) or a gifted trip status.
    */
   statusOverride?: EliteTier;
+  /** ISO yyyy-mm-dd of the (first) trip — optional (A-COMPLETED, A-TIMELINE). */
+  date?: string;
+  /** Free-text note, e.g. "Client visit". */
+  note?: string;
+  /** A-TRIPS — fly this row several times, e.g. SEA→CLE round trip ×5. */
+  repeat?: { times: number; every?: 'spread' | 'week' | '2weeks' | 'month' | 'same' };
   /** Override airport-based detection (useful when airports are unknown). */
   internationalOverride?: boolean;
   interIslandOverride?: boolean;
